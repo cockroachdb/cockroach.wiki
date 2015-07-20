@@ -27,7 +27,7 @@ For a concrete example of the problems this can cause (discussed more
 fully in
 [#1644](https://github.com/cockroachdb/cockroach/issues/1644)),
 consider a node `N3` which is temporarily down while a range `R1` is
-split (creating `R2`). When the range comes back up, the leaders of
+split (creating `R2`). When the node comes back up, the leaders of
 both `R1` and `R2` (`N1` and `N2` respectively) will try to bring it
 up to date. If `R2` acts first, it will see that `N3` doesn't have any
 knowledge of `R2` and so it sends a snapshot. The snapshot will replace
