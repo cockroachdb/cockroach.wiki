@@ -15,4 +15,4 @@
  LDFLAGS += -extldflags '-static'
 ```
 
-See #3413 and referenced commits for tracing the work done on this. It was abandoned since linking `glibc` dynamically seemed acceptable.
+See #3413 and referenced commits for tracing the work done on this. It was abandoned since linking `glibc` dynamically seemed acceptable. It is very [unwise to try to link `glibc` statically](https://github.com/golang/go/issues/13470).
