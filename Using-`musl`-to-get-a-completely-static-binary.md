@@ -14,3 +14,5 @@
  GOFLAGS += -a -v
  LDFLAGS += -extldflags '-static'
 ```
+
+See #3413 and referenced commits for tracing the work done on this. It was abandoned since linking `glibc` dynamically seemed acceptable.
