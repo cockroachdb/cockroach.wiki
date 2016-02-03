@@ -1,4 +1,9 @@
-Work in progress..
+### SourceGraph
+
+SourceGraph is a web-based source browser. It can enhance github with on-mouse-over information about types/function, links to jump to definition, language-aware searching. The enhanced repository can be accessed through <https://sourcegraph.com/github.com/cockroachdb/cockroach>
+
+There is also a [Chrome extension](https://sourcegraph.com/blog/117137298659/an-improved-chrome-extension-for-browsing-code-on) that automagically enhances github without going through the special URL.
 
 
+### Other
  * [Ben's Go Emacs setup](Ben's Go Emacs setup)
