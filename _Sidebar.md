@@ -2,3 +2,4 @@
 * [Productivity](Productivity)
     * [Ben's Go Emacs setup](Ben's Go Emacs setup)
 * [Building and running tests](Building and running tests)
+    * [Using `musl` to get a completely static binary](Using `musl` to get a completely static binary)
