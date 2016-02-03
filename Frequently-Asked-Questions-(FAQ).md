@@ -1,2 +1,0 @@
-### Why the name Cockroach?
-It is evocative of the properties of the system we are trying to build. Cockroaches are hard to kill, spread easily, and evolve quickly. “Roach Motel” would also be a great name for a hosting service.
