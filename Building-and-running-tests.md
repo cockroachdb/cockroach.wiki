@@ -1,5 +1,3 @@
-# Building and running tests
-
 To build and run tests, just run
 ````
 make
