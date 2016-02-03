@@ -4,6 +4,4 @@
 * [Productivity](Productivity)
     * [Ben's Go Emacs setup](Ben's Go Emacs setup)
 * [Life of a transaction](Life of a transaction)
-* [Frequently Asked Questions (FAQ)](Frequently Asked Questions (FAQ))
-* [Roadmap](Roadmap)
 * [Readings](Readings)
