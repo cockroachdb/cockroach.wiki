@@ -3,3 +3,6 @@
     * [Ben's Go Emacs setup](Ben's Go Emacs setup)
 * [Building and running tests](Building and running tests)
     * [Using `musl` to get a completely static binary](Using `musl` to get a completely static binary)
+* [Life of a transaction](Life of a transaction)
+* [Frequently Asked Questions (FAQ)](Frequently Asked Questions (FAQ))
+* [Roadmap](Roadmap)
