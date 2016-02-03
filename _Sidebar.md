@@ -6,3 +6,4 @@
 * [Life of a transaction](Life of a transaction)
 * [Frequently Asked Questions (FAQ)](Frequently Asked Questions (FAQ))
 * [Roadmap](Roadmap)
+* [Readings](Readings)
