@@ -2,7 +2,7 @@ To build and run tests, just run
 ````
 make
 ````
-To just just presubmit checks (`golint` etc):
+To run just presubmit checks (`golint` etc):
 ````
 make check
 ````
