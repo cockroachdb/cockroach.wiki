@@ -2,6 +2,7 @@
 * [Building and running tests](Building and running tests)
     * [Using `musl` to get a completely static binary](Using `musl` to get a completely static binary)
 * [Productivity](Productivity)
+    * [Multiple GOPATHs](Multiple GOPATHs)
     * [Ben's Go Emacs setup](Ben's Go Emacs setup)
     * [Radu's vim setup](Radu's vim setup)
 * [Life of a transaction](Life of a transaction)
