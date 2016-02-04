@@ -100,6 +100,6 @@ nmap <F8> :let @/ = "<C-R><C-W>"<CR>:!ag -s -w <C-R><C-W> *<CR>
 These search for the identifier under the cursor, and set search register so you can keep searching with `n`.
 
 ## Radu's config
-You can see my full config [here](https://github.com/RaduBerinde/config-stuff/blob/05af49d/.vimrc)
+You can see my `~/.vimrc` [here](https://github.com/RaduBerinde/config-stuff/blob/05af49d/.vimrc).
 
 My `~/.vim` directory is [here](https://github.com/RaduBerinde/config-stuff/tree/05af49dd91e3f2dc41634ae96e8dd45a9e7fe70d/.vim).
