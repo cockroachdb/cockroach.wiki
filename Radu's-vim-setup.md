@@ -1,4 +1,4 @@
-A quick and dirty for how to get started with `vim` and `go`.
+Quick and dirty tips for how to get started with `vim` and `go`.
 
 ### 1. Install [pathogen](https://github.com/tpope/vim-pathogen)
 ```bash
