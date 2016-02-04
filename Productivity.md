@@ -5,5 +5,7 @@ SourceGraph is a web-based source browser. It can enhance github with on-mouse-o
 There is also a [Chrome extension](https://sourcegraph.com/blog/117137298659/an-improved-chrome-extension-for-browsing-code-on) that automagically enhances github without going through the special URL.
 
 
-### Other
+### Misc
+ * [Multiple GOPATHs](Multiple GOPATHs)
  * [Ben's Go Emacs setup](Ben's Go Emacs setup)
+ * [Radu's vim setup](Radu's vim setup)
