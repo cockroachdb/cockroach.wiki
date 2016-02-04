@@ -47,15 +47,19 @@ echo "Path updated to $PATH"
 ```
 *Note*: this scripts assumes the `GOPATH` is a directrory under `/`.
 
-$ cat ~/.bashrc | grep gopath
+```bash
+~ $ cat ~/.bashrc | grep gopath
 alias gopath=". ~/bin/gopath.sh"
 
 ~ $ cd ~/roach
+
 ~/roach $ gopath
 Setting GOPATH to /go
 Path updated to /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/go/bin:/root/bin:/go/bin
 
 ~/roach $ cd ~/roach2
+
 ~/roach2 $ gopath
 Setting GOPATH to /go2
 Path updated to /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/go/bin:/root/bin:/go2/bin
+```
