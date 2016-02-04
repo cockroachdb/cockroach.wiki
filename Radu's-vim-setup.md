@@ -41,10 +41,19 @@ autocmd Filetype go nmap <Space> <Plug>(go-info)
 
 ### Optional: set up [tagbar](https://github.com/majutsushi/tagbar)
 
-Install `exuberant-ctags` on your system, e.g:
+Install `exuberant-ctags` on your system (yes, this is needed even if we are actually going to use `gotags`). On Debian:
 ```bash
 sudo apt-get install exuberant-ctags
 ```
+Install gotags:
+```bash
+cd $GOPATH
+go get -u github.com/jstemmer/gotags
+cd github.com/jstemmer/gotags
+go build
+sudo cp gotags /usr/bin
+```
+
 Install the vim plugin:
 ```bash
 cd ~/.vim/bundle
