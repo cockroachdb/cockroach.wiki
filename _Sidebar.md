@@ -3,5 +3,6 @@
     * [Using `musl` to get a completely static binary](Using `musl` to get a completely static binary)
 * [Productivity](Productivity)
     * [Ben's Go Emacs setup](Ben's Go Emacs setup)
+    * [Radu's vim setup](Radu's vim setup)
 * [Life of a transaction](Life of a transaction)
 * [Readings](Readings)
