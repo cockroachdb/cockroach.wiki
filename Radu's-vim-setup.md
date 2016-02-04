@@ -30,7 +30,7 @@ Make sure `$GOPATH` is set correctly, start `vim` and run
 ```
 :GoInstallBinaries
 ```
-You can now use and map things like `:GoDef`, `:GoReferrers` etc. My mappings in `~/.vimrc`:
+You can now use and map things like `:GoDef`, `:GoReferrers`, `:GoRename` etc. My mappings in `~/.vimrc`:
 ```vim
 autocmd Filetype go nmap <C-]> :exec("GoDef")<CR>
 autocmd Filetype go nmap <F9> :GoReferrers<CR>
@@ -97,7 +97,7 @@ You can use commands like `:Ag` in vim now. Here are some useful mappings that y
 nmap <F7> :let @/ = "<C-R><C-W>"<CR>:Ag -s -w <C-R><C-W> *<CR>
 nmap <F8> :let @/ = "<C-R><C-W>"<CR>:!ag -s -w <C-R><C-W> *<CR>
 ```
-These search for the identifier under the cursor, and set search register so you can keep searching with `n`.
+These search for the identifier under the cursor, and set the search register so you can keep searching within files with `n`.
 
 ## Radu's config
 You can see my `~/.vimrc` [here](https://github.com/RaduBerinde/config-stuff/blob/05af49d/.vimrc).
