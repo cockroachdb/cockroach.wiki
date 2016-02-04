@@ -99,7 +99,7 @@ sudo apt-get install silversearcher-ag
 ```
 Then install the vim plugin
 ```bash
-cd ~/.vim/bundle && git clone https://github.com/rking/ag.vim:
+cd ~/.vim/bundle && git clone https://github.com/rking/ag.vim ag
 ```
 You can use commands like `:Ag` in vim now. Here are some useful mappings that you can put in `~/.vimrc`:
 ```vim
