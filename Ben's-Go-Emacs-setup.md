@@ -5,7 +5,7 @@ In case you're interested, here's what I'm using in emacs now. I think these ins
 First, use an up-to-date version of emacs (I'm on the latest version, 24.5.1); I have no idea how well this will work on older versions. I install it with macports (port install emacs-app); you can also get it from homebrew (brew install emacs --cocoa). I used to use the builds from emacsformacosx.com but they seem to have memory leaks that aren't present in the macports/homebrew builds.
 
 Second, set up the emacs package manager if you haven't already. Put this in .emacs:
-````
+````emacs
 (require 'package)
 (add-to-list 'package-archives
   '("melpa" . "http://melpa.milkbox.net/packages/") t)
@@ -18,7 +18,7 @@ Second, set up the emacs package manager if you haven't already. Put this in .em
 Third, install the following packages with `M-x package-install $PKG`: go-projectile, flycheck, gotest, company, company-go. (the emacs package manager is weird; there doesn't seem to be a non-clunky way to just declare packages as dependencies of your .emacs).
 
 Fourth, add this to .emacs, adjusting as necessary for your environment:
-````
+````emacs
 ; pkg go installation
 (setq exec-path (append '("/usr/local/go/bin") exec-path))
 (setenv "PATH" (concat "/usr/local/go/bin:" (getenv "PATH")))
