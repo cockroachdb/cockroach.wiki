@@ -45,3 +45,9 @@ Then install the vim plugin
 ```
 cd ~/.vim/bundle && git clone https://github.com/rking/ag.vim
 ```
+You can use commands like `:Ag` in vim now. Here are some useful mappings that you can put in `~/.vimrc`:
+```
+nmap <F7> :let @/ = "<C-R><C-W>"<CR>:Ag -s -w <C-R><C-W> *<CR>
+nmap <F8> :let @/ = "<C-R><C-W>"<CR>:!ag -s -w <C-R><C-W> *<CR>
+```
+These search the identifier under the cursor, and also put that identifier in the search register so you can keep searching in files with `n`.
