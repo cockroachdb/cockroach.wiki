@@ -45,8 +45,9 @@ export GOPATH=$BASE
 export PATH=$PATH:$GOPATH/bin
 echo "Path updated to $PATH"
 ```
-*Note*: this scripts assumes the `GOPATH` is a directrory under `/`.
+*Note: this script assumes the `GOPATH` is a directrory under `/`*
 
+We just need to call `gopath` when we first `cd` into our repository. I have each terminal/tab "dedicated" to one repository, so I don't need to switch back and forth in one session.
 ```bash
 ~ $ cat ~/.bashrc | grep gopath
 alias gopath=". ~/bin/gopath.sh"
