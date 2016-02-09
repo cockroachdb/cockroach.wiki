@@ -26,7 +26,10 @@ $ go tool trace ./sql.test trace.out
 [opens in chrome]
 ```
 
-## The Trace Renderer in Chrome is too small
+# Using the Trace Viewer
+If you haven't used this before: Using the arrow/select tool, dragged across a single slice, will show the stack trace for that slice.  AFAIK, binary searching with that is the best way to find the stacktrace for the `AnnotateTrace()` call you are interested in. The range select tool measures the time between slices.
+
+### The Trace Renderer in Chrome is too small
 The Chrome extension "stylebot" allows applying user-set styles based on URL regex. You might find this useful for `127.0.0.1**/trace`:
 ```
 #analysis {
