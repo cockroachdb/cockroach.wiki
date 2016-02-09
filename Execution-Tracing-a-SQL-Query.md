@@ -1,6 +1,6 @@
 NB: “trace” or “tracing” herein refers to the go runtime’s tracing, which follows execution goroutine to goroutine and notes locks, blocking, syscalls, etc. This is _not_ the distributed tracing, which is the instrumentation we add at the application level, although these certainly overlap in places. 
 
-## `traceon / tradeoff`
+## `traceon` / `traceoff`
 Adding `traceon somefile.trace` to a logic test will start tracing at that point, until `traceoff` is called.
 `go tool trace` can then be used to render the trace data (see demo below).
 
