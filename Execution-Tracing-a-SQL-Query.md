@@ -4,10 +4,12 @@ NB: “trace” or “tracing” herein refers to the go runtime’s tracing, wh
 Adding `traceon somefile.trace` to a logic test will start tracing at that point, until `traceoff` is called.
 `go tool trace` can then be used to render the trace data (see demo below).
 
-### `AnnotateTrace()` / `ANNOTATE_TRACES=1`
+### `AnnotateTrace()`
  The `AnnotateTrace()` method in `util/tracer` makes a cgo call to a noop, void c method. Since all cgo calls are recorded as events in the trace, with their stacktraces, this provides a very lightweight and quick way to add a marker to a trace. 
 
-However, as cgo calls are not "free", `AnnotateTrace` only makes the cgo call when the env var `ANNOTATE_TRACES` is set, making it "safe" to leave `AnnotateTrace` calls in production code.
+### `ANNOTATE_TRACES=1`
+As cgo calls are not "free", `AnnotateTrace` only makes the cgo call when the env var `ANNOTATE_TRACES` is set.
+Thus it is "safe" to leave `AnnotateTrace` calls in production code, but `ANNOTATE_TRACES=1` must be passed when running the code being traced.
 
 ## Demo 
 (pwd: ./sql)
