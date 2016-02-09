@@ -5,7 +5,9 @@ Adding `traceon somefile.trace` to a logic test will start tracing at that point
 `go tool trace` can then be used to render the trace data (see demo below).
 
 ### `AnnotateTrace()` / `ANNOTATE_TRACES=1`
-All cgo calls are recorded as events in the trace, with their stacktraces, so a no-op cgo call is a lightweight and quick way to add a marker to a trace. The `AnnotateTrace()` call in `util/tracer` is intended for this purpose, but, as cgo calls are not "free", only actually makes the call if the `ANNOTATE_TRACES` env var is set. 
+ The `AnnotateTrace()` method in `util/tracer` makes a cgo call to a noop, void c method. Since all cgo calls are recorded as events in the trace, with their stacktraces, this provides a very lightweight and quick way to add a marker to a trace. 
+
+However, as cgo calls are not "free", `AnnotateTrace` only makes the cgo call when the env var `ANNOTATE_TRACES` is set, making it "safe" to leave `AnnotateTrace` calls in production code.
 
 ## Demo 
 (pwd: ./sql)
@@ -18,7 +20,7 @@ $ git diff
 +
 +traceoff
 
-$ go test -v -i -c
+$ go test -i -c
 …
 $ ANNOTATE_TRACES=1 ./sql.test -test.run TestLogic -d testdata/update
 …
