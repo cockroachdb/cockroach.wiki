@@ -4,7 +4,7 @@ NB: “trace” or “tracing” herein refers to the go runtime’s tracing, wh
 Adding `traceon somefile.trace` to a logic test will start tracing at that point, until `traceoff` is called.
 `go tool trace` can then be used to render the trace data (see demo below).
 
-## `AnnotateTrace()` / `ANNOTATE_TRACES=1`
+### `AnnotateTrace()` / `ANNOTATE_TRACES=1`
 All cgo calls are recorded as events in the trace, with their stacktraces, so a no-op cgo call is a lightweight and quick way to add a marker to a trace. The `AnnotateTrace()` call in `util/tracer` is intended for this purpose, but, as cgo calls are not "free", only actually makes the call if the `ANNOTATE_TRACES` env var is set. 
 
 ## Demo 
@@ -27,10 +27,14 @@ $ go tool trace ./sql.test trace.out
 ```
 
 # Using the Trace Viewer
+The trace viewer ONLY WORKS IN CHROME. They baked the client directly into chrome and rely on that, so opening a trace in Safari or whatever will just complain that `tr` is undefined.
+
 If you haven't used this before: Using the arrow/select tool, dragged across a single slice, will show the stack trace for that slice.  AFAIK, binary searching with that is the best way to find the stacktrace for the `AnnotateTrace()` call you are interested in. The range select tool measures the time between slices.
 
-### The Trace Renderer in Chrome is too small
-The Chrome extension "stylebot" allows applying user-set styles based on URL regex. You might find this useful for `127.0.0.1**/trace`:
+### Making the viewer bigger
+The Chrome extension "stylebot" allows applying user-set styles based on URL regex.
+
+`127.0.0.1**/trace`:
 ```
 #analysis {
     display: block;
