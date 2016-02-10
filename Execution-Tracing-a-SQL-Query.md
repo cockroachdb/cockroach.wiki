@@ -17,7 +17,7 @@ $ go test -i -c ./sql
 …
 $ ANNOTATE_TRACES=1 ./sql.test -test.run TestLogic -d sql/tracedata/update
 …
-$ go tool trace ./sql.test trace.out
+$ go tool trace ./sql.test update.trace
 [opens in chrome]
 ```
 
