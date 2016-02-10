@@ -12,19 +12,10 @@ As cgo calls are not "free", `AnnotateTrace` only makes the cgo call when the en
 Thus it is "safe" to leave `AnnotateTrace` calls in production code, but `ANNOTATE_TRACES=1` must be passed when running the code being traced.
 
 ## Demo 
-(pwd: ./sql)
 ```
-$ git diff
-+traceon trace.out
-+
-+statement ok
-+UPDATE kv SET v = k + v WHERE k = 3
-+
-+traceoff
-
-$ go test -i -c
+$ go test -i -c ./sql
 …
-$ ANNOTATE_TRACES=1 ./sql.test -test.run TestLogic -d testdata/update
+$ ANNOTATE_TRACES=1 ./sql.test -test.run TestLogic -d sql/tracedata/update
 …
 $ go tool trace ./sql.test trace.out
 [opens in chrome]
