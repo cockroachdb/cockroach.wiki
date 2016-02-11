@@ -5,5 +5,6 @@
     * [Multiple GOPATHs](Multiple GOPATHs)
     * [Ben's Go Emacs setup](Ben's Go Emacs setup)
     * [Radu's vim setup](Radu's vim setup)
+    * [Speeding up cgo builds](Speeding up cgo builds)
 * [Life of a transaction](Life of a transaction)
 * [Readings](Readings)
