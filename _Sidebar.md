@@ -6,5 +6,6 @@
     * [Ben's Go Emacs setup](Ben's Go Emacs setup)
     * [Radu's vim setup](Radu's vim setup)
     * [Speeding up cgo builds](Speeding up cgo builds)
+    * [Rando scripts](Rando scripts)
 * [Life of a transaction](Life of a transaction)
 * [Readings](Readings)
