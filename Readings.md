@@ -1,6 +1,7 @@
 This page has a list of pointers to various systems or papers that might be helpful to know of / understand.
 
 * [Spanner](http://research.google.com/archive/spanner-osdi2012.pdf) is the inspiration for much of our work
+* [F1](http://datascienceassn.org/sites/default/files/F1%20A%20Distributed%20SQL%20Database%20That%20Scales.pdf)
 * [Volcano Optimizer](http://www.seas.upenn.edu/~zives/03s/cis650/P209.PDF)
 * [Apache Calcite](https://calcite.apache.org/). Some slides [here](http://www.slideshare.net/julianhyde/calcite-stratany2014)
 * [Spark SQL](http://web.eecs.umich.edu/~prabal/teaching/resources/eecs582/armbrust15sparksql.pdf)
