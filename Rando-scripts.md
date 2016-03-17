@@ -1,5 +1,5 @@
 - Get a PR locally, or create a PR from the current branch.
-Curtesy of @tamird.
+Courtesy of @tamird.
 `TODO:` refuse to create a PR if the current branch diverged from the tracker.
 
 ```bash
@@ -30,4 +30,32 @@ if [ $# == 0 ]; then
 else
   hub fetch origin refs/pull/"$1"/head:pr/"$1" && hub checkout pr/"$1"
 fi
+```
+
+- Determine the variables which escaping to the heap for a given file.
+Courtesy of @nvanbenschoten.
+
+```bash
+#!/bin/bash
+
+set -e
+
+if [ $# -eq 0 ]
+then
+        echo "usage: goescape <filename>"
+        exit 1
+fi
+
+FILEPATH=$1
+DIR=$(dirname $FILEPATH)
+FILE=$(basename $FILEPATH)
+
+cd $DIR
+touch $FILE
+
+go build -gcflags='-m' 2>&1 | \
+        grep 'moved to heap' | \
+        grep $FILE
+
+cd - > /dev/null
 ```
