@@ -32,7 +32,7 @@ else
 fi
 ```
 
-- Determine the variables which escaping to the heap for a given file.
+- Determine the variables which are escaping to the heap for a given file.
 Courtesy of @nvanbenschoten.
 
 ```bash
