@@ -36,9 +36,9 @@ fi
 Courtesy of @nvanbenschoten.
 
 ```bash
-#!/bin/bash
+#!/usr/bin/env bash
 
-set -e
+set -eu
 
 if [ $# -eq 0 ]
 then
@@ -46,16 +46,16 @@ then
         exit 1
 fi
 
-FILEPATH=$1
-DIR=$(dirname $FILEPATH)
-FILE=$(basename $FILEPATH)
+FILEPATH="$1"
+DIR=$(dirname "$FILEPATH")
+FILE=$(basename "$FILEPATH")
 
-cd $DIR
-touch $FILE
+pushd "$DIR"
+touch "$FILE"
 
 go build -gcflags='-m' 2>&1 | \
         grep 'moved to heap' | \
-        grep $FILE
+        grep "$FILE"
 
-cd - > /dev/null
+popd
 ```
