@@ -1,5 +1,6 @@
 * [Home](Home)
 * [Beta Dashboard](https://s3.amazonaws.com/cockroachdb/issues/beta.html)
+* [Release Process](Release-Process)
 * [Building and running tests](Building and running tests)
     * [Using `musl` to get a completely static binary](Using `musl` to get a completely static binary)
 * [Productivity](Productivity)
