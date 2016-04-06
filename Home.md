@@ -1,9 +1,14 @@
 Welcome to the cockroach wiki!
 
 ## Roadmap
-We track our roadmap and all related open issues [here](https://github.com/cockroachdb/cockroach/issues/2132).
 
-We also use the "beta" and "1.0" milestones within issues to give a better sense of which issues are higher priority. 
+CockroachDB is currently in beta. We track issues using 3 milestones:
+
+* [Q2](https://github.com/cockroachdb/cockroach/issues?q=is%3Aopen+is%3Aissue+milestone%3AQ2) is for work to be completed in the current quarter.
+* [1.0](https://github.com/cockroachdb/cockroach/milestones/1.0) is for work to be completed by the 1.0 release.
+* [Later](https://github.com/cockroachdb/cockroach/milestones/Later) is for work to be completed **after** the 1.0 release.
+
+Issues without a milestone have either not been scheduled or are cleanup work that can be done whenever someone finds the time or inclination.
 
 ## Frequently Asked Questions (FAQ)
 ### Why the name Cockroach?
