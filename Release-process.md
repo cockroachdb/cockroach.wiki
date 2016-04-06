@@ -21,18 +21,15 @@ If built successfully, new binaries will be pushed S3.
 
 ## Documentation
 
-* edit [https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml)
-* update the `version: ` line with the new tag
-* update the `build: ` line with the new tag and build date
-* once merged, re-generate docs and push to `docs.cockroachlabs.com`
-
-### Auto-generated Documentation
-
-If `sql.y` has changed and we need to regenerate the SQL grammar diagrams, operator, or function docs:
-
-* `cd github.com/cockroachdb/docs/generate`
-* To generate all the SQL diagrams: `go run *.go`
-* To generate operator and function documentation: `go run *.go funcs`
+* Update version and build:
+  * Edit [https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml)
+  * Update the `version: ` line with the new tag
+  * Update the `build: ` line with the new tag and build date
+* Update auto-generated SQL diagrams and functions and operators:
+  * `cd github.com/cockroachdb/docs/generate`
+  * If `sql.y` has changed: `go run *.go`
+  * If functions and operators have changed: `go run *.go funcs`
+* Once merged, have Jesse re-generate docs and push to `cockroachlabs.com/docs`
 
 ## Brew recipe
 
