@@ -26,6 +26,14 @@ If built successfully, new binaries will be pushed S3.
 * update the `build: ` line with the new tag and build date
 * once merged, re-generate docs and push to `docs.cockroachlabs.com`
 
+### Auto-generated Documentation
+
+If `sql.y` has changed and we need to regenerate the SQL grammar diagrams, operator, or function docs:
+
+* `cd github.com/cockroachdb/docs/generate`
+* To generate all the SQL diagrams: `go run *.go`
+* To generate operator and function documentation: `go run *.go funcs`
+
 ## Brew recipe
 
 * edit [https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb](https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb)
