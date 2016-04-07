@@ -8,14 +8,14 @@
 
 Pushing a tag matching the regexp `beta-[0-9]+` will trigger a circle-ci build.
 
-Check its [status](https://circleci.com/gh/cockroachdb/cockroach/)
+Check its [status](https://circleci.com/gh/cockroachdb/cockroach/). This currently takes about 40 minutes.
 
 If built successfully, new binaries will be pushed S3.
 * check the S3 bucket: `s3://binaries.cockroachdb.com/`
 * check the linux URL: `https://binaries.cockroachdb.com/cockroach-beta-YYYYMMDD.linux-amd64.tgz`
 * check the OSX URL: `https://binaries.cockroachdb.com/cockroach-beta-YYYYMMDD.darwin-10.9-amd64.tgz`
 * download each binary on its corresponding OS, extract, and verify the build tag listed by `cockroach version`
-* try to pull the docker image: `docker pull cockroachdb/cockroach:beta-YYYYMMDD`
+* try to pull the docker image: `docker pull cockroachdb/cockroach:beta-YYYYMMDD`. test it with `docker run cockroachdb/cockroach:beta-YYYYMMDD version`
 
 # Update docs and version numbers
 
