@@ -30,8 +30,8 @@ If built successfully, new binaries will be pushed S3.
   * If `sql.y` has changed: `go run *.go`
   * If functions and operators have changed: `go run *.go funcs`
 * Write release notes:
-   * Write up release notes in a new `<build-name>.md` file in root directory
-   * Add the new page to the **Release Notes** section of [https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml)  
+   * Add release notes as a new `<build-name>.md` file in root directory
+   * Add the new file to the **Release Notes** section of [https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml)  
 * Once merged, have Jesse re-generate docs and push to `cockroachlabs.com/docs`
 
 ## Brew recipe
