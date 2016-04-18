@@ -1,3 +1,7 @@
+# Inject a retryable error in an `UPDATE` statement on a marked row
+
+Add the following snippet above
+https://github.com/cockroachdb/cockroach/blob/ef7138bc3fd7261ac40f84762c87f45846f41fe4/cli/start.go#L171
 ```
 +       // !!!
 +       restarted := false
