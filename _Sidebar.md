@@ -9,5 +9,6 @@
     * [Radu's vim setup](Radu's vim setup)
     * [Speeding up cgo builds](Speeding up cgo builds)
     * [Rando scripts](Rando scripts)
+    * [Code hacks](Code hacks)
 * [Life of a transaction](Life of a transaction)
 * [Readings](Readings)
