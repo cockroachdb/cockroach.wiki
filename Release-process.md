@@ -43,6 +43,7 @@ If built successfully, new binaries will be pushed S3.
 
 ## External Communications
 
-* Create styled email in HubSpot.
+* Send release notes to users.
+   * Create styled email in HubSpot.
    * Send styled email to "release notes" list. 
    * Send copy of styled email [less the "unsubscribe" options] to the User Group and Developers Group. 
