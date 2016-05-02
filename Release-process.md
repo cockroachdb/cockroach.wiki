@@ -40,3 +40,9 @@ If built successfully, new binaries will be pushed S3.
 * update the `:tag` line to the new tag
 * update the `:revision` line to the new sha
 * send for review and merge
+
+## External Communications
+
+* Create styled email in HubSpot.
+   * Send styled email to "release notes" list. 
+   * Send copy of styled email [less the "unsubscribe" options] to the User Group and Developers Group. 
