@@ -26,9 +26,8 @@ If built successfully, new binaries will be pushed S3.
   * Update the `version: ` line with the new tag
   * Update the `build: ` line with the new tag and build date
 * Update auto-generated SQL diagrams and functions and operators:
-  * `cd github.com/cockroachdb/docs/generate`
-  * If `sql.y` has changed: `go run *.go`
-  * If functions and operators have changed: `go run *.go funcs`
+  * `cd github.com/cockroachdb/docs`
+  * `make`
 * Write release notes:
    * Add release notes as a new `<build-name>.md` file in root directory
    * Add the new file to the **Release Notes** section of [https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml)  
