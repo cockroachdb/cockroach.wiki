@@ -33,6 +33,7 @@ If built successfully, new binaries will be pushed S3.
    * Add release notes as a new `<build-name>.md` file in root directory
    * Add the new file to the **Release Notes** section of [https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml)  
 * Once merged, have Jesse re-generate docs and push to `cockroachlabs.com/docs`
+* Add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
 
 ## Brew recipe
 
