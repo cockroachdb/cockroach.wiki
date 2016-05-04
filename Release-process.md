@@ -25,6 +25,7 @@ If built successfully, new binaries will be pushed S3.
   * Edit [https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml)
   * Update the `version: ` line with the new tag
   * Update the `build: ` line with the new tag and build date
+* If a new top-level SQL statement was added, add it to the `specs` list in `github.com/cockroachdb/docs/generate/main.go`.
 * Update auto-generated SQL diagrams and functions and operators:
   * `cd github.com/cockroachdb/docs`
   * `make`
