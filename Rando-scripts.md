@@ -50,12 +50,12 @@ FILEPATH="$1"
 DIR=$(dirname "$FILEPATH")
 FILE=$(basename "$FILEPATH")
 
-pushd "$DIR"
+pushd "$DIR" > /dev/null
 touch "$FILE"
 
 go build -gcflags='-m' 2>&1 | \
-        grep 'moved to heap' | \
+        grep 'to heap' | \
         grep "$FILE"
 
-popd
+popd > /dev/null
 ```
