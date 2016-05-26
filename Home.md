@@ -12,6 +12,8 @@ Issues without a milestone have either not been scheduled or are cleanup work th
 
 The goals for Q2 are increasing stability and performance at scale, fleshing out additional SQL functionality and kicking off work on distributing SQL execution.
 
+### Q2 Roadmap
+
 * Core & Stability
 
   + Continuous load testing on a 10 node cluster
@@ -41,6 +43,102 @@ The goals for Q2 are increasing stability and performance at scale, fleshing out
   + Flesh out databases and tables pages
   + Tooltips on all graphs
   + Provide standard hooks for timeseries data (e.g. Prometheus)
+
+### 2016 Roadmap
+
+#### Goals:
+* Developer adoption
+* Ready for production deployment
+
+#### Themes (near term):
+* Core scalability
+* Core stability
+* Multi-node performance
+* More SQL support
+* Functional UI for operational debugging
+
+#### Themes (long term):
+* Easiest production deployment
+* Stable and performant
+* Production readiness
+* Support developer use cases
+
+#### Projects
+* Stability
+  + Rebalancing
+  + Repair throttling
+  + Raft log growth/throttling
+  + Large range splitting
+  + Query throttling
+
+* Performance
+  + Lazy raft loading
+  + Bulk loading
+  + Coalesced heartbeats
+  + Leader lease optimizations
+  + Raft log replacement
+
+* Production readiness
+  + Migrations
+    - Leader-proposed raft
+    - System table addition / schema change
+  + Test infrastructure
+  + Monitoring integration
+  + Deployment recipes (kubernetes, mesosphere, docker swarm)
+  + Certificate management
+
+* UI
+  + User login
+  + User management
+  + In flight schema changes
+  + Slow queries
+  + Distributed query plans
+
+* SQL Features
+  + Dump / Load
+  + Incremental backup / restore
+  + Distributed SQL...JOINs
+  + Foreign keys
+  + Column families
+  + Sequences or SERIAL
+  + Interleaved tables
+  + ORM compatibility
+  + Online schema changes
+
+### 2017 Product Roadmap
+* Blob storage
+
+* Security
+  + Encryption at rest
+  + Macaroons
+
+* SQL Features
+  + Window functions
+  + Common table expressions
+  + VIEWs (non-materialized)
+  + ARRAY column type
+  + STRUCT column type
+  + MAP/JSON column type
+  + CREATE TABLE … AS
+  + CREATE TEMPORARY TABLE
+  + Client proxy/load-balancer
+  + Full-text indexes
+  + Geospatial indexes
+  + Distributed query optimization
+  + Triggers
+
+* Core
+  + Rebalancing: copysets/chainsets
+  + Range merging
+
+* Multi-tenancy
+  + Resource isolation
+  + Quotas
+  + User management
+
+* Misc
+  + Go-fuzz testing (SQL parsing/execution, pgwire parsing)
+  + Data sovereignty
 
 ## Frequently Asked Questions (FAQ)
 ### Why the name Cockroach?
