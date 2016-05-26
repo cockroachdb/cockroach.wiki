@@ -125,7 +125,9 @@ The goals for Q2 are increasing stability and performance at scale, fleshing out
   + Full-text indexes
   + Geospatial indexes
   + Distributed query optimization
-  + Triggers
+  + Triggers / watches
+  + Stored procedures
+  + Change feeds
 
 * Core
   + Rebalancing: copysets/chainsets
