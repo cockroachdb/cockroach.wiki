@@ -1,26 +1,19 @@
 New user guide to getting productive with CockroachDB on OS X. This assumes a blank machine/nothing is installed.
 
 1. install homebrew
-
 2. install XCODE Command Line Tools, using
 `xcode-select --install`
-
 3. Install the following brew packages:
 `brew install brew-cask`
-
 `brew install docker git docker-machine`
-
 OS X ships with a git, but it's old. Once you install git via brew,
 relaunch your terminal to make sure your git version is up to
 date. You can confirm this by typing
-
 `which -a git`
-
 and then making sure that running 'git' matches the highest version of
 calling each of those gits individually.
 
 4. Install Go from source, not via their binary, or homebrew.
-
 4a. To install Go from source, download the go1.4 binary into ~/go1.4,
 and then download the go1.6 source and follow the instructions to
 install it.
