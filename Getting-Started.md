@@ -12,11 +12,8 @@ date. You can confirm this by typing
 `which -a git`
 and then making sure that running 'git' matches the highest version of
 calling each of those gits individually.
-4. Install Go from source, not via their binary or homebrew.
-After installing go from source, you probably want all the go
-tools. Get them with
-`go get golang.org/x/tools/cmd/...`
-5. Do not clone the cockroach db repository using git, let `go get` do that for you.
+4. Install Go.
+5. Do not clone the cockroach db repository using git, let `go get` do that for you, at least for the first time, so that all the dependencies are properly downloaded.
 `go get -d github.com/cockroachdb/cockroach`
 Once you have cloned the repository, you can navigate to the source directory
 (`$GOPATH/src/github.com/cockroachdb/cockroach`) and then
