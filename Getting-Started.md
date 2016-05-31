@@ -13,21 +13,18 @@ date. You can confirm this by typing
 and then making sure that running 'git' matches the highest version of
 calling each of those gits individually.
 4. Install Go from source, not via their binary or homebrew.
-To install Go from source, download the go1.4 binary into ~/go1.4,
-and then download the go1.6 source and follow the instructions to
-install it.
 After installing go from source, you probably want all the go
 tools. Get them with
 `go get golang.org/x/tools/cmd/...`
-5. Do not clone the cockroach db repository, let go do that for you.
-At this point follow CONTRIBUTING.md to 
+5. Do not clone the cockroach db repository using git, let `go get` do that for you.
+`go get -d github.com/cockroachdb/cockroach`
 Once you have cloned the repository, you can navigate to the source directory
-(something like `~/work/src/github.com/cockroachdb/cockroach`) and then
-reset the remote to your own fork (after you fork cockroach on github)
+(`$GOPATH/src/github.com/cockroachdb/cockroach`) and then
+reset the remote to your own fork (assuming you forked cockroach on github)
 `git remote rename origin upstream`
 `git remote add origin git@github.com:yourgithubusername/cockroach.git`
 6. Get docker good to go with
 `docker-machine create default --driver virtualbox`
-7. You should be good to run `make`!
+7. You should be good to run `make`! This should take a long time, as it pulls various go dependencies.
 8. Run `make acceptance`, which pulls various docker images and runs
-more comprehensive tests
+more comprehensive tests. Note that this takes a very long time.
