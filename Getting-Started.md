@@ -12,7 +12,7 @@ date. You can confirm this by typing
 `which -a git`
 and then making sure that running 'git' matches the highest version of
 calling each of those gits individually.
-4. Install Go from source, not via their binary, or homebrew.
+4. Install Go from source, not via their binary or homebrew.
 To install Go from source, download the go1.4 binary into ~/go1.4,
 and then download the go1.6 source and follow the instructions to
 install it.
