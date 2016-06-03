@@ -114,7 +114,7 @@ The goals for Q2 are increasing stability and performance at scale, fleshing out
 
 * SQL Features
   + Window functions
-  + Common table expressions
+  + Common table expressions [#7029](https://github.com/cockroachdb/cockroach/issues/7029)
   + VIEWs (non-materialized)
   + ARRAY column type
   + STRUCT column type
