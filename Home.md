@@ -134,7 +134,7 @@ The goals for Q2 are increasing stability and performance at scale, fleshing out
   + Range merging
 
 * Multi-tenancy
-  + Resource isolation #7003
+  + Resource isolation [#7003](https://github.com/cockroachdb/cockroach/issues/7003)
   + Quotas
   + User management
 
