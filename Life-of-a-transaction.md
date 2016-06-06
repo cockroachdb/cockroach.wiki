@@ -1,3 +1,5 @@
+**NOTE: Much of the code referenced (such as HTTPSender and RunTransaction) is now deprecated. This guide is out of date.**
+
 This page is a walkthrough of the client and server code involved in a transaction, intended to serve as a guide to the various layers. 
 
 1. Client: The code in this section is a library linked into the client application. The links point to the go client, although this layer will eventually have counterparts in many languages.
