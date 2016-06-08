@@ -1,3 +1,4 @@
+```
 diff --git a/src/cmd/go/build.go b/src/cmd/go/build.go
 index 5327fb9..ac92970 100644
 --- a/src/cmd/go/build.go
@@ -126,3 +127,4 @@ index 5327fb9..ac92970 100644
  	linkobj = append(linkobj, p.SysoFiles...)
  	dynobj := obj + "_cgo_.o"
  	pie := (goarch == "arm" && goos == "linux") || goos == "android"
+```
