@@ -1,13 +1,14 @@
 # Tagging a release
 
-1. Sync to the commit you want to use
-2. Determine the tag name: `beta-YYYYMMDD`
-3. Add and push a git tag: `git tag beta-YYYYMMDD && git push origin beta-YYYYMMDD`
-
 ```bash
+$ # Sync to the commit you want to use
 $ BETA_SHA="xxxxxxxxx"
 $ git checkout ${BETA_SHA}
+
+$ # Determine the tag name: beta-YYYYMMDD
 $ BETA_TAG="beta-$(date +"%Y%m%d")"
+
+$ # Add and push a git tag
 $ git tag ${BETA_TAG}
 $ git push origin ${BETA_TAG}
 ```
