@@ -4,6 +4,14 @@
 2. Determine the tag name: `beta-YYYYMMDD`
 3. Add and push a git tag: `git tag beta-YYYYMMDD && git push origin beta-YYYYMMDD`
 
+```
+$ BETA_SHA="xxxxxxxxx"
+$ git checkout ${BETA_SHA}
+$ BETA_TAG="beta-$(date +"%Y%m%d")"
+$ git tag ${BETA_TAG}
+$ git push origin ${BETA_TAG}
+```
+
 # Checking the build
 
 Pushing a tag matching the regexp `beta-[0-9]+` will trigger a circle-ci build.
