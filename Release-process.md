@@ -5,11 +5,11 @@
 3. Add and push a git tag: `git tag beta-YYYYMMDD && git push origin beta-YYYYMMDD`
 
 ```bash
-BETA_SHA="xxxxxxxxx"
-git checkout ${BETA_SHA}
-BETA_TAG="beta-$(date +"%Y%m%d")"
-git tag ${BETA_TAG}
-git push origin ${BETA_TAG}
+$ BETA_SHA="xxxxxxxxx"
+$ git checkout ${BETA_SHA}
+$ BETA_TAG="beta-$(date +"%Y%m%d")"
+$ git tag ${BETA_TAG}
+$ git push origin ${BETA_TAG}
 ```
 
 # Checking the build
@@ -24,6 +24,32 @@ If built successfully, new binaries will be pushed S3.
 * check the OSX URL: `https://binaries.cockroachdb.com/cockroach-beta-YYYYMMDD.darwin-10.9-amd64.tgz`
 * download each binary on its corresponding OS, extract, and verify the build tag listed by `cockroach version`
 * try to pull the docker image: `docker pull cockroachdb/cockroach:beta-YYYYMMDD`. test it with `docker run cockroachdb/cockroach:beta-YYYYMMDD version`
+
+```
+$ aws s3 ls s3://binaries.cockroachdb.com
+...
+2016-06-02 13:03:44   12707379 cockroach-beta-20160602.darwin-10.9-amd64.tgz
+2016-06-02 13:03:38   13146080 cockroach-beta-20160602.linux-amd64.tgz
+...
+
+# On linux:
+$ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.linux-amd64.tgz | tar xz
+$ ./cockroach-${BETA_TAG}.linux-amd64/cockroach version
+Build Tag:   beta-20160602
+Build Time:  2016/06/02 16:44:43
+Platform:    linux amd64
+Go Version:  go1.6.2
+C Compiler:  gcc 4.9.2
+
+# On OSX:
+$ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.darwin-10.9-amd64.tgz | tar xz
+$ ./cockroach-${BETA_TAG}.darwin-10.9-amd64/cockroach version
+Build Tag:   beta-20160602
+Build Time:  2016/06/02 16:44:43
+Platform:    Darwin-10.9 amd64
+Go Version:  go1.6.2
+C Compiler:  gcc 4.9.2
+```
 
 # Update docs and version numbers
 
