@@ -47,9 +47,9 @@ $ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.darwin-10.9-amd64.
 $ ./cockroach-${BETA_TAG}.darwin-10.9-amd64/cockroach version
 Build Tag:   beta-20160602
 Build Time:  2016/06/02 16:44:43
-Platform:    Darwin-10.9 amd64
+Platform:    darwin amd64
 Go Version:  go1.6.2
-C Compiler:  gcc 4.9.2
+C Compiler:  4.2.1 Compatible Clang 3.8.0 (tags/RELEASE_380/final)
 ```
 
 # Update docs and version numbers
