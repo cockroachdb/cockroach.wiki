@@ -21,7 +21,7 @@ Check its [status](https://circleci.com/gh/cockroachdb/cockroach/). This current
 
 If built successfully, new binaries will be pushed S3.
 
-```
+```bash
 # Check the S3 bucket for the list of binaries.
 $ aws s3 ls s3://binaries.cockroachdb.com
 ...
