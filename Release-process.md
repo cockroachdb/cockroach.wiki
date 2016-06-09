@@ -4,7 +4,7 @@
 2. Determine the tag name: `beta-YYYYMMDD`
 3. Add and push a git tag: `git tag beta-YYYYMMDD && git push origin beta-YYYYMMDD`
 
-```
+```bash
 $ BETA_SHA="xxxxxxxxx"
 $ git checkout ${BETA_SHA}
 $ BETA_TAG="beta-$(date +"%Y%m%d")"
