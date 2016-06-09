@@ -20,20 +20,16 @@ Pushing a tag matching the regexp `beta-[0-9]+` will trigger a circle-ci build.
 Check its [status](https://circleci.com/gh/cockroachdb/cockroach/). This currently takes about 40 minutes.
 
 If built successfully, new binaries will be pushed S3.
-* check the S3 bucket: `s3://binaries.cockroachdb.com/`
-* check the linux URL: `https://binaries.cockroachdb.com/cockroach-beta-YYYYMMDD.linux-amd64.tgz`
-* check the OSX URL: `https://binaries.cockroachdb.com/cockroach-beta-YYYYMMDD.darwin-10.9-amd64.tgz`
-* download each binary on its corresponding OS, extract, and verify the build tag listed by `cockroach version`
-* try to pull the docker image: `docker pull cockroachdb/cockroach:beta-YYYYMMDD`. test it with `docker run cockroachdb/cockroach:beta-YYYYMMDD version`
 
 ```
+# Check the S3 bucket for the list of binaries.
 $ aws s3 ls s3://binaries.cockroachdb.com
 ...
 2016-06-02 13:03:44   12707379 cockroach-beta-20160602.darwin-10.9-amd64.tgz
 2016-06-02 13:03:38   13146080 cockroach-beta-20160602.linux-amd64.tgz
 ...
 
-# On linux:
+# On linux: check the linux binary.
 $ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.linux-amd64.tgz | tar xz
 $ ./cockroach-${BETA_TAG}.linux-amd64/cockroach version
 Build Tag:   beta-20160602
@@ -42,7 +38,7 @@ Platform:    linux amd64
 Go Version:  go1.6.2
 C Compiler:  gcc 4.9.2
 
-# On OSX:
+# On OSX: check the darwin binary.
 $ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.darwin-10.9-amd64.tgz | tar xz
 $ ./cockroach-${BETA_TAG}.darwin-10.9-amd64/cockroach version
 Build Tag:   beta-20160602
@@ -50,6 +46,15 @@ Build Time:  2016/06/02 16:44:43
 Platform:    darwin amd64
 Go Version:  go1.6.2
 C Compiler:  4.2.1 Compatible Clang 3.8.0 (tags/RELEASE_380/final)
+
+# Check the docker image.
+$ docker run cockroachdb/cockroach:${BETA_TAG} version                                                                                               
+Status: Downloaded newer image for cockroachdb/cockroach:beta-20160609
+Build Tag:   beta-20160609
+Build Time:  2016/06/09 16:30:55
+Platform:    linux amd64
+Go Version:  go1.6.2
+C Compiler:  gcc 4.9.2
 ```
 
 # Update docs and version numbers
