@@ -59,3 +59,45 @@ go build -gcflags='-m' 2>&1 | \
 
 popd > /dev/null
 ```
+
+Taking this one step further, we can annotate a source file with
+information on heap allocations:
+
+```bash
+WHAT=./storage/engine/mvcc.go
+goescape "${WHAT}" |
+  awk -F: '{ print "-e " $2 "," $2 "\"s~$~ /* heap:" $4 " */~\"" }' |
+  cat /dev/stdin <(echo "${WHAT}") | xargs sed -i ''
+```
+
+Which, in this example, would create diffs which look like this:
+
+```diff
+@@ -1283,7 +1283,7 @@ func MVCCMerge(
+        key roachpb.Key,
+        timestamp hlc.Timestamp,
+        value roachpb.Value,
+-) error {
++) error { /* heap: timestamp */
+        if len(key) == 0 {
+                return emptyKeyError()
+        }
+@@ -1324,8 +1324,8 @@ func MVCCDeleteRange(
+        txn *roachpb.Transaction,
+        returnKeys bool,
+ ) ([]roachpb.Key, error) {
+-       var keys []roachpb.Key
+-       num := int64(0)
++       var keys []roachpb.Key /* heap: keys */
++       num := int64(0) /* heap: num */
+        buf := newPutBuffer()
+        iter := engine.NewIterator(true)
+        f := func(kv roachpb.KeyValue) (bool, error) {
+@@ -2119,7 +2119,7 @@ func MVCCFindSplitKey(
+        logf("searching split key for %d [%s, %s)", rangeID, key, endKey)
+
+        // Get range size from stats.
+-       var ms enginepb.MVCCStats
++       var ms enginepb.MVCCStats /* heap: ms */
+        if err := MVCCGetRangeStats(ctx, engine, rangeID, &ms); err != nil {
+```
