@@ -67,7 +67,7 @@ information on heap allocations:
 WHAT=./storage/engine/mvcc.go
 goescape "${WHAT}" |
   awk -F: '{ print "-e " $2 "," $2 "\"s~$~ /* heap:" $4 " */~\"" }' |
-  cat /dev/stdin <(echo "${WHAT}") | xargs sed -i ''
+  cat - <(echo "${WHAT}") | xargs sed -i
 ```
 
 Which, in this example, would create diffs which look like this:
