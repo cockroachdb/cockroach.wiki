@@ -66,6 +66,7 @@ C Compiler:  gcc 4.9.2
   * Update the `version: ` line with the new tag
   * Update the `build: ` line with the new tag and build date
 * If a new top-level SQL statement was added, add it to the `specs` list in `github.com/cockroachdb/docs/generate/main.go`.
+* Update cockroach.
 * Update auto-generated SQL diagrams and functions and operators:
   * `cd github.com/cockroachdb/docs`
   * `make`
