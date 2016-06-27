@@ -71,6 +71,12 @@ C Compiler:  gcc 4.9.2
   * `cd github.com/cockroachdb/docs`
   * `make`
 * Write release notes:
+   * Get the list of all merged changes between two betas:
+     `git log  --merges beta-2016####..beta-2016####`
+   * Get the count of merges:
+     `git log --oneline --merges beta-2016####..beta-2016#### | wc -l`
+   * Get the list of contributors:
+     `git log --format=%aN --no-merges beta-2016####..beta-2016#### | sort -u`
    * Add release notes as a new `<build-name>.md` file in root directory
    * Add the new file to the **Release Notes** section of [https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml)  
 * Once merged, have Jesse re-generate docs and push to `cockroachlabs.com/docs`
