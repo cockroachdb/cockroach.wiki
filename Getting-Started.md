@@ -1,27 +1,54 @@
 New user guide to getting productive with CockroachDB on OS X. This assumes a blank machine/nothing is installed.
 
 1. install homebrew
-2. install XCODE Command Line Tools, using
-`xcode-select --install`
-3. Install the following brew packages:
-`brew install brew-cask`
-`brew install docker git docker-machine`
-OS X ships with a git, but it's old. Once you install git via brew,
-relaunch your terminal to make sure your git version is up to
-date. You can confirm this by typing
-`which -a git`
-and then making sure that running 'git' matches the highest version of
-calling each of those gits individually.
-4. Install Go.
-5. Do not clone the cockroach db repository using git, let `go get` do that for you, at least for the first time, so that all the dependencies are properly downloaded.
-`go get -d github.com/cockroachdb/cockroach`
-Once you have cloned the repository, you can navigate to the source directory
-(`$GOPATH/src/github.com/cockroachdb/cockroach`) and then
-reset the remote to your own fork (assuming you forked cockroach on github)
-`git remote rename origin upstream`
-`git remote add origin git@github.com:yourgithubusername/cockroach.git`
-6. Get docker good to go with
-`docker-machine create default --driver virtualbox`
-7. You should be good to run `make`! This should take a long time, as it pulls various go dependencies.
-8. Run `make acceptance`, which pulls various docker images and runs
-more comprehensive tests. Note that this takes a very long time.
+
+1. install XCODE Command Line Tools, using
+
+    ```shell
+    xcode-select --install
+    ```
+
+1. Install the following brew packages:
+
+    ```shell
+    brew install brew-cask git
+    brew cask install docker
+    ```
+
+    OS X ships with a git, but it's old. Once you install git via brew, relaunch your terminal to make sure your git version is up to date. You can confirm this by comparing the output of
+
+    ```
+    which git
+    ```
+
+    to the output of
+
+    ```
+    echo $(brew --prefix)/bin/git
+    ```
+
+    If they match, you're using brew's git!
+
+1. Install Go. Options include:
+    - Official installer via clicking (don't do this)
+    - Official installer via `brew cask install go` (it's ok)
+    - homebrew via `brew install go` (it's ok)
+    - from source (you already know what you're doing, right?)
+
+1. Do not clone the cockroach db repository using git, let `go get` do that for you, at least for the first time, so that all the dependencies are properly downloaded.
+
+    ```shell
+    go get -d github.com/cockroachdb/cockroach
+    ```
+
+    Once you have cloned the repository, you can navigate to the source directory (`$GOPATH/src/github.com/cockroachdb/cockroach`) and then add your fork as a remote (assuming you forked cockroach on GitHub)
+
+    ```shell
+    git remote add yourgithubusername git@github.com:yourgithubusername/cockroach.git
+    ```
+
+1. Start the docker app in the usual fashion.
+
+1. You should be good to run `make`! This should take a long time, as it pulls various go dependencies.
+
+1. Run `make acceptance`, which pulls various docker images and runs docker-based tests. Note that this takes a very long time.
