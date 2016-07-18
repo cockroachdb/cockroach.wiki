@@ -1,4 +1,4 @@
-If a PR fails a status check with "licence/cla — Waiting for status to be reported", see the instructions below, courtesy of Tamir (https://github.com/cockroachdb/cockroach/pull/7553#issuecomment-229699313):
+If a PR fails a status check with `licence/cla — Waiting for status to be reported`, see the instructions below (courtesy of Tamir in #7553):
 
 
 ![](https://cloud.githubusercontent.com/assets/1535036/16494511/9bbe61c0-3eb7-11e6-883c-1f3ce1f9e5e1.jpg)
