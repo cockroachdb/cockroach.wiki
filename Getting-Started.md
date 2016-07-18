@@ -47,7 +47,7 @@ New user guide to getting productive with CockroachDB on OS X. This assumes a bl
     git remote add yourgithubusername git@github.com:yourgithubusername/cockroach.git
     ```
 
-1. Start the docker app in the usual fashion.
+1. Start the docker app in the [usual fashion](https://docs.docker.com/machine/get-started/).
 
 1. You should be good to run `make`! This should take a long time, as it pulls various go dependencies.
 
