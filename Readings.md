@@ -5,7 +5,7 @@ Academic papers on Spanner/F1 (and related predecessors) are also a valuable res
 * The [Spanner](http://research.google.com/archive/spanner-osdi2012.pdf) itself.
 * The [F1](http://datascienceassn.org/sites/default/files/F1%20A%20Distributed%20SQL%20Database%20That%20Scales.pdf) system builds more features on top of Spanner, some of which might make it to Cockroach.
 * [Online Asynchronous Schema Change in F1](http://research.google.com/pubs/pub41376.html) describes how to evolve schemas in F1.
-* The Spanner paper assumes in many places an understanding of [Bigtable](research.google.com/archive/bigtable-osdi06.pdf
+* The Spanner paper assumes in many places an understanding of [Bigtable](http://research.google.com/archive/bigtable-osdi06.pdf
 ) and [Colossus](http://pages.cs.wisc.edu/~remzi/Classes/736/Spring2000/Papers/gfs-sosp2003.pdf), so you might want to read those (at least the BigTable paper for sure) before attempting to understand Spanner.
 
 Once you get the high level picture, you might want to focus on some specific building blocks of CockroachDB in more detail. Here are some subtopics, although this section could use some more expansion.
