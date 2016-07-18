@@ -13,6 +13,7 @@ New user guide to getting productive with CockroachDB on OS X. This assumes a bl
     ```shell
     brew install brew-cask git
     brew cask install docker
+    brew cask install virtualbox
     ```
 
     OS X ships with a git, but it's old. Once you install git via brew, relaunch your terminal to make sure your git version is up to date. You can confirm this by comparing the output of
