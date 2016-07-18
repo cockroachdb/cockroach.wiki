@@ -10,3 +10,7 @@ There is also a [Chrome extension](https://sourcegraph.com/blog/117137298659/an-
  * [Ben's Go Emacs setup](Ben's Go Emacs setup)
  * [Radu's vim setup](Radu's vim setup)
  * [git diff side-by-side with colors](Git diff side by side)
+ * [Speeding up cgo builds](Speeding up cgo builds)
+ * [Rando scripts](Rando scripts)
+ * [Code hacks](Code hacks)
+ * [licence cla PR glitch](licence cla PR glitch)
