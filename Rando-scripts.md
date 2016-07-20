@@ -101,3 +101,12 @@ Which, in this example, would create diffs which look like this:
 +       var ms enginepb.MVCCStats /* heap: ms */
         if err := MVCCGetRangeStats(ctx, engine, rangeID, &ms); err != nil {
 ```
+
+- Hate how Github collapses all comments that are not on the most recent commit? Use this javascript code to quickly open all the old comments. You can add this to a bookmark on Chrome, just set the URL to the code below.
+
+```javascript
+
+javascript: (function() {var list = document.getElementsByClassName("outdated-diff-comment-container"); for (var i = 0; i < list.length; i++) {list[i].classList.add("open");} ;}());`
+
+```
+
