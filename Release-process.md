@@ -10,8 +10,13 @@ $ BETA_TAG="beta-$(date +"%Y%m%d")"
 
 # Add and push a git tag
 $ git tag ${BETA_TAG}
+```
+If `cockroach/cockroachdb` is your origin branch, use
+```
 $ git push origin ${BETA_TAG}
 ```
+Otherwise make sure you're pushing to upstream.
+
 
 # Checking the build
 
