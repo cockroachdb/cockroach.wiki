@@ -54,8 +54,8 @@ pushd "$DIR" > /dev/null
 touch "$FILE"
 
 go build -gcflags='-m' 2>&1 | \
-        grep 'moved to heap' | \
-        grep "$FILE"
+        grep 'to heap' | \
+        grep "./$FILE"
 
 popd > /dev/null
 ```
