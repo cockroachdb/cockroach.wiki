@@ -13,5 +13,6 @@
     * [Rando scripts](Rando scripts)
     * [Code hacks](Code hacks)
     * [licence cla PR glitch](licence-cla-PR-glitch)
+    * [Developing-on-AWS-or-GCE](Developing-on-AWS-or-GCE)
 * [Life of a transaction](Life of a transaction)
 * [Readings](Readings)
