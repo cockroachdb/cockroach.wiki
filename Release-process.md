@@ -1,4 +1,27 @@
-# Tagging a release
+# Timeline
+
+1. Wednesday morning: [Pick a sha](#pick-sha)
+1. Thursday:
+  2. [Check cluster status](#check-cluster)
+  2. [Tag the release](#tag-release)
+  2. [Check the binaries](#check-binaries)
+  2. [Update the documentation](#update-docs)
+
+# <a name="pick-sha"></a>Pick a sha
+
+* Pick a sha, usually latest master
+`$ BETA_SHA="$(git rev-parse origin/master)"`
+
+* Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `beta` or `gamma`, and a race-enabled build on `rho`
+* Create an issue named `beta-YYMMDD` where YYMMDD is the release date (next day).
+
+# <a name="check-cluster"></a>Check cluster status
+
+* Look at the health of the cluster
+* Document any known problems in the `beta-YYMMDD` issue. Specify whether they are new since the latest beta release.
+* Go/nogo decision: this is very subjective. Discuss whether to proceed or not.
+
+# <a name="tag-release"></a>Tagging a release
 
 ```bash
 # Sync to the commit you want to use
@@ -18,7 +41,7 @@ $ git push origin ${BETA_TAG}
 Otherwise make sure you're pushing to upstream.
 
 
-# Checking the build
+# <a name="check-binaries"></a>Checking the binaries
 
 Pushing a tag matching the regexp `beta-[0-9]+` will trigger a circle-ci build.
 
@@ -62,7 +85,7 @@ Go Version:  go1.6.2
 C Compiler:  gcc 4.9.2
 ```
 
-# Update docs and version numbers
+# <a name="update-docs"></a>Update docs and version numbers
 
 ## Documentation
 
