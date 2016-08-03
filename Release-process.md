@@ -9,7 +9,7 @@
 
 # <a name="pick-sha"></a>Pick a sha
 
-* Pick a sha, usually latest master
+* Pick a sha, usually latest green master
 `$ BETA_SHA="$(git rev-parse origin/master)"`
 
 * Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `beta` or `gamma`, and a race-enabled build on `rho`
