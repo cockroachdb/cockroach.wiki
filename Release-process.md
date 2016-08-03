@@ -13,12 +13,12 @@
 `$ BETA_SHA="$(git rev-parse origin/master)"`
 
 * Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `beta` or `gamma`, and a race-enabled build on `rho`
-* Create an issue named `beta-YYMMDD` where YYMMDD is the release date (next day). Mention the sha you picked and the deployment status.
+* Create an issue named `beta-YYYYMMDD` where YYYYMMDD is the release date (next day). Mention the sha you picked and the deployment status.
 
 # <a name="check-cluster"></a>Check cluster status
 
 * Look at the health of the cluster
-* Document any known problems in the `beta-YYMMDD` issue. Specify whether they are new since the latest beta release.
+* Document any known problems in the `beta-YYYYMMDD` issue. Specify whether they are new since the latest beta release.
 * Go/nogo decision: this is very subjective. Discuss whether to proceed or not.
 
 # <a name="tag-release"></a>Tagging a release
