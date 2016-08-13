@@ -4,6 +4,7 @@
 * [Release Process](Release-Process)
 * [Building and running tests](Building and running tests)
     * [Using `musl` to get a completely static binary](Using `musl` to get a completely static binary)
+    * [Running CockroachDB on a Raspberry Pi](Running CockroachDB on a Raspberry Pi)
 * [Code Coverage](Code Coverage)
 * [Productivity](Productivity)
     * [Multiple GOPATHs](Multiple GOPATHs)
