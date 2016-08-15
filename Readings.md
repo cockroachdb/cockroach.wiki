@@ -18,6 +18,7 @@ Distributed systems lower levels:
 * We use [gossip](https://en.wikipedia.org/wiki/Gossip_protocol) for efficiently transmitting information as well.
     * [The Promise, and Limitations, of Gossip Protocols](http://dl.acm.org/citation.cfm?id=1317382) is a good survey of Gossip. Not everything can (or should) be gossiped, and this paper covers these tradeoffs.
 * Concurrency control is best covered by Andy Pavlo's 15-721 lectures (lecture 3-5).
+* Jeff Hodge's [Notes on distributed systems](https://www.somethingsimilar.com/2013/01/14/notes-on-distributed-systems-for-young-bloods/) from 2013.
 
 Database internals:
 
