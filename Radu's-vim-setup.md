@@ -108,7 +108,19 @@ nmap <F8> :let @/ = "<C-R><C-W>"<CR>:!ag -s -w <C-R><C-W> *<CR>
 ```
 These search for the identifier under the cursor, and set the search register so you can keep searching within files with `n`.
 
-## Radu's config
-You can see my `~/.vimrc` [here](https://github.com/RaduBerinde/config-stuff/blob/05af49d/.vimrc).
 
-My `~/.vim` directory is [here](https://github.com/RaduBerinde/config-stuff/tree/05af49dd91e3f2dc41634ae96e8dd45a9e7fe70d/.vim).
+## CockroachDB logs highlighting
+
+I created a custom syntax highlighting file for log messages. To install, download [crlog.vim](https://github.com/RaduBerinde/config-stuff/blob/master/.vim/syntax/crlog.vim) and put it in `~/.vim/syntax/`. It can be used by setting `filetype=crlog`. I use `/tmp/log` usually, so I have this in my vimrc:
+```
+autocmd BufNewFile,BufRead /tmp/log set filetype=crlog
+```
+
+A screenshot:
+[[log-vim-syntax.jpg]]
+
+
+## Radu's config
+You can see my `~/.vimrc` [here](https://github.com/RaduBerinde/config-stuff/blob/master/.vimrc).
+
+My `~/.vim` directory is [here](https://github.com/RaduBerinde/config-stuff/tree/master/.vim).
