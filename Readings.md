@@ -13,7 +13,9 @@ Once you get the high level picture, you might want to focus on some specific bu
 Distributed systems lower levels:
 
 * Raft provides the lowest level building block on which we distribute work: establishing [consensus](https://en.wikipedia.org/wiki/Consensus_(computer_science)). 
-    * The [extended version of the Raft paper](https://raft.github.io/raft.pdf) is a good start.
+    * The [secret lives of data](http://thesecretlivesofdata.com/raft/) explains Raft through an easy-to-understand animation.
+    * The [extended version of the Raft paper](https://raft.github.io/raft.pdf) is a good next step.
+    * Raft's [github page](https://raft.github.io/) has an in-browser cluster that you can play around with as well as links to publications, talks, and more.
     * Many details that are omitted from the Raft paper can be found in [Diego Ongaro's PhD thesis](https://ongardie.net/var/blurbs/pubs/dissertation.pdf).
 * We use [gossip](https://en.wikipedia.org/wiki/Gossip_protocol) for efficiently transmitting information as well.
     * [The Promise, and Limitations, of Gossip Protocols](http://dl.acm.org/citation.cfm?id=1317382) is a good survey of Gossip. Not everything can (or should) be gossiped, and this paper covers these tradeoffs.
