@@ -5,6 +5,7 @@
 * [Building and running tests](Building and running tests)
     * [Using `musl` to get a completely static binary](Using `musl` to get a completely static binary)
 * [Code Coverage](Code Coverage)
+* [Continuous Integration](TeamCity-Continuous-Integration)
 * [Productivity](Productivity)
     * [Multiple GOPATHs](Multiple GOPATHs)
     * [Ben's Go Emacs setup](Ben's Go Emacs setup)
