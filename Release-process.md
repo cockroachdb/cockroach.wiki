@@ -1,11 +1,7 @@
 # Timeline
 
 1. Wednesday morning: [Pick a sha](#pick-sha)
-1. Thursday:
-  2. [Check cluster status](#check-cluster)
-  2. [Tag the release](#tag-release)
-  2. [Check the binaries](#check-binaries)
-  2. [Update the documentation](#update-docs)
+1. Thursday: everything below.
 
 # <a name="pick-sha"></a>Pick a sha
 
@@ -84,6 +80,10 @@ Platform:    linux amd64
 Go Version:  go1.6.2
 C Compiler:  gcc 4.9.2
 ```
+
+# <a name="reg-cluster"></a>Announce the version to the registration cluster
+
+Instructions for this are internal.
 
 # <a name="update-docs"></a>Update docs and version numbers
 
