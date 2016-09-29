@@ -43,11 +43,11 @@ Otherwise make sure you're pushing to upstream.
 
 # <a name="check-binaries"></a>Checking the binaries
 
-Pushing a tag matching the regexp `beta-[0-9]+` will trigger a circle-ci build.
+Pushing a tag matching the regexp `beta-[0-9]+` will *not* automatically trigger a build.
+Go to TeamCity -> Merge to Mainline, then pick your beta tag from the list of active
+branches. Trigger a build. This currently takes about 40 minutes.
 
-Check its [status](https://circleci.com/gh/cockroachdb/cockroach/). This currently takes about 40 minutes.
-
-If built successfully, new binaries will be pushed S3.
+On success, new binaries will have been pushed S3:
 
 ```bash
 # Check the S3 bucket for the list of binaries.
