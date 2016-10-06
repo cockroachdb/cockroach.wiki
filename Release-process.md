@@ -87,6 +87,14 @@ Instructions for this are internal.
 
 # <a name="update-docs"></a>Update docs and version numbers
 
+
+## Brew recipe
+
+* edit [https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb](https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb)
+* update the `:tag` line to the new tag
+* update the `:revision` line to the new sha
+* send for review and merge
+
 ## Documentation
 
 * Update version and build:
@@ -111,13 +119,6 @@ git log --format=%aN --no-merges beta-2016####..beta-2016#### | sort -u
    * Add the new file to the **Release Notes** section of [https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml)  
 * Once merged, have Jesse re-generate docs and push to `cockroachlabs.com/docs`
 * Add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
-
-## Brew recipe
-
-* edit [https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb](https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb)
-* update the `:tag` line to the new tag
-* update the `:revision` line to the new sha
-* send for review and merge
 
 ## External Communications
 
