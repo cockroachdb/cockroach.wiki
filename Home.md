@@ -9,7 +9,7 @@ CockroachDB is currently in beta. We track issues using 3 milestones:
 
 Issues without a milestone have either not been scheduled or are cleanup work that can be done whenever someone finds the time or inclination.
 
-### 2016 Q4 Roadmap
+### 2016 Roadmap
 
 #### Goals:
 * Developer adoption
@@ -24,8 +24,9 @@ Issues without a milestone have either not been scheduled or are cleanup work th
 * Fully-featured RDBMS
 * Functional UI for cluster management
 
-* Core & Stability
+#### Q4 2016 Roadmap Details
 
+* Core & Stability
   + Continuous load testing on a **100** node cluster
   + Stability
     - Advanced chaos testing
