@@ -12,37 +12,54 @@ Issues without a milestone have either not been scheduled or are cleanup work th
 
 The goals for Q2 are increasing stability and performance at scale, fleshing out additional SQL functionality and kicking off work on distributing SQL execution.
 
-### Q2 Roadmap
+### Q4 Roadmap
 
 * Core & Stability
 
-  + Continuous load testing on a 10 node cluster
-  + Test clusters with increasingly large range counts (10k ranges, ~500GB)
-  + Improve rebalancing heuristics
-  + Verify on-the-wire and on-disk compatibility between versions
-  + Infrastructure for data migrations
+  + Continuous load testing on a **100** node cluster
+  + Stability
+    - Advanced chaos testing
+    - Jepsen
+  + Test clusters with increasingly large range counts (1M ranges, ~37TB)
+  + Linear scaling (up to 64 nodes, 3, 10 node clusters with p99 latency with 2.5x p50)
+  + Cross datacenter deployments (intra-region, inter-region, inter-continental)
+  + Functionality
+    - Infrastructure for data migrations
+    - Epoch based range leases
+    - Rebalancing of leaseholders
+    - Raft pre-vote RPC
+    - Parallelized dist sender
+    - Quiescence improvements (in presence of down replicas)
+    - Zone config expressiveness
+    - Measure clock skew faster than max clock-offset (high/low max-offset)
+    - Queues for high contention
+    - Leader lease optimizations
 
 * SQL Functionality
 
-  + FOREIGN KEY constraints
-  + CREATE SEQUENCE / SERIAL column type
-  + Dump/restore of SQL data+metadata
-  + Improve type inference
-  + Improve testing of postgres-client compatibility
-
-* Distributed SQL
-
-  + Push-down filtering to ranges
-  + Push-down updates to ranges
-  + Infrastructure for distributed joins / aggregations
-    - Stretch goal: inner joins
+  + Support top 5 ORMs
+  + Improve performance and isolation for online schema changes
+  + Online upgrades
+  + Views
+  + Parallelized driver
+  + Collations
+  + Fuzz testing
+  + Enterprise backup / restore
+  + Bulk ingest
+  + Password-based PGWire
+  + Robustness
+    - Minimize resource usage blowups
+    - Draining on node shutdown
+  + Distributed SQL
+    - Read-only queries (filtering, sorting, aggregations, joins)
+    - Push-down filtering to ranges
 
 * UI
 
-  + Adjustable graph timescales
-  + Flesh out databases and tables pages
-  + Tooltips on all graphs
-  + Provide standard hooks for timeseries data (e.g. Prometheus)
+  + UI/UX revamp (explore a new information architecture, reskin UI)
+  + Improve graphing facility (readability, performance, time scales, UX)
+  + Snappy performance
+  + Auto-pruning of time series data
 
 ### 2016 Roadmap
 
@@ -51,75 +68,31 @@ The goals for Q2 are increasing stability and performance at scale, fleshing out
 * Ready for production deployment
 
 #### Themes (near term):
-* Core scalability
-* Core stability
-* Multi-node performance
-* More SQL support
-* Functional UI for operational debugging
+* Core DB
+  - Scalability
+  - Stability
+  - Performance
+* Varied cluster deployments & tools
+* Fully-featured RDBMS
+* Functional UI for cluster management
 
 #### Themes (long term):
 * Easiest production deployment
-* Stable and performant
-* Production readiness
-* Support developer use cases
-
-#### Projects
-* Stability
-  + Rebalancing
-  + Repair throttling
-  + Raft log growth/throttling
-  + Large range splitting
-  + Query throttling
-
-* Performance
-  + Lazy raft loading
-  + Bulk loading
-  + Coalesced heartbeats
-  + Leader lease optimizations
-  + Raft log replacement
-
-* Production readiness
-  + Migrations
-    - Leader-proposed raft
-    - System table addition / schema change
-  + Test infrastructure
-  + Monitoring integration
-  + Deployment recipes (kubernetes, mesosphere, docker swarm)
-  + Certificate management
-
-* UI
-  + User login
-  + User management
-  + In flight schema changes
-  + Slow queries
-  + Distributed query plans
-
-* SQL Features
-  + Dump / Load
-  + Incremental backup / restore
-  + Distributed SQL...JOINs
-  + Foreign keys
-  + Column families
-  + Sequences or SERIAL
-  + Interleaved tables
-  + ORM compatibility
-  + Online schema changes
+* Stability, performance at 100+ node clusters
+* Production readiness (backup restore, security)
+* Support more developer use cases (geo-replication)
 
 ### 2017 Product Roadmap
-* Blob storage
-
 * Security
   + Encryption at rest
   + Macaroons
 
 * SQL Features
-  + Window functions
   + Common table expressions [#7029](https://github.com/cockroachdb/cockroach/issues/7029)
-  + VIEWs (non-materialized)
+  + VIEWs (materialized)
   + ARRAY column type
   + STRUCT column type
   + MAP/JSON column type
-  + CREATE TABLE … AS
   + CREATE TEMPORARY TABLE
   + Client proxy/load-balancer
   + Full-text indexes
@@ -129,9 +102,17 @@ The goals for Q2 are increasing stability and performance at scale, fleshing out
   + Stored procedures
   + Change feeds
 
+* UI
+  + User login
+  + User management
+  + In flight schema changes
+  + Slow queries
+  + Distributed query plans
+
 * Core
   + Rebalancing: copysets/chainsets
   + Range merging
+  + Raft log replacement (?)
 
 * Multi-tenancy
   + Resource isolation [#7003](https://github.com/cockroachdb/cockroach/issues/7003)
@@ -140,7 +121,8 @@ The goals for Q2 are increasing stability and performance at scale, fleshing out
 
 * Misc
   + Go-fuzz testing (SQL parsing/execution, pgwire parsing)
-  + Data sovereignty
+  + Data sovereignty / Geo replication
+  + Blob storage
 
 ## Frequently Asked Questions (FAQ)
 ### Why the name Cockroach?
