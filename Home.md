@@ -9,7 +9,20 @@ CockroachDB is currently in beta. We track issues using 3 milestones:
 
 Issues without a milestone have either not been scheduled or are cleanup work that can be done whenever someone finds the time or inclination.
 
-### Q4 Roadmap
+### 2026 Q4 Roadmap
+
+#### Goals:
+* Developer adoption
+* Ready for production deployment
+
+#### Themes (near term):
+* Core DB
+  - Scalability
+  - Stability
+  - Performance
+* Varied cluster deployments & tools
+* Fully-featured RDBMS
+* Functional UI for cluster management
 
 * Core & Stability
 
@@ -58,28 +71,9 @@ Issues without a milestone have either not been scheduled or are cleanup work th
   + Snappy performance
   + Auto-pruning of time series data
 
-### 2016 Roadmap
-
-#### Goals:
-* Developer adoption
-* Ready for production deployment
-
-#### Themes (near term):
-* Core DB
-  - Scalability
-  - Stability
-  - Performance
-* Varied cluster deployments & tools
-* Fully-featured RDBMS
-* Functional UI for cluster management
-
-#### Themes (long term):
-* Easiest production deployment
-* Stability, performance at 100+ node clusters
-* Production readiness (backup restore, security)
-* Support more developer use cases (geo-replication)
 
 ### 2017 Product Roadmap
+
 * Security
   + Encryption at rest
   + Macaroons
