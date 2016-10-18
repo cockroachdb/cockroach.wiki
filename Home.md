@@ -4,13 +4,10 @@ Welcome to the cockroach wiki!
 
 CockroachDB is currently in beta. We track issues using 3 milestones:
 
-* [Q2](https://github.com/cockroachdb/cockroach/issues?q=is%3Aopen+is%3Aissue+milestone%3AQ2) is for work to be completed in the current quarter.
 * [1.0](https://github.com/cockroachdb/cockroach/milestones/1.0) is for work to be completed by the 1.0 release.
 * [Later](https://github.com/cockroachdb/cockroach/milestones/Later) is for work to be completed **after** the 1.0 release.
 
 Issues without a milestone have either not been scheduled or are cleanup work that can be done whenever someone finds the time or inclination.
-
-The goals for Q2 are increasing stability and performance at scale, fleshing out additional SQL functionality and kicking off work on distributing SQL execution.
 
 ### Q4 Roadmap
 
