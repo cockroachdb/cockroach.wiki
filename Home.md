@@ -9,7 +9,7 @@ CockroachDB is currently in beta. We track issues using 3 milestones:
 
 Issues without a milestone have either not been scheduled or are cleanup work that can be done whenever someone finds the time or inclination.
 
-### 2026 Q4 Roadmap
+### 2016 Q4 Roadmap
 
 #### Goals:
 * Developer adoption
