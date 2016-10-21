@@ -119,6 +119,13 @@ autocmd BufNewFile,BufRead /tmp/log set filetype=crlog
 A screenshot:
 [[log-vim-syntax.jpg]]
 
+## Irfan's crlfmt plugin
+
+Irfan built a [plugin](https://github.com/irfansharif/vim-crlfmt) to automatically run `crlfmt`.
+
+```
+git clone https://github.com/irfansharif/vim-crlfmt.git ~/.vim/bundle/vim-crlfmt
+```
 
 ## Radu's config
 You can see my `~/.vimrc` [here](https://github.com/RaduBerinde/config-stuff/blob/master/.vimrc).
