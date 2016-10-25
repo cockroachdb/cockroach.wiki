@@ -1,4 +1,4 @@
-Welcome to the cockroach wiki!
+Welcome to the CockroachDB wiki!
 
 ## Roadmap
 
