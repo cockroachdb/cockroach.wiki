@@ -117,5 +117,5 @@ Issues without a milestone have either not been scheduled or are cleanup work th
   + Blob storage
 
 ## Frequently Asked Questions (FAQ)
-### Why the name Cockroach?
+### Why the name CockroachDB?
 It is evocative of the properties of the system we are trying to build. Cockroaches are hard to kill, spread easily, and evolve quickly. “Roach Motel” would also be a great name for a hosting service.
