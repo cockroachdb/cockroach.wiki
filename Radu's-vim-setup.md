@@ -121,7 +121,7 @@ A screenshot:
 
 ## Irfan's crlfmt plugin
 
-Irfan built a [plugin](https://github.com/irfansharif/vim-crlfmt) to automatically run `crlfmt`.
+Irfan Sharif built a [plugin](https://github.com/irfansharif/vim-crlfmt) to automatically run [`crlfmt`](https://github.com/cockroachdb/crlfmt), our style linter for Go code that enforces the CockroachDB Style Guide found [here](https://github.com/cockroachdb/cockroach/blob/master/STYLE.md).
 
 ```
 git clone https://github.com/irfansharif/vim-crlfmt.git ~/.vim/bundle/vim-crlfmt
