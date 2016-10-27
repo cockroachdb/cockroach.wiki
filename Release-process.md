@@ -34,7 +34,14 @@ If `cockroach/cockroachdb` is your origin branch, use
 ```
 $ git push origin ${BETA_TAG}
 ```
-Otherwise make sure you're pushing to upstream.
+
+If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
+
+```
+git remote set-url origin git@github.com:cockroachdb/cockroach.git
+```
+
+Otherwise, make sure you're pushing to upstream.
 
 
 # <a name="check-binaries"></a>Checking the binaries
