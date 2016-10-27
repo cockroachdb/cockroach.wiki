@@ -28,7 +28,7 @@ In some rare circumstances, TeamCity will fail to notice a new pull request on G
 To do this, navigate to the [GitHub CI](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_UnitTests) page. Click the `...` button next to the `Run` button to enter the Run Custom Build dialog. Select the branch number of your pull request under the `Changes` tab and click run - TeamCity will then run your tests and report status to GitHub.
 
 # Release builds
-When code is merged to `master`, TeamCity's [Release](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster) job gets triggered for that branch. This job triggers all of the tests run by GitHub CI and posts any failures as GitHub issues. If there are no failures and the updated branch is `master`, it will kick off a set of binary builds and push them to Docker Hub and our binary release storage area in AWS S3.
+When code is merged to `master`, TeamCity's [Release Build](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster) job gets triggered for that branch. This job triggers all of the tests run by GitHub CI and posts any failures as GitHub issues. If there are no failures and the updated branch is `master`, it will kick off a set of binary builds and push them to Docker Hub and our binary release storage area in AWS S3.
 
 # Nightly tests
 There are an additional set of tests that get run each night against `master`. They live under the Nightlies superproject and get triggered by the All Nightly Tests job.
