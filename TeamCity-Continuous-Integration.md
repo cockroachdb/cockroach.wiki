@@ -16,7 +16,7 @@ TeamCity represents GitHub pull requests by branches named by the number of the 
 
 
 ## Retriggering Github CI
-If tests fail on a pull request due to a flaky test or some other kind of transient error, you can retrigger the tests from TeamCity by running the GitHub CI job against the pull request branch you're trying to rebuild. Make sure to rebuild the GitHub CI job itself and not any of the individual test jobs - those will be automatically triggered when you request a GitHub CI build.
+If tests fail on a pull request due to a flaky test or some other kind of transient error, you can retrigger the tests from TeamCity by running the GitHub CI job against the pull request branch you're trying to rebuild. Make sure to rebuild the GitHub CI job itself and not any of the individual test jobs - those sub-jobs that failed will be automatically triggered when you request a GitHub CI build.
 
 Here's a mini screencast of how to view a test failure and retrigger TeamCity from a failed status check on GitHub:
 
