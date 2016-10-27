@@ -40,7 +40,7 @@ Otherwise make sure you're pushing to upstream.
 # <a name="check-binaries"></a>Checking the binaries
 
 Pushing a tag matching the regexp `beta-[0-9]+` will *not* automatically trigger a build.
-Go to TeamCity -> Merge to Mainline, then pick your beta tag from the list of active
+Go to `TeamCity -> Release Build`, then pick your beta tag from the list of active
 branches. Trigger a build. This currently takes about 40 minutes.
 
 On success, new binaries will have been pushed S3:
