@@ -38,6 +38,7 @@ $ git push origin ${BETA_TAG}
 If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
 
 ```
+# run this only if you have issues pushing the tag
 git remote set-url origin git@github.com:cockroachdb/cockroach.git
 ```
 
