@@ -35,7 +35,7 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 * ORM (Object-Relational Mapping): a piece of software used by an app to access a DB 
 * Production monkey: person deploying new versions and maintaining test clusters during a week
 * Range: a portion of the data in a DB
-* Reg cluster: prod cluster on GCE storing our usage stats
+* Reg cluster: production cluster on Google Cloud storing our usage stats
 * Replication factor: how many copies there are of each Range in a DB or Zone
 * Replica: one of the copies of some Range in a DB or Zone
 * Rho: test cluster on GCE
