@@ -7,7 +7,9 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 - if you're just starting at Cockroach Labs
 - if you've been at Cockroach Labs for a while but somehow you missed an explanation and you've never dared asking since then
 
-**If you wish to have some more words explained, just ask!**
+**If you wish to have some more words explained, just ask!** 
+
+**The definitions should be given in Simple English. If you find them difficult to understand, ask to clarify!**
 
 * Aphyr: the usual name Kyle Kingsbury goes by
 * AWS (Amazon Web Services): Amazon's Cloud hosting
@@ -30,6 +32,7 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 * Mongo: short for MongoDB, another DB product we hear about often
 * OLAP (Online Analytics Processing): a class of applications where the most common queries are long and touch most of the data at a time with complex computations -- contrast with OLTP
 * OLTP (Online Transaction Processing): a class of applications where the most common queries are short and touch a bit of data at a time with simple computations -- contrast with OLAP
+* ORM (Object-Relational Mapping): a piece of software used by an app to access a DB 
 * Production monkey: person deploying new versions and maintaining test clusters during a week
 * Range: a portion of the data in a DB
 * Reg cluster: prod cluster on GCE storing our usage stats
