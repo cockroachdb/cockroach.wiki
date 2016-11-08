@@ -20,6 +20,7 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 * Chaos: testing method that stops nodes in a test cluster unpredictably
 * Chaos monkey: program that performs chaos testing
 * CI (Continuous integration): program that runs tests and produces reports automatically in the background
+* Cloud: someone else's computer
 * Code yellow: moving an issue to top company priority (idea comes from Google)
 * Cutting the release: selecting one particular version of the product to publish out
 * Data sovereignty: the demand for some apps/companies to have data located in specific places geographically, for example in EU data for citizens must be hosted in the EU
