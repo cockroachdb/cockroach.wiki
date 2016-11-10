@@ -108,7 +108,8 @@ Instructions for this are internal.
 * Update version and build:
   * Edit [https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml)
   * Update the `version: ` line with the new tag
-  * Update the `build: ` line with the new tag and build date
+  * Update the `build_time: ` line with the new tag and build date
+  * Update the `start_time: ` line to any time after the build_time
 * If a new top-level SQL statement was added, add it to the `specs` list in `github.com/cockroachdb/docs/generate/main.go`.
 * Update cockroach.
 * Update auto-generated SQL diagrams and functions and operators:
