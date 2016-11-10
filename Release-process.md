@@ -9,7 +9,21 @@
 `$ BETA_SHA="$(git rev-parse origin/master)"`
 
 * Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `beta` or `gamma`, and a race-enabled build on `rho`
-* Create an issue named `beta-YYYYMMDD` where YYYYMMDD is the release date (next day). Mention the sha you picked and the deployment status.
+* Create an issue named `beta-YYYYMMDD` where YYYYMMDD is the release date (next day). Paste in the release process template below, filling in the candidate SHA and deployment status.
+
+```
+The candidate SHA is XXX EDIT ME XXX.
+Deployment status is XXX EDIT ME XXX.
+
+[Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
+- [ ] Check and verify cluster status
+- [ ] Tag release and push tag
+- [ ] [Trigger release build](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster)
+- [ ] Check and verify binaries
+- [ ] [Announce version to the registration cluster](https://github.com/cockroachlabs/production)
+- [ ] Update homebrew
+```
+
 
 # <a name="check-cluster"></a>Check cluster status
 
