@@ -30,10 +30,12 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 * GCE (Google Compute Engine): Google's Cloud hosting
 * Git: a tool and database to store and share source code
 * Jepsen: a tool that tests databases in a harsh way, made by Aphyr; also the name of Aphyr's blog about database testing
+* Merge: the action of accepting a PR to the main product
 * Mongo: short for MongoDB, another DB product we hear about often
 * OLAP (Online Analytics Processing): a class of applications where the most common queries are long and touch most of the data at a time with complex computations -- contrast with OLTP
 * OLTP (Online Transaction Processing): a class of applications where the most common queries are short and touch a bit of data at a time with simple computations -- contrast with OLAP
 * ORM (Object-Relational Mapping): a piece of software used by an app to access a DB 
+* PR (Pull Request): a proposal for a change to the source code submitted for review to colleagues. See "merge"
 * Production monkey: person deploying new versions and maintaining test clusters during a week
 * Range: a portion of the data in a DB
 * Reg cluster: production cluster on Google Cloud storing our usage stats
