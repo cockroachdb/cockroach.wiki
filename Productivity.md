@@ -15,3 +15,4 @@ There is also a [Chrome extension](https://sourcegraph.com/blog/117137298659/an-
  * [Code hacks](Code hacks)
  * [licence cla PR glitch](licence cla PR glitch)
  * [Developing-on-AWS-or-GCE](Developing-on-AWS-or-GCE)
+ * [Automatic range generation](Range-Generation)
