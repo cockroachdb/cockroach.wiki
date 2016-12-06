@@ -11,6 +11,7 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 
 **The definitions should be given in Simple English. If you find them difficult to understand, ask to clarify!**
 
+* aggregation: an operation that a client app can perform in SQL to simplify a lot of data into a simple result (e.g. counting)
 * Aphyr: the usual name Kyle Kingsbury goes by
 * AWS (Amazon Web Services): Amazon's Cloud hosting
 * Azure: Microsoft's Cloud hosting
