@@ -96,7 +96,7 @@ Build Tag:   beta-20170105
 Build Time:  2017/01/05 17:52:05
 Platform:    darwin amd64
 Go Version:  go1.7.3
-C Compiler:  4.2.1 Compatible Clang 3.8.0 (tags/RELEASE_380/final)```
+C Compiler:  4.2.1 Compatible Clang 3.8.0 (tags/RELEASE_380/final)
 Build Deps:
   github.com/cockroachdb/cockroach         e1ef4ec96659ef27ff29d923014f416070a982b6
   github.com/cockroachdb/cockroach/vendor  1e2620560b6dc0b7f97e0739e874cbe3386fe5a7
