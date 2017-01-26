@@ -1,7 +1,7 @@
 # Timeline
 
 1. Wednesday morning: [Pick a sha](#pick-sha)
-1. Thursday: everything below.
+2. Thursday: everything below.
 
 # <a name="pick-sha"></a>Pick a sha
 
@@ -71,6 +71,12 @@ Deployment status is XXX EDIT ME XXX.
    Otherwise, make sure you're pushing to upstream.
 
 5. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
+
+# <a name="trigger-build"></a>Trigger release build
+
+1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster) in teamcity.
+2. In the **Active branches** drop-down, select the beta branch (the branch that matches the beta tag).
+3. Click **Run** in the upper right.
 
 # <a name="check-binaries"></a>Checking the binaries
 
