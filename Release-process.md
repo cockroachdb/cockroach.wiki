@@ -35,31 +35,42 @@ Deployment status is XXX EDIT ME XXX.
 
 # <a name="tag-release"></a>Tagging a release
 
-```bash
-# Sync to the commit you want to use
-$ BETA_SHA="xxxxxxxxx"
-$ git checkout ${BETA_SHA}
+1. Sync to the commit you want to use:
 
-# Determine the tag name: beta-YYYYMMDD
-$ BETA_TAG="beta-$(date +"%Y%m%d")"
+   ```bash
+   $ BETA_SHA="xxxxxxxxx"
+   $ git checkout ${BETA_SHA}
+   ```
 
-# Add and push a git tag
-$ git tag ${BETA_TAG}
-```
-If `cockroach/cockroachdb` is your origin branch, use
-```
-$ git push origin ${BETA_TAG}
-```
+2. Define the tag name in `beta-YYYYMMDD` format:
 
-If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
+   ```bash
+   $ BETA_TAG="beta-$(date +"%Y%m%d")"
+   ```
 
-```bash
-# run this only if you have issues pushing the tag
-git remote set-url origin git@github.com:cockroachdb/cockroach.git
-```
+3. Add a git tag:
 
-Otherwise, make sure you're pushing to upstream.
+   ```
+   $ git tag ${BETA_TAG}
+   ```
 
+4. Push the git tag:
+
+   If `cockroach/cockroachdb` is your origin branch, use:
+
+   ```
+   $ git push origin ${BETA_TAG}
+   ```
+
+   If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
+
+   ```bash
+   $ git remote set-url origin git@github.com:cockroachdb/cockroach.git
+   ```
+
+   Otherwise, make sure you're pushing to upstream.
+
+5. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
 
 # <a name="check-binaries"></a>Checking the binaries
 
