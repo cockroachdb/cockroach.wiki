@@ -33,7 +33,7 @@ Deployment status is XXX EDIT ME XXX.
 * Document any known problems in the `beta-YYYYMMDD` issue. Specify whether they are new since the latest beta release.
 * Go/nogo decision: this is very subjective. Discuss whether to proceed or not.
 
-# <a name="tag-release"></a>Tagging a release
+# <a name="tag-release"></a>Tag the release
 
 1. Sync to the commit you want to use:
 
@@ -72,13 +72,13 @@ Deployment status is XXX EDIT ME XXX.
 
 5. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
 
-# <a name="trigger-build"></a>Trigger release build
+# <a name="trigger-build"></a>Trigger the release build
 
 1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster) in teamcity.
 2. In the **Active branches** drop-down, select the beta branch (the branch that matches the beta tag).
 3. Click **Run** in the upper right.
 
-# <a name="check-binaries"></a>Checking the binaries
+# <a name="check-binaries"></a>Check the binaries
 
 Pushing a tag matching the regexp `beta-[0-9]+` will *not* automatically trigger a build.
 Go to `TeamCity -> Release Build`, then pick your beta tag from the list of active
