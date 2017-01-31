@@ -29,6 +29,7 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 * Encryption at rest: have the data encrypted in the database, not only when queried by clients
 * Gamma: test cluster on GCE
 * GCE (Google Compute Engine): Google's Cloud hosting
+* GIS (Geographical Information System): stuff needed to put geographical coordinates in a database
 * Git: a tool and database to store and share source code
 * Jepsen: a tool that tests databases in a harsh way, made by Aphyr; also the name of Aphyr's blog about database testing
 * Merge: the action of accepting a PR to the main product
