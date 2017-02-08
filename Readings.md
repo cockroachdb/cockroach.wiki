@@ -44,5 +44,5 @@ Other database systems:
 * [ql](https://github.com/cznic/ql): go embedded database, potentially interesting to look at implementation details
 * [TiDB](https://github.com/pingcap/tidb): SQL over distributed transactional KV in go
 
-Other readings (perhaps non-DB specific):
+### Other readings (not necessarily DB-specific)
 * [MTS sketch](https://arxiv.org/pdf/1611.01853.pdf) for cardinality estimation.
