@@ -43,3 +43,6 @@ Other database systems:
 * [VoltDB](https://www.openhub.net/p/voltdb/) (evolved from [H-Store](http://hstore.cs.brown.edu/))
 * [ql](https://github.com/cznic/ql): go embedded database, potentially interesting to look at implementation details
 * [TiDB](https://github.com/pingcap/tidb): SQL over distributed transactional KV in go
+
+More specific readings:
+* [MTS sketch](https://arxiv.org/pdf/1611.01853.pdf) for cardinality estimation.
