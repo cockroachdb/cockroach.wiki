@@ -143,7 +143,7 @@ Instructions for this are internal.
 * edit [https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb](https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb)
 * update the `:tag` line to the new tag
 * update the `:revision` line to the new sha
-* send for review and merge
+* send PR and merge (review not required)
 
 ## Documentation
 
@@ -160,14 +160,15 @@ Instructions for this are internal.
 * Write release notes:
 ```bash
 # Get the list of all merged changes between two betas:
-git log  --merges beta-2016####..beta-2016####
+git log --merges beta-2017####..beta-2017####
 # Get the count of merges:
-git log --oneline --merges beta-2016####..beta-2016#### | wc -l
+git log --oneline --merges beta-2017####..beta-2017#### | wc -l
 # Get the list of contributors:
-git log --format=%aN --no-merges beta-2016####..beta-2016#### | sort -u
+git log --format=%aN --no-merges beta-2017####..beta-2017#### | sort | uniq -c |sort -n
 ```
+   * See https://github.com/cockroachdb/cockroach/compare/beta-20170126...beta-20170209 (editing the url; use the candidate SHA if the new tag hasn't been pushed yet) for a list of all new changes in the beta.
    * Add release notes as a new `<build-name>.md` file in root directory
-   * Add the new file to the **Release Notes** section of [https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml)  
+   * Add the new file to the **Release Notes** section of [https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml). Move the last entry in the list to [older-versions.md](https://github.com/cockroachdb/docs/blob/gh-pages/older-versions.md)
 * Once merged, have Jesse re-generate docs and push to `cockroachlabs.com/docs`
 * Add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
 
