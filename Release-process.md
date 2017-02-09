@@ -96,7 +96,7 @@ $ aws s3 ls s3://binaries.cockroachdb.com
 
 # On linux: check the linux binary.
 $ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.linux-amd64.tgz | tar xz
-$ ./cockroach-${BETA_TAG}.linux-amd64/cockroach version --deps
+$ ./cockroach-${BETA_TAG}.linux-amd64/cockroach version
 Build Tag:   beta-20170105
 Build Time:  2017/01/05 17:47:53
 Platform:    linux amd64
@@ -108,7 +108,7 @@ Build Deps:
 
 # On OSX: check the darwin binary.
 $ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.darwin-10.9-amd64.tgz | tar xz
-$ ./cockroach-${BETA_TAG}.darwin-10.9-amd64/cockroach version --deps
+$ ./cockroach-${BETA_TAG}.darwin-10.9-amd64/cockroach version
 Build Tag:   beta-20170105
 Build Time:  2017/01/05 17:52:05
 Platform:    darwin amd64
@@ -119,7 +119,7 @@ Build Deps:
   github.com/cockroachdb/cockroach/vendor  1e2620560b6dc0b7f97e0739e874cbe3386fe5a7
 
 # Check the docker image.
-$ docker run cockroachdb/cockroach:${BETA_TAG} version --deps
+$ docker run cockroachdb/cockroach:${BETA_TAG} version
 Status: Downloaded newer image for cockroachdb/cockroach:beta-20170105
 Build Tag:   beta-20170105
 Build Time:  2017/01/05 17:47:53
