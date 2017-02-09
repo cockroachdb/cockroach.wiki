@@ -97,38 +97,38 @@ $ aws s3 ls s3://binaries.cockroachdb.com
 # On linux: check the linux binary.
 $ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.linux-amd64.tgz | tar xz
 $ ./cockroach-${BETA_TAG}.linux-amd64/cockroach version
-Build Tag:   beta-20170105
-Build Time:  2017/01/05 17:47:53
-Platform:    linux amd64
-Go Version:  go1.7.3
-C Compiler:  gcc 4.9.2
-Build Deps:
-  github.com/cockroachdb/cockroach         e1ef4ec96659ef27ff29d923014f416070a982b6
-  github.com/cockroachdb/cockroach/vendor  1e2620560b6dc0b7f97e0739e874cbe3386fe5a7
+Build Tag:    beta-20170209
+Build Time:   2017/02/09 16:11:47
+Distribution: CCL
+Platform:     linux amd64
+Go Version:   go1.7.5
+C Compiler:   gcc 4.9.3
+Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
+Build Type:   release
 
 # On OSX: check the darwin binary.
 $ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.darwin-10.9-amd64.tgz | tar xz
 $ ./cockroach-${BETA_TAG}.darwin-10.9-amd64/cockroach version
-Build Tag:   beta-20170105
-Build Time:  2017/01/05 17:52:05
-Platform:    darwin amd64
-Go Version:  go1.7.3
-C Compiler:  4.2.1 Compatible Clang 3.8.0 (tags/RELEASE_380/final)
-Build Deps:
-  github.com/cockroachdb/cockroach         e1ef4ec96659ef27ff29d923014f416070a982b6
-  github.com/cockroachdb/cockroach/vendor  1e2620560b6dc0b7f97e0739e874cbe3386fe5a7
+Build Tag:    beta-20170209
+Build Time:   2017/02/09 16:15:10
+Distribution: CCL
+Platform:     darwin amd64
+Go Version:   go1.7.4
+C Compiler:   4.2.1 Compatible Clang 3.8.0 (tags/RELEASE_380/final)
+Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
+Build Type:   release
 
 # Check the docker image.
 $ docker run cockroachdb/cockroach:${BETA_TAG} version
-Status: Downloaded newer image for cockroachdb/cockroach:beta-20170105
-Build Tag:   beta-20170105
-Build Time:  2017/01/05 17:47:53
-Platform:    linux amd64
-Go Version:  go1.7.3
-C Compiler:  gcc 4.9.2
-Build Deps:
-  github.com/cockroachdb/cockroach         e1ef4ec96659ef27ff29d923014f416070a982b6
-  github.com/cockroachdb/cockroach/vendor  1e2620560b6dc0b7f97e0739e874cbe3386fe5a7
+Status: Downloaded newer image for cockroachdb/cockroach:beta-20170209
+Build Tag:    beta-20170209
+Build Time:   2017/02/09 16:11:47
+Distribution: CCL
+Platform:     linux amd64
+Go Version:   go1.7.5
+C Compiler:   gcc 4.9.3
+Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
+Build Type:   release
 ```
 
 # <a name="reg-cluster"></a>Announce the version to the registration cluster
