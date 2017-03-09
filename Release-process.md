@@ -131,6 +131,8 @@ Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
 Build Type:   release
 ```
 
+On macOS, `scripts/verify-release-binaries.sh` will perform the above steps automatically. (On Linux, the script will be unable to verify the macOS binaries.) You'll need the [AWS CLI installed](https://aws.amazon.com/cli/).
+
 # <a name="reg-cluster"></a>Announce the version to the registration cluster
 
 Instructions for this are internal.
