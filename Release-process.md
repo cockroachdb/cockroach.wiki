@@ -144,7 +144,6 @@ Instructions for this are internal.
 
 * edit [https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb](https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb)
 * update the `:tag` line to the new tag
-* update the `:revision` line to the new sha
 * send PR and merge (review not required)
 
 ## Documentation
