@@ -21,7 +21,7 @@ Deployment status is XXX EDIT ME XXX.
 - [ ] [Trigger release build](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster)
 - [ ] Check and verify binaries
 - [ ] Announce version to the registration cluster - see internal production instructions
-- [ ] Update homebrew
+- [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
 - [ ] Update docs
 - [ ] External communications for release
 ```
