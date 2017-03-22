@@ -72,17 +72,12 @@ Deployment status is XXX EDIT ME XXX.
 
 5. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
 
-# <a name="trigger-build"></a>Trigger the release build
+# <a name="trigger-build"></a>Trigger the release build and check the binaries
 
+Pushing a tag matching the regexp `beta-[0-9]+` will *not* automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
 1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster) in teamcity.
 2. In the **Active branches** drop-down, select the beta branch (the branch that matches the beta tag).
 3. Click **Run** in the upper right.
-
-# <a name="check-binaries"></a>Check the binaries
-
-Pushing a tag matching the regexp `beta-[0-9]+` will *not* automatically trigger a build.
-Go to `TeamCity -> Release Build`, then pick your beta tag from the list of active
-branches. Trigger a build. This currently takes about 40 minutes.
 
 On success, new binaries will have been pushed S3:
 
