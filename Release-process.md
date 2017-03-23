@@ -79,7 +79,7 @@ Pushing a tag matching the regexp `beta-[0-9]+` will *not* automatically trigger
 2. In the **Active branches** drop-down, select the beta branch (the branch that matches the beta tag).
 3. Click **Run** in the upper right.
 
-On success, new binaries will have been pushed S3:
+On success, new binaries will have been pushed S3. See them in the [WEB UI](https://console.aws.amazon.com/s3/buckets/binaries.cockroachdb.com/?region=us-west-2&tab=overview) or:
 
 ```bash
 # Check the S3 bucket for the list of binaries.
