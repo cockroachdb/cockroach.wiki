@@ -137,7 +137,7 @@ Instructions for this are internal.
 
 ## Brew recipe
 
-* edit [https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb](https://github.com/cockroachdb/cockroach/blob/master/build/cockroach.rb)
+* edit [https://github.com/cockroachdb/homebrew-cockroach/blob/master/Formula/cockroach.rb](https://github.com/cockroachdb/homebrew-cockroach/blob/master/Formula/cockroach.rb)
 * update the `:tag` line to the new tag
 * send PR and merge (review not required)
 
