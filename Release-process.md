@@ -151,7 +151,7 @@ Otherwise:
   $ git clone https://github.com/cockroachdb/homebrew-cockroach.git
   $ git checkout -b ${BETA_TAG}
   ```
-* Open [https://github.com/cockroachdb/homebrew-cockroach/blob/master/Formula/cockroach.rb](Formula/cockroach.rb).
+* Open [Formula/cockroach.rb](https://github.com/cockroachdb/homebrew-cockroach/blob/master/Formula/cockroach.rb).
 
 * Update the `url` and `version` lines with the new version. You'll need to update the `sha256` line with the SHA-256 hash of the source archive. Something like the following should do the trick:
 
