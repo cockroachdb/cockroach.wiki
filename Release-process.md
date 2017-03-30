@@ -137,9 +137,39 @@ Instructions for this are internal.
 
 ## Brew recipe
 
-* edit [https://github.com/cockroachdb/homebrew-cockroach/blob/master/Formula/cockroach.rb](https://github.com/cockroachdb/homebrew-cockroach/blob/master/Formula/cockroach.rb)
-* update the `:tag` line to the new tag
-* send PR and merge (review not required)
+If you have Homebrew, just run:
+
+```shell
+$ brew bump-formula-pr --url=https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.src.tgz --version=${BETA_TAG} cockroachdb/cockroach/cockroach` 
+```
+
+Otherwise:
+
+* Check out the Homebrew tap repository and make a branch.
+
+  ```
+  $ git clone https://github.com/cockroachdb/homebrew-cockroach.git
+  $ git checkout -b ${BETA_TAG}
+  ```
+* Open [https://github.com/cockroachdb/homebrew-cockroach/blob/master/Formula/cockroach.rb](Formula/cockroach.rb).
+
+* Update the `url` and `version` lines with the new version. You'll need to update the `sha256` line with the SHA-256 hash of the source archive. Something like the following should do the trick:
+
+   ```
+  curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.src.tgz | shasum -a 256
+  ```
+* Send PR.
+
+Either way, after you send the PR, ask someone to verify the PR before you merge. They need to run the following:
+
+```shell
+$ brew tap cockroachdb/cockroach
+$ cd $(brew --repo cockroachdb)
+$ git checkout ${BETA_TAG}
+$ brew install cockroach
+```
+
+and verify the installed `cockroach` binary.
 
 ## Documentation
 
