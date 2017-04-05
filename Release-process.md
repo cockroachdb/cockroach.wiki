@@ -8,7 +8,7 @@
 * Pick a sha, usually latest green master
 `$ BETA_SHA="$(git rev-parse origin/master)"`
 
-* Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `beta` or `gamma`, and a race-enabled build on `rho`
+* Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `omega` or `adriatic`, and a race-enabled build on `cerulean`
 * Create an issue named `beta-YYYYMMDD` where YYYYMMDD is the release date (next day). Paste in the release process template below, filling in the candidate SHA and deployment status.
 
 ```
