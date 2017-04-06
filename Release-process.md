@@ -140,7 +140,7 @@ Instructions for this are internal.
 If you have Homebrew, just run:
 
 ```shell
-$ brew bump-formula-pr --url=https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.src.tgz --version=${BETA_TAG} cockroachdb/cockroach/cockroach` 
+$ brew bump-formula-pr --url=https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.src.tgz --version=${BETA_TAG} cockroachdb/cockroach/cockroach 
 ```
 
 Otherwise:
