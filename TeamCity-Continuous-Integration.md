@@ -19,7 +19,9 @@ Some tests, such as the SQL Logic Tests, produce artifacts like extra logs that 
 
 For example, when the nightly stress job or master branch test failure detector posts a comment to GitHub, it will link to the top-level `GitHub CI` job. Let's look at #14632, for example. After clicking the link to the failing TeamCity build, click (or hover) the Artifacts link next to the failing build, not the one on the top right:
 
-![image](https://cloud.githubusercontent.com/assets/43821/24777025/8ae9c044-1af1-11e7-8b87-efd266556a51.png)
+
+![image](https://cloud.githubusercontent.com/assets/43821/24777066/b2b2d7d2-1af1-11e7-8994-0bf87fa150f1.png)
+
 
 From there, you should be able to see all of the TestLogic artifacts.
 
