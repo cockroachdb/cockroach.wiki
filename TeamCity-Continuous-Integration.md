@@ -14,6 +14,21 @@ Each of these is run by a separate build agent in parallel.
 TeamCity represents GitHub pull requests by branches named by the number of the pull request:
 
 
+## Finding the Artifacts of a test
+Some tests, such as the SQL Logic Tests, produce artifacts like extra logs that can be viewed from TeamCity after a test. When trying to find the artifacts for a particular job, say `testrace`, be sure to navigate to the actual `testrace` job and not the top-level `GitHub CI` job that triggered it.
+
+For example, when the nightly stress job or master branch test failure detector posts a comment to GitHub, it will link to the top-level `GitHub CI` job. Let's look at #14632, for example. After clicking the link to the failing TeamCity build, click the link to the failing job:
+
+![image](https://cloud.githubusercontent.com/assets/43821/24771341/4b898710-1adb-11e7-88bb-d4d74f9abe2c.png)
+
+That will take you to the failing prerequisite build job. From there, click artifacts:
+
+![image](https://cloud.githubusercontent.com/assets/43821/24771394/7a61ab30-1adb-11e7-90e1-d3fdc44a7c4f.png)
+
+From there, you should be able to see all of the TestLogic artifacts.
+
+![image](https://cloud.githubusercontent.com/assets/43821/24771462/a7fbedda-1adb-11e7-9a6c-8836d88dae12.png)
+
 
 ## Retriggering Github CI
 If tests fail on a pull request due to a flaky test or some other kind of transient error, you can retrigger the tests from TeamCity by running the GitHub CI job against the pull request branch you're trying to rebuild. Make sure to rebuild the GitHub CI job itself and not any of the individual test jobs - those sub-jobs that failed will be automatically triggered when you request a GitHub CI build.
