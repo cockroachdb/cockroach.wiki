@@ -17,13 +17,9 @@ TeamCity represents GitHub pull requests by branches named by the number of the 
 ## Finding the Artifacts of a test
 Some tests, such as the SQL Logic Tests, produce artifacts like extra logs that can be viewed from TeamCity after a test. When trying to find the artifacts for a particular job, say `testrace`, be sure to navigate to the actual `testrace` job and not the top-level `GitHub CI` job that triggered it.
 
-For example, when the nightly stress job or master branch test failure detector posts a comment to GitHub, it will link to the top-level `GitHub CI` job. Let's look at #14632, for example. After clicking the link to the failing TeamCity build, click the link to the failing job:
+For example, when the nightly stress job or master branch test failure detector posts a comment to GitHub, it will link to the top-level `GitHub CI` job. Let's look at #14632, for example. After clicking the link to the failing TeamCity build, click (or hover) the Artifacts link next to the failing build, not the one on the top right:
 
-![image](https://cloud.githubusercontent.com/assets/43821/24771341/4b898710-1adb-11e7-88bb-d4d74f9abe2c.png)
-
-That will take you to the failing prerequisite build job. From there, click artifacts:
-
-![image](https://cloud.githubusercontent.com/assets/43821/24771394/7a61ab30-1adb-11e7-90e1-d3fdc44a7c4f.png)
+![image](https://cloud.githubusercontent.com/assets/43821/24777025/8ae9c044-1af1-11e7-8b87-efd266556a51.png)
 
 From there, you should be able to see all of the TestLogic artifacts.
 
