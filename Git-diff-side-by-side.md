@@ -1,3 +1,5 @@
+How to get a side by side diff with `git diff` or `git difftool` in the terminal. 
+
 # Alternative 1
 
 Use `icdiff`, as instructed on https://blog.scottnonnenberg.com/better-git-configuration/
@@ -16,11 +18,9 @@ Use `icdiff`, as instructed on https://blog.scottnonnenberg.com/better-git-confi
 
 Example output:
 
- 
+![Example screen shot](http://i.imgur.com/lwVJo6k.png) 
 
 # Alternative 2
-
-How to get a side by side diff with `git diff` in the terminal. 
 
 Requirements:
 - sdiff (from diffutils)
