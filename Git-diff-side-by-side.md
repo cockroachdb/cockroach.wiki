@@ -1,3 +1,25 @@
+# Alternative 1
+
+Use `icdiff`, as instructed on https://blog.scottnonnenberg.com/better-git-configuration/
+
+1. install `icdiff` (from https://github.com/jeffkaufman/icdiff but ubuntu also has a package)
+2. add to your `~/.gitconfig`:
+
+    [diff]
+    tool = icdiff
+    [difftool]
+    prompt = false
+    [difftool "icdiff"]
+    cmd = /usr/local/bin/icdiff --line-numbers $LOCAL $REMOTE
+
+3. use `git difftool ...` to use instead of `git diff`, e.g. `git difftool master` to compare current branch and `master`.
+
+Example output:
+
+ 
+
+# Alternative 2
+
 How to get a side by side diff with `git diff` in the terminal. 
 
 Requirements:
