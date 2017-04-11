@@ -6,14 +6,14 @@ Use `icdiff`, as instructed on https://blog.scottnonnenberg.com/better-git-confi
 
 1. install `icdiff` (from https://github.com/jeffkaufman/icdiff but ubuntu also has a package)
 2. add to your `~/.gitconfig`:
-
+```
     [diff]
-    tool = icdiff
+      tool = icdiff
     [difftool]
-    prompt = false
+      prompt = false
     [difftool "icdiff"]
-    cmd = /usr/local/bin/icdiff --line-numbers $LOCAL $REMOTE
-
+      cmd = /usr/local/bin/icdiff --line-numbers $LOCAL $REMOTE
+```
 3. use `git difftool ...` to use instead of `git diff`, e.g. `git difftool master` to compare current branch and `master`.
 
 Example output:
