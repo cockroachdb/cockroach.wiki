@@ -45,3 +45,7 @@ When code is merged to `master`, TeamCity's [Release Build](https://teamcity.coc
 
 # Nightly tests
 There are an additional set of tests that get run each night against `master`. They live under the Nightlies superproject and get triggered by the All Nightly Tests job.
+
+# Playbook
+
+The [playbook](https://github.com/cockroachlabs/teamcity-config/wiki/TeamCity-management-playbook) has information about what to do if there are problems.
