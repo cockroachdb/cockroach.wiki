@@ -20,9 +20,9 @@ Deployment status is XXX EDIT ME XXX.
 - [ ] Tag release and push tag
 - [ ] [Trigger release build](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster)
 - [ ] Check and verify binaries
-- [ ] Announce version to the registration cluster - see internal production instructions
 - [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
 - [ ] Update docs
+- [ ] Announce version to the registration cluster - see internal production instructions
 - [ ] External communications for release
 ```
 
