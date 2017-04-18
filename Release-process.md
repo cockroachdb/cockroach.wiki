@@ -22,7 +22,8 @@ Deployment status is XXX EDIT ME XXX.
 - [ ] Check and verify binaries
 - [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
 - [ ] Update docs
-- [ ] Announce version to the registration cluster - see internal production instructions
+- [ ] Announce version to the registration cluster (see internal production instructions)
+- [ ] Deploy the beta to the registration cluster (see internal production instructions)
 - [ ] External communications for release
 ```
 
