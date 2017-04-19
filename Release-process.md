@@ -114,6 +114,11 @@ C Compiler:   4.2.1 Compatible Clang 3.8.0 (tags/RELEASE_380/final)
 Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
 Build Type:   release
 
+# Check the Windows binary.
+$ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.windows-6.2-amd64.tgz | tar xz
+$ file cockroach-${BETA_TAG}.windows-6.2-amd64/cockroach.exe
+cockroach-${BETA_TAG}.windows-6.2-amd64/cockroach.exe: PE32+ executable (console) x86-64 (stripped to external PDB), for MS Windows
+
 # Check the docker image.
 $ docker run cockroachdb/cockroach:${BETA_TAG} version
 Status: Downloaded newer image for cockroachdb/cockroach:beta-20170209
