@@ -26,8 +26,10 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 * Code yellow: moving an issue to top company priority (idea comes from Google). During a code yellow, any task pertaining to the code yellow takes precedence over non code yellow related tasks.
 * Cutting the release: selecting one particular version of the product to publish out
 * Data sovereignty: the demand for some apps/companies to have data located in specific places geographically, for example in EU data for citizens must be hosted in the EU
+* DDL (Data Definition Language): the part of SQL that apps can use to manage tables and indexes (the schema), e.g. create/rename/delete them. This includes e.g. "CREATE TABLE" but does not include "SELECT". See also "DML."
 * Delta: test cluster on GCE
 * Denormalization: An explicit copy of some normalized data in a different format, in order to enable faster access. "Denormalized data" = indexes, materialized views, etc. --- all the stuff that copies "base" data into a different format for speed on operations that aren't by primary key.
+* DML (Data Manipulation Language): the part of SQL that apps can use to read and write data, e.g. query tables or update table rows. This includes e.g. "SELECT" or "INSERT" but does not include "CREATE TABLE". See also "DDL."
 * Encryption at rest: have the data encrypted in the database, not only when queried by clients
 * Gamma: test cluster on GCE
 * GCE (Google Compute Engine): Google's Cloud hosting
