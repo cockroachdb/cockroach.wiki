@@ -1,6 +1,5 @@
 * [Home](Home)
 * [Getting-Started](Getting-Started)
-* [Beta Dashboard](https://s3.amazonaws.com/cockroachdb/issues/beta.html)
 * [Jargon](Jargon)
 * [Release Process](Release-Process)
 * [Building and running tests](Building-and-running-tests)
