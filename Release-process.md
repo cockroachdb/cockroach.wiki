@@ -76,7 +76,7 @@ Deployment status is XXX EDIT ME XXX.
 # <a name="trigger-build"></a>Trigger the release build and check the binaries
 
 Pushing a tag matching the regexp `beta-[0-9]+` will *not* automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
-1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster) in teamcity.
+1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_ReleaseBuild) in teamcity.
 2. In the **Active branches** drop-down, select the beta branch (the branch that matches the beta tag).
 3. Click **Run** in the upper right.
 
