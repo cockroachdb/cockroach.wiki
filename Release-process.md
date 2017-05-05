@@ -176,7 +176,7 @@ Either way, after you send the PR, ask someone to verify the PR before you merge
 
 ```shell
 $ brew tap cockroachdb/cockroach
-$ cd $(brew --repo cockroachdb)
+$ cd $(brew --repo cockroachdb/cockroach)
 $ git checkout ${TAG}
 $ brew install cockroach
 ```
