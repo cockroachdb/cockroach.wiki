@@ -12,7 +12,7 @@ For stable releases, we have no fixed timing.
 `$ SHA="$(git rev-parse origin/master)"`
 
 * Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `omega` or `adriatic`, and a race-enabled build on `cerulean`
-* Create an issue named `beta-YYYYMMDD` where YYYYMMDD is the release date (next day). Paste in the release process template below, filling in the candidate SHA and deployment status.
+* Create an issue named `Release: <version>` where version if the version string (see TAG further down). Paste in the release process template below, filling in the candidate SHA and deployment status.
 
 ```
 The candidate SHA is XXX EDIT ME XXX.
@@ -34,7 +34,7 @@ Deployment status is XXX EDIT ME XXX.
 # <a name="check-cluster"></a>Check cluster status
 
 * Look at the health of the cluster
-* Document any known problems in the `beta-YYYYMMDD` issue. Specify whether they are new since the latest beta release.
+* Document any known problems in the `Release: <version>` issue. 
 * Go/nogo decision: this is very subjective. Discuss whether to proceed or not.
 
 # <a name="tag-release"></a>Tag the release
@@ -81,9 +81,9 @@ Deployment status is XXX EDIT ME XXX.
 
 # <a name="trigger-build"></a>Trigger the release build and check the binaries
 
-Pushing a tag matching the regexp `beta-[0-9]+` will *not* automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
+Pushing a tag matching does **not** automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
 1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_ReleaseBuild) in teamcity.
-2. In the **Active branches** drop-down, select the beta branch (the branch that matches the beta tag).
+2. In the **Active branches** drop-down, select the branch that matches the tag.
 3. Click **Run** in the upper right.
 
 On success, new binaries will have been pushed S3. See them in the [WEB UI](https://console.aws.amazon.com/s3/buckets/binaries.cockroachdb.com/?region=us-west-2&tab=overview) or:
