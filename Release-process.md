@@ -1,12 +1,15 @@
 # Timeline
 
+For beta releases, the timing is:
 1. Wednesday morning: [Pick a sha](#pick-sha)
 2. Thursday: everything below.
+
+For stable releases, we have no fixed timing.
 
 # <a name="pick-sha"></a>Pick a sha
 
 * Pick a sha, usually latest green master
-`$ BETA_SHA="$(git rev-parse origin/master)"`
+`$ SHA="$(git rev-parse origin/master)"`
 
 * Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `omega` or `adriatic`, and a race-enabled build on `cerulean`
 * Create an issue named `beta-YYYYMMDD` where YYYYMMDD is the release date (next day). Paste in the release process template below, filling in the candidate SHA and deployment status.
@@ -39,20 +42,23 @@ Deployment status is XXX EDIT ME XXX.
 1. Sync to the commit you want to use:
 
    ```bash
-   $ BETA_SHA="xxxxxxxxx"
-   $ git checkout ${BETA_SHA}
+   $ SHA="xxxxxxxxx"
+   $ git checkout ${SHA}
    ```
 
-2. Define the tag name in `beta-YYYYMMDD` format:
+2. Define the tag name in `beta-YYYYMMDD` format, or `<major>.<minor>[-<modifiers]`. eg:
 
    ```bash
-   $ BETA_TAG="beta-$(date +"%Y%m%d")"
+   # Beta tags contain the date.
+   $ TAG="beta-$(date +"%Y%m%d")"
+   # Stable tags contain the version.
+   $ TAG="v1.0-rc.2"
    ```
 
 3. Add a git tag:
 
    ```
-   $ git tag ${BETA_TAG}
+   $ git tag ${TAG}
    ```
 
 4. Push the git tag:
@@ -60,7 +66,7 @@ Deployment status is XXX EDIT ME XXX.
    If `cockroach/cockroachdb` is your origin branch, use:
 
    ```
-   $ git push origin ${BETA_TAG}
+   $ git push origin ${TAG}
    ```
 
    If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
@@ -91,8 +97,8 @@ $ aws s3 ls s3://binaries.cockroachdb.com
 ...
 
 # On linux: check the linux binary.
-$ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.linux-amd64.tgz | tar xz
-$ ./cockroach-${BETA_TAG}.linux-amd64/cockroach version
+$ curl https://binaries.cockroachdb.com/cockroach-${TAG}.linux-amd64.tgz | tar xz
+$ ./cockroach-${TAG}.linux-amd64/cockroach version
 Build Tag:    beta-20170209
 Build Time:   2017/02/09 16:11:47
 Distribution: CCL
@@ -103,8 +109,8 @@ Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
 Build Type:   release
 
 # On OSX: check the darwin binary.
-$ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.darwin-10.9-amd64.tgz | tar xz
-$ ./cockroach-${BETA_TAG}.darwin-10.9-amd64/cockroach version
+$ curl https://binaries.cockroachdb.com/cockroach-${TAG}.darwin-10.9-amd64.tgz | tar xz
+$ ./cockroach-${TAG}.darwin-10.9-amd64/cockroach version
 Build Tag:    beta-20170209
 Build Time:   2017/02/09 16:15:10
 Distribution: CCL
@@ -115,12 +121,12 @@ Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
 Build Type:   release
 
 # Check the Windows binary.
-$ curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.windows-6.2-amd64.tgz | tar xz
-$ file cockroach-${BETA_TAG}.windows-6.2-amd64/cockroach.exe
-cockroach-${BETA_TAG}.windows-6.2-amd64/cockroach.exe: PE32+ executable (console) x86-64 (stripped to external PDB), for MS Windows
+$ curl https://binaries.cockroachdb.com/cockroach-${TAG}.windows-6.2-amd64.tgz | tar xz
+$ file cockroach-${TAG}.windows-6.2-amd64/cockroach.exe
+cockroach-${TAG}.windows-6.2-amd64/cockroach.exe: PE32+ executable (console) x86-64 (stripped to external PDB), for MS Windows
 
 # Check the docker image.
-$ docker run cockroachdb/cockroach:${BETA_TAG} version
+$ docker run cockroachdb/cockroach:${TAG} version
 Status: Downloaded newer image for cockroachdb/cockroach:beta-20170209
 Build Tag:    beta-20170209
 Build Time:   2017/02/09 16:11:47
@@ -146,7 +152,7 @@ Instructions for this are internal.
 If you have Homebrew, just run:
 
 ```shell
-$ brew bump-formula-pr --url=https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.src.tgz --version=${BETA_TAG} cockroachdb/cockroach/cockroach 
+$ brew bump-formula-pr --url=https://binaries.cockroachdb.com/cockroach-${TAG}.src.tgz --version=${TAG} cockroachdb/cockroach/cockroach 
 ```
 
 Otherwise:
@@ -155,14 +161,14 @@ Otherwise:
 
   ```
   $ git clone https://github.com/cockroachdb/homebrew-cockroach.git
-  $ git checkout -b ${BETA_TAG}
+  $ git checkout -b ${TAG}
   ```
 * Open [Formula/cockroach.rb](https://github.com/cockroachdb/homebrew-cockroach/blob/master/Formula/cockroach.rb).
 
 * Update the `url` and `version` lines with the new version. You'll need to update the `sha256` line with the SHA-256 hash of the source archive. Something like the following should do the trick:
 
    ```
-  curl https://binaries.cockroachdb.com/cockroach-${BETA_TAG}.src.tgz | shasum -a 256
+  curl https://binaries.cockroachdb.com/cockroach-${TAG}.src.tgz | shasum -a 256
   ```
 * Send PR.
 
@@ -171,7 +177,7 @@ Either way, after you send the PR, ask someone to verify the PR before you merge
 ```shell
 $ brew tap cockroachdb/cockroach
 $ cd $(brew --repo cockroachdb)
-$ git checkout ${BETA_TAG}
+$ git checkout ${TAG}
 $ brew install cockroach
 ```
 
