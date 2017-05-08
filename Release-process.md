@@ -81,6 +81,13 @@ Deployment status is XXX EDIT ME XXX.
 # <a name="trigger-build"></a>Trigger the release build and check the binaries
 
 Pushing a tag matching does **not** automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
+
+First, you should test that the release binaries are properly built:
+1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_TestPublishReleases) in teamcity.
+2. In the **Active branches** drop-down, select the branch that matches the tag.
+3. Click **Run** in the upper right.
+
+After verifying the binaries in `s3://binaries-test.cockroachdb.com`, you can now trigger the real release build:
 1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_ReleaseBuild) in teamcity.
 2. In the **Active branches** drop-down, select the branch that matches the tag.
 3. Click **Run** in the upper right.
