@@ -18,6 +18,7 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 * Bikeshed: many engineers spending a lot of time debating a minor issue - see the [story here](https://en.wikipedia.org/wiki/Law_of_triviality)
 * Blue: A test cluster on Azure
 * Cassandra: another DB product we hear about often
+* Change feeds: a way for a user to ask the database to ping the user (or an app, i.e. a 3rd party) back when some data changes. The changed data is notified to the 3rd party (usually) asynchronously, i.e. possibly not atomically with the transaction where the change occurs. See also "Trigger".
 * Chaos: testing method that stops nodes in a test cluster unpredictably
 * Chaos monkey: program that performs chaos testing
 * CI (Continuous integration): program that runs tests and produces reports automatically in the background
@@ -39,6 +40,7 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 * Index: A copy of some parts of a database table, ordered to make lookups very quick according to the index columns. There is always a "primary index", ordered by primary key, making lookups of a row if you know the primary key very fast. Other indexes are called "secondary indexes", and are ordered by some other criteria (could be some other columns, or even combinations of columns, or even combinations of columns from different tables). An index is a denormalization.
 * Jepsen: a tool that tests databases in a harsh way, made by Aphyr; also the name of Aphyr's blog about database testing
 * LGTM: Short for "looks good to me", the typical way one says they approve of a PR at the end of a code review, okaying it for merge. LGTM doesn't necessarily mean you can hit the merge button, for instance "LGTM, if you fix XYZ" still means XYZ should be done. They are just trusting you to do so, and don't necessarily need to verify that (if XYZ is trivial).
+* Materialized view: a SQL view where the data of the view is duplicated from the original table (As opposed to a simple/dematerialized view, where a query on the view is automatically translated to a query on the underlying table). Materialized views are useful when the query that creates the view is complex and the views is used more often than the data is changed, because it then saves SQL execution time for the clients using the view.
 * Merge: the action of accepting a PR to the main product
 * Merge skew: An error condition encountered when master moves on, and your commit can be merged according to git (because syntactically it can be merged) but fails CI tests when merged (because logically it cannot be merged). For example, if a function's behavior changes in some way on master, but you call it relying on the old behavior, this might pass in CI and only be detected once you attempt the merge (since CI will rerun every build on master, to detect if this happened). Can be avoided by a healthy regimen of regularly rebasing on master. If master has moved on by more than a few dozen commits, usually a good idea to rebase before merging!
 * Mongo: short for MongoDB, another DB product we hear about often
@@ -58,5 +60,5 @@ Focusing here on those words you won't find otherwise explained on our blog. Why
 * Spanner (Google product): another project we get inspiration from
 * Team City: one of our continuous integration tools
 * Time series: a way to organize data in a DB where the data is organized primarily by time; commonly used to store events over time; sometimes subject to OLAP applications
-* Trigger: a way for a user to ask the database to ping the user (or an app) back when some data changes
+* Trigger: a way for a user to ask the database to ping the user (or an app) back when some data changes, or run a stored procedure on the server. The trigger (usually) happens before the transaction commits, so that the consumer can see the changes atomically. See also "Change feed".
 * Zone config/zones: CockroachDB way to set different configuration parameters to different parts of a cluster, can be used to set constraints on replication (e.g. at least one copy must be on a different continent) or for data sovereignty (e.g. no copies of this data should reside outside EU territory)
