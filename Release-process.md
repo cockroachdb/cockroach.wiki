@@ -24,6 +24,7 @@ Deployment status is XXX EDIT ME XXX.
 - [ ] [Trigger release build](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster)
 - [ ] Check and verify binaries
 - [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
+- [ ] Update the image tag in our Kubernetes configuration
 - [ ] Update docs
 - [ ] Announce version to the registration cluster (see internal production instructions)
 - [ ] External communications for release
@@ -188,6 +189,15 @@ $ brew install cockroach
 ```
 
 and verify the installed `cockroach` binary.
+
+## Kubernetes configurations
+
+Update the Docker image tag version in our various Kubernetes config files, or bug @a-robinson to do so. Currently that includes these files:
+
+* https://github.com/cockroachdb/cockroach/blob/master/cloud/kubernetes/cockroachdb-statefulset.yaml
+* https://github.com/kubernetes/kubernetes/blob/master/examples/cockroachdb/cockroachdb-statefulset.yaml
+* https://github.com/kubernetes/kubernetes/blob/master/test/e2e/testing-manifests/statefulset/cockroachdb/statefulset.yaml
+* https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/templates/cockroachdb-petset.yaml
 
 ## Documentation
 
