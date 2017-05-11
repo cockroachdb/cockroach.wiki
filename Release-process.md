@@ -24,7 +24,7 @@ Deployment status is XXX EDIT ME XXX.
 - [ ] [Trigger release build](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster)
 - [ ] Check and verify binaries
 - [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
-- [ ] Update the image tag in our Kubernetes configuration
+- [ ] Update the image tag in our Kubernetes configurations
 - [ ] Update docs
 - [ ] Announce version to the registration cluster (see internal production instructions)
 - [ ] External communications for release
