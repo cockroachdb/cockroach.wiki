@@ -179,7 +179,7 @@ Otherwise, something like the following should do the trick:
   ```
 * Send PR.
 
-Homebrew's CI will automatically build the `cockroach` binary and run a [basic test](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb#L69-L83). Circle back in about ten minutes. If Homebrew's CI is happy, that's it! You're done.
+Homebrew's CI will automatically build the `cockroach` binary and run a [basic test](https://github.com/Homebrew/homebrew-core/blob/14682b9a9fccaf74f9bd913f80a36ec831fcdc01/Formula/cockroach.rb#L69-L83). Circle back in about ten minutes. If Homebrew's CI is happy, that's it! You're done.
 
 ## Kubernetes configurations
 
