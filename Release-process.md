@@ -159,18 +159,18 @@ Instructions for this are internal.
 If you have Homebrew, just run:
 
 ```shell
-$ brew bump-formula-pr --url=https://binaries.cockroachdb.com/cockroach-${TAG}.src.tgz --version=${TAG} cockroachdb/cockroach/cockroach 
+$ brew bump-formula-pr --url=https://binaries.cockroachdb.com/cockroach-${TAG}.src.tgz --version=${TAG#v} cockroach 
 ```
 
-Otherwise:
+Otherwise, something like the following should do the trick:
 
-* Check out the Homebrew tap repository and make a branch.
+* Check out the Homebrew formula repository and make a branch.
 
   ```
-  $ git clone https://github.com/cockroachdb/homebrew-cockroach.git
-  $ git checkout -b ${TAG}
+  $ git clone https://github.com/homebrew/homebrew-core.git
+  $ git checkout -b cockroach-${TAG#v}
   ```
-* Open [Formula/cockroach.rb](https://github.com/cockroachdb/homebrew-cockroach/blob/master/Formula/cockroach.rb).
+* Open [Formula/cockroach.rb](https://github.com/homebrew/homebrew-core/blob/master/Formula/cockroach.rb).
 
 * Update the `url` and `version` lines with the new version. You'll need to update the `sha256` line with the SHA-256 hash of the source archive. Something like the following should do the trick:
 
@@ -179,16 +179,7 @@ Otherwise:
   ```
 * Send PR.
 
-Either way, after you send the PR, ask someone to verify the PR before you merge. They need to run the following:
-
-```shell
-$ brew tap cockroachdb/cockroach
-$ cd $(brew --repo cockroachdb/cockroach)
-$ git checkout ${TAG}
-$ brew install cockroach
-```
-
-and verify the installed `cockroach` binary.
+Homebrew's CI will automatically build the `cockroach` binary and run a [basic test](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb#L69-L83). Circle back in about ten minutes. If Homebrew's CI is happy, that's it! You're done.
 
 ## Kubernetes configurations
 
