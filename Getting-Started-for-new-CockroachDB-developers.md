@@ -1,5 +1,7 @@
 New user guide to getting productive with CockroachDB on OS X. This assumes a blank machine/nothing is installed.
 
+**This guide is for users intending to develop CockroachDB. To USE CockroachDB consult these docs instead:** https://www.cockroachlabs.com/docs/install-cockroachdb.html and https://www.cockroachlabs.com/docs/start-a-local-cluster.html
+
 1. install homebrew
 
 1. install XCODE Command Line Tools, using
