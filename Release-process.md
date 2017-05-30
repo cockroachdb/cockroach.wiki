@@ -48,10 +48,10 @@ Deployment status: XXX EDIT ME XXX.
 
 [Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
-- [ ] Deploy to test clusters, fill in `Deployment status` above.
-- [ ] Check and verify cluster status
+- [ ] Deploy to test clusters, fill in `Deployment status` above
+- [ ] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
 - [ ] [Tag release](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-release)
-- [ ] [Trigger release build](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster)
+- [ ] [Trigger release build](https://github.com/cockroachdb/cockroach/wiki/Release-Process#trigger-build)
 - [ ] Check and verify binaries
 - [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
 - [ ] Update the image tag in our Kubernetes configurations
@@ -83,76 +83,28 @@ To get your changes into a release branch, do the following: example for a `1.1.
 1. once your pull-request is merged, apply a `<version>-merged` label to the original (eg: `1.1.2-merged`)
 
 
-# <a name="tag-release"></a>Tagging a release
-
-
-* Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `omega` or `adriatic`, and a race-enabled build on `cerulean`
-* Create an issue named `Release: <version>` where version if the version string (see TAG further down). Paste in the release process template below, filling in the candidate SHA and deployment status.
-
-```
-The candidate SHA is XXX EDIT ME XXX.
-Deployment status is XXX EDIT ME XXX.
-
-[Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
-- [ ] Check and verify cluster status
-- [ ] Tag release and push tag
-- [ ] [Trigger release build](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster)
-- [ ] Check and verify binaries
-- [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
-- [ ] Update the image tag in our Kubernetes configurations
-- [ ] Update docs
-- [ ] Announce version to the registration cluster (see internal production instructions)
-- [ ] External communications for release
-```
-
-
 # <a name="check-cluster"></a>Check cluster status
 
 * Look at the health of the cluster
-* Document any known problems in the `Release: <version>` issue. 
+* Document any known problems in the issue. 
 * Go/nogo decision: this is very subjective. Discuss whether to proceed or not.
+
 
 # <a name="tag-release"></a>Tag the release
 
-1. Sync to the commit you want to use:
+1. Sync to the SHA you want to use: `$ git checkout ${SHA}`
+1. Add a git tag named `v<version string>`. eg: `$ git tag v1.1.2`
+1. Push the git tag: `$ git push origin v1.1.2`
+1. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
 
-   ```bash
-   $ SHA="xxxxxxxxx"
-   $ git checkout ${SHA}
-   ```
-
-2. Define the tag name in `beta-YYYYMMDD` format, or `<major>.<minor>[-<modifiers]`. eg:
-
-   ```bash
-   # Beta tags contain the date.
-   $ TAG="beta-$(date +"%Y%m%d")"
-   # Stable tags contain the version.
-   $ TAG="v1.0-rc.2"
-   ```
-
-3. Add a git tag:
-
-   ```
-   $ git tag ${TAG}
-   ```
-
-4. Push the git tag:
-
-   If `cockroach/cockroachdb` is your origin branch, use:
-
-   ```
-   $ git push origin ${TAG}
-   ```
-
-   If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
+If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
 
    ```bash
    $ git remote set-url origin git@github.com:cockroachdb/cockroach.git
    ```
 
-   Otherwise, make sure you're pushing to upstream.
+Otherwise, make sure you're pushing to upstream.
 
-5. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
 
 # <a name="trigger-build"></a>Trigger the release build and check the binaries
 
