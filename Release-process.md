@@ -4,12 +4,12 @@ This document covers the release process. We distinguish between two types of re
 * **testing**:
   * alpha/beta/release-candidate releases
   * frequent releases, small to medium testing durations
-  * release notes under https://www.cockroachlabs.com/docs/releases.html#testing-releases
+  * release notes under [testing](https://www.cockroachlabs.com/docs/releases.html#testing-releases)
   * not recommended for production use
 * **production**:
   * major/minor/patch releases
   * rare releases, long testing durations
-  * release nodes under https://www.cockroachlabs.com/docs/releases.html#production-releases
+  * release nodes under [production](https://www.cockroachlabs.com/docs/releases.html#production-releases)
   * accompanying versioned documentation
   * recommended for production use
 
