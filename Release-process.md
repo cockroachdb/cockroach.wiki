@@ -1,3 +1,39 @@
+# Introduction
+
+This document covers the release process. We distinguish between two types of releases:
+* **testing**:
+  * alpha/beta/release-candidate releases
+  * frequent releases, small to medium testing durations
+  * release notes under https://www.cockroachlabs.com/docs/releases.html#testing-releases
+  * not recommended for production use
+* **production**:
+  * major/minor/patch releases
+  * rare releases, long testing durations
+  * release nodes under https://www.cockroachlabs.com/docs/releases.html#production-releases
+  * accompanying versioned documentation
+  * recommended for production use
+
+# Naming scheme: from development branch to stable release
+
+We follow the [semver](http://semver.org/) versioning scheme.
+
+Version naming and relation to branches is as follows: example for a 1.1 release.
+
+* `1.1-alpha.20170601`:
+  * type: **testing**
+  * branch: `master`
+  * the `YYYYMMDD` string is the release date
+* `1.1-beta.20170901`:
+  * type: **testing**
+  * branch: `release-1.1`. Branch is cut for the first `beta` release
+  * the `YYYYMMDD` string is the release date
+* `1.1-rc.1`:
+  * type: **testing**
+  * branch: `release-1.1`
+* `1.1.0`:
+  * type: **production**
+  * branch: `release-1.1`
+
 # Timeline
 
 For beta releases, the timing is:
