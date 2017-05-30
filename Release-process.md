@@ -13,7 +13,7 @@ This document covers the release process. We distinguish between two types of re
   * accompanying versioned documentation
   * recommended for production use
 
-# Naming scheme: from development branch to stable release
+# <a name="naming-scheme"></a>Naming scheme: from development branch to stable release
 
 We follow the [semver](http://semver.org/) versioning scheme.
 
@@ -34,18 +34,57 @@ Version naming and relation to branches is as follows: example for a 1.1 release
   * type: **production**
   * branch: `release-1.1`
 
-# Timeline
 
-For beta releases, the timing is:
-1. Wednesday morning: [Pick a sha](#pick-sha)
-2. Thursday: everything below.
+# Release tracking
 
-For stable releases, we have no fixed timing.
+When starting the process for a new release, you should file an issue to track progress.
 
-# <a name="pick-sha"></a>Pick a sha
+Title: `release: <release string>`. eg: `release: 1.1.2`
+Copy the following todo list into the issue:
 
-* Pick a sha, usually latest green master
-`$ SHA="$(git rev-parse origin/master)"`
+```
+Candidate SHA: XXX EDIT ME XXX.
+Deployment status: XXX EDIT ME XXX.
+
+[Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
+- [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
+- [ ] Deploy to test clusters, fill in `Deployment status` above.
+- [ ] Check and verify cluster status
+- [ ] [Tag release](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-release)
+- [ ] [Trigger release build](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster)
+- [ ] Check and verify binaries
+- [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
+- [ ] Update the image tag in our Kubernetes configurations
+- [ ] Update docs
+- [ ] Announce version to the registration cluster (see internal production instructions)
+- [ ] External communications for release
+```
+
+# <a name="pick-sha"></a>Picking a sha
+
+## From the `master` branch: `alpha` releases only
+
+Alpha releases are built directly from the `master` branch.
+
+## From a release branch
+
+Non-alpha releases are built from a release branch named `release-<major>.<minor>`. eg: `release-1.1`.
+
+To get your changes into a release branch, do the following: example for a `1.1.2` version.
+1. get your change reviewed and merged into `master` as usual
+1. apply a version label (eg: `1.1.2`) to your merged pull request
+1. checkout the release branch: `github checkout release-1.1`
+1. create a branch for your cherry-pick: `github checkout -b <username>/cherrypick_<pr number>`
+1. cherry-pick the commits from the PR: `github cherry-pick <commit sha>`
+1. send a pull-request for your cherry-picked changes
+    1. prepend `cherrypick:` to the title
+    1. ask the reviewers of the original `master` pull request to review the cherry-pick
+    1. CC `@cockroachdb/release` and mention the reason for inclusion
+1. once your pull-request is merged, apply a `<version>-merged` label to the original (eg: `1.1.2-merged`)
+
+
+# <a name="tag-release"></a>Tagging a release
+
 
 * Push to [test cluster](https://github.com/cockroachlabs/production), at least one of `omega` or `adriatic`, and a race-enabled build on `cerulean`
 * Create an issue named `Release: <version>` where version if the version string (see TAG further down). Paste in the release process template below, filling in the candidate SHA and deployment status.
