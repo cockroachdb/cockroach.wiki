@@ -79,6 +79,7 @@ To get your changes into a release branch, do the following: example for a `1.1.
     1. prepend `cherrypick:` to the title
     1. ask the reviewers of the original `master` pull request to review the cherry-pick
     1. CC `@cockroachdb/release` and mention the reason for inclusion
+    1. If there were any non-trivial merge conflicts, be sure to call those out in the PR message so reviewers can pay closer attention to the diff
 
 
 # <a name="check-cluster"></a>Check cluster status
