@@ -72,7 +72,6 @@ Non-alpha releases are built from a release branch named `release-<major>.<minor
 
 To get your changes into a release branch, do the following: example for a `1.1.2` version.
 1. get your change reviewed and merged into `master` as usual
-1. apply a version label (eg: `1.1.2`) to your merged pull request
 1. checkout the release branch: `github checkout release-1.1`
 1. create a branch for your cherry-pick: `github checkout -b <username>/cherrypick_<pr number>`
 1. cherry-pick the commits from the PR: `github cherry-pick <commit sha>`
@@ -80,7 +79,6 @@ To get your changes into a release branch, do the following: example for a `1.1.
     1. prepend `cherrypick:` to the title
     1. ask the reviewers of the original `master` pull request to review the cherry-pick
     1. CC `@cockroachdb/release` and mention the reason for inclusion
-1. once your pull-request is merged, apply a `<version>-merged` label to the original (eg: `1.1.2-merged`)
 
 
 # <a name="check-cluster"></a>Check cluster status
