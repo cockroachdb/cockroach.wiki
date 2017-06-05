@@ -3,7 +3,6 @@
 * [Jargon](Jargon)
 * [Release Process](Release-Process)
 * [Building and running tests](Building-and-running-tests)
-    * [Using `musl` to get a completely static binary](Using-`musl`-to-get-a-completely-static-binary)
 * [Code Coverage](Code-Coverage)
 * [Continuous Integration (TeamCity)](TeamCity-Continuous-Integration)
 * [Productivity](Productivity)
