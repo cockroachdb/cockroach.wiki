@@ -52,13 +52,18 @@ Deployment status: XXX EDIT ME XXX.
 - [ ] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
 - [ ] [Tag release](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-release)
 - [ ] [Trigger release build](https://github.com/cockroachdb/cockroach/wiki/Release-Process#trigger-build)
-- [ ] Check and verify binaries
-- [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
-- [ ] Update the image tag in our Kubernetes configurations
+- [ ] [Check binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-binaries)
+
+- For stable releases only:
+  - [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
+  - [ ] Update the image tag in our Kubernetes configurations
+  - [ ] Announce version to the registration cluster (see internal production instructions)
+
 - [ ] Update docs
-- [ ] Announce version to the registration cluster (see internal production instructions)
 - [ ] External communications for release
 ```
+
+For unstable releases, you remove the `Homebrew`, `Kubernetes` and `registration cluster` steps.
 
 # <a name="pick-sha"></a>Picking a sha
 
@@ -72,6 +77,7 @@ Non-alpha releases are built from a release branch named `release-<major>.<minor
 
 To get your changes into a release branch, do the following: example for a `1.1.2` version.
 1. get your change reviewed and merged into `master` as usual
+1. add a version label to your pull request (eg: `1.1.2`)
 1. checkout the release branch: `github checkout release-1.1`
 1. create a branch for your cherry-pick: `github checkout -b <username>/cherrypick_<pr number>`
 1. cherry-pick the commits from the PR: `github cherry-pick <commit sha>`
@@ -105,7 +111,7 @@ If you get an unexpected prompt for your GitHub credentials when pushing the tag
 Otherwise, make sure you're pushing to upstream.
 
 
-# <a name="trigger-build"></a>Trigger the release build and check the binaries
+# <a name="trigger-build"></a>Trigger the release build
 
 Pushing a tag matching does **not** automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
 
@@ -118,6 +124,8 @@ After verifying the binaries in `s3://binaries-test.cockroachdb.com`, you can no
 1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_ReleaseBuild) in teamcity.
 2. In the **Active branches** drop-down, select the branch that matches the tag.
 3. Click **Run** in the upper right.
+
+# <a name="check-binaries"></a>Check binaries
 
 On success, new binaries will have been pushed S3. See them in the [WEB UI](https://console.aws.amazon.com/s3/buckets/binaries.cockroachdb.com/?region=us-west-2&tab=overview) or:
 
