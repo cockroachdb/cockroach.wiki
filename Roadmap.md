@@ -5,6 +5,7 @@ _Please note that the roadmap is intended to provide high-level visibility into 
 # 1.1 Product Roadmap
 
 ## Core Roadmap
+While the theme of 1.0 was production readiness, in the 1.1 we’re focused on ruggedizing the product and improving the production experience for operators and developers
 
 ### Ruggedization
 
