@@ -1,6 +1,6 @@
 Below is the roadmap for our 1.1 release. 
 
-_Please note that the roadmap is intended to provide high level visibility into the short term direction of the product. This can change at any time._
+_Please note that the roadmap is intended to provide high-level visibility into the short term direction of the product. This can change at any time._
 
 # 1.1 Product Roadmap
 
@@ -41,7 +41,7 @@ started, to take the place of automatic bootstrapping on a node with no join fla
 
 * Iterate on Hibernate - Improve support for the popular Java ORM
 
-* Enable storing non-PK ARRAY columns. - Support postgreSQL array types and operations.
+* Enable storing non-PK ARRAY columns. - Support PostgreSQL array types and operations.
 
 * Provide a native UUID column type - Improves our support for SQLAlchemy ORM
 
