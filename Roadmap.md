@@ -56,6 +56,6 @@ In the 1.1 release, we are improving our distributed backup and restore story an
 
 * Point in time rollback - The ability to quickly rollback a table (or parts of a table?) to any point in time within the garbage collection threshold (default 24h).
 
-* Backup and restore jobs in the Admin UI (read only) - Provide the ability for users to see which distributed backup and restore jobs are running along with the information they need to manage them via the command line. 
+* Backup and restore jobs in the Admin UI (read only) - Provide the ability for users to see which distributed backup and restore jobs are running.
 
 
