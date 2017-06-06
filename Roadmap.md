@@ -8,7 +8,7 @@ _Please note that the roadmap is intended to provide high-level visibility into 
 
 ### Ruggedization
 
-* Faster drop and truncate table - Improve the speed and reliability of drop and truncate table
+* Faster DROP and TRUNCATE table - Improve the speed and reliability of drop and truncate table
 
 * Reduce to recovery after chaos events - Improve the speed at which we recover from Chaos events without impacting traffic. 
 
@@ -17,6 +17,8 @@ _Please note that the roadmap is intended to provide high-level visibility into 
 * Support distributed OUTER JOIN, UNION, INTERSECT, EXCEPT  - Increase DistSQL feature parity by adding these operations.
 
 * Plan queries with merge joins - Allow merge joins to be used in distributed queries.
+
+* Other performance improvements - ex. improved rebalancing heuristics, fixes for 99%-tile latencies, and correcting performance degradations.
 
 ### Improved production operations
 
