@@ -1,6 +1,6 @@
 Below is the roadmap for our 1.1 release. 
 
-_Please note that the roadmap is intended to provide general guidance into the short term direction of the product. This can change at any time._
+_Please note that the roadmap is intended to provide high level visibility into the short term direction of the product. This can change at any time._
 
 # 1.1 Product Roadmap
 
