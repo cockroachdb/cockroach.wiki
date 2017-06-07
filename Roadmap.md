@@ -23,16 +23,18 @@ While the theme of 1.0 was production readiness, in the 1.1 we’re focused on r
 
 ### Improved production operations
 
+* Inspect and cancel running queries via CLI - Provide ability to manage queries 
+
+* Inspect connected sessions on a cluster via CLI - Provide ability to list sessions
+ 
 * Explicit cluster “init” - a new init command to be run after nodes have been
 started, to take the place of automatic bootstrapping on a node with no join flags.
+
+* Distributed bulk ingest via CSV - Enables fast migrations from other databases.
 
 * Decommissioning (removing) a node - Enable a node to be permanently removed from a cluster.
 
 * Network diagnostics - Provide a network diagnostics tool that checks: DNS resolution, Ping connectivity, latencies, etc.
-
-* Inspect and cancel running queries via CLI - Provide ability to manage queries 
-
-* Inspect connected sessions on a cluster via CLI - Provide ability to list sessions
 
 * Track and report in-flight query execution stats - Add more stats to provide more insight into how queries execute. 
 
@@ -54,8 +56,6 @@ In the 1.1 release, we are improving our distributed backup and restore story an
 * Improve performance on restore (i.e. RocksDB AddFile) - Improve distributed restore performance
 
 * Pause / resume / cancel jobs via CLI - Manage backup/restore job lifecycle
-
-* Distributed bulk ingest via CSV - Improve the speed at which we load data into an empty cluster.
 
 * Point in time rollback - The ability to quickly rollback a table (or parts of a table?) to any point in time within the garbage collection threshold (default 24h).
 
