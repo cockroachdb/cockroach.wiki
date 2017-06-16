@@ -11,7 +11,7 @@ While the theme of 1.0 was production readiness, in the 1.1 we’re focused on r
 
 * Faster DROP and TRUNCATE table - Improve the speed and reliability of drop and truncate table
 
-* Reduce to recovery after chaos events - Improve the speed at which we recover from Chaos events without impacting traffic. 
+* Reduce time to recovery after chaos events - Improve the speed at which we recover from Chaos events without impacting traffic. 
 
 * Improve schema change backfill performance - Improve speed of schema changes by an order of magnitude. 
 
