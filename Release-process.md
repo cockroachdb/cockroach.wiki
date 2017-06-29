@@ -55,7 +55,7 @@ Deployment status: XXX EDIT ME XXX.
 - [ ] [Check binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-binaries)
 
 - For stable releases only:
-  - [ ] Update the [Homebrew tap](/cockroachdb/homebrew-cockroach)
+  - [ ] Update the [Homebrew Formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb)
   - [ ] Update the image tag in our Kubernetes configurations
   - [ ] Announce version to the registration cluster (see internal production instructions)
 
