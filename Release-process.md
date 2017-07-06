@@ -227,7 +227,7 @@ Update the Docker image tag version in our various Kubernetes config files, or b
 ## Documentation
 
 * Update version and build:
-  * Edit [https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/strings.yml)
+  * In [https://github.com/cockroachdb/docs/blob/master/_config.yml](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
   * Update the `version: ` line with the new tag
   * Update the `build_time: ` line with the new tag and build date
   * Update the `start_time: ` line to any time after the build_time
@@ -245,11 +245,13 @@ git log --oneline --merges beta-2017####..beta-2017#### | wc -l
 # Get the list of contributors:
 git log --format=%aN --no-merges beta-2017####..beta-2017#### | sort | uniq -c |sort -n
 ```
-   * See https://github.com/cockroachdb/cockroach/compare/beta-20170126...beta-20170209 (editing the url; use the candidate SHA if the new tag hasn't been pushed yet) for a list of all new changes in the beta.
+   * See https://github.com/cockroachdb/cockroach/compare/beta-20170126...beta-20170209 (editing the url; use the candidate SHA if the new tag hasn't been pushed yet) for a list of all new changes in the release.
    * Add release notes as a new `<build-name>.md` file in root directory
-   * Add the new file to the **Release Notes** section of [https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml](https://github.com/cockroachdb/docs/blob/gh-pages/_data/sidebar_doc.yml). Move the last entry in the list to [older-versions.md](https://github.com/cockroachdb/docs/blob/gh-pages/older-versions.md)
-* Once merged, have Jesse re-generate docs and push to `cockroachlabs.com/docs`
-* Add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
+   * If it's a stable release, add the new file to [https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json](https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json). 
+   * Add the release to either the **Production Releases**
+ or **Testing Releases** section of [https://github.com/cockroachdb/docs/blob/master/_data/releases.yml](https://github.com/cockroachdb/docs/blob/master/_data/releases.yml). If it's a production release, be sure to move `latest: true` to the new version. 
+* Ask Jesse to take over the PR, adding links and doc updates. He'll merge.
+* Once the PR is merged, add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
 
 ## External Communications
 
