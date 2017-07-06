@@ -57,7 +57,7 @@ Deployment status: XXX EDIT ME XXX.
 - For stable releases only:
   - [ ] Update the [Homebrew Formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb)
   - [ ] Update the image tag in our [Kubernetes configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#kubernetes-configurations)
-  - [ ] Announce version to the registration cluster (see internal production instructions)
+  - [ ] Announce version to the [registration cluster](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
 
 - [ ] Update docs
 - [ ] External communications for release
@@ -183,7 +183,7 @@ On macOS, `scripts/verify-release-binaries.sh` will perform the above steps auto
 
 # <a name="reg-cluster"></a>Announce the version to the registration cluster
 
-Instructions for this are internal.
+https://github.com/cockroachlabs/production#publishing-a-new-release-version
 
 # <a name="update-docs"></a>Update docs and version numbers
 
