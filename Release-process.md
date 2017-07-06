@@ -232,14 +232,14 @@ Update the Docker image tag version in our various Kubernetes config files, or b
   * Update the `start_time: ` line to any time after the build_time.
 * If a new top-level SQL statement was added, add it to the `specs` list in `github.com/cockroachdb/docs/generate/main.go`.
 * Write release notes:
-```bash
-# Get the list of all merged changes between two betas:
-git log --merges beta-2017####..beta-2017####
-# Get the count of merges:
-git log --oneline --merges beta-2017####..beta-2017#### | wc -l
-# Get the list of contributors:
-git log --format=%aN --no-merges beta-2017####..beta-2017#### | sort | uniq -c |sort -n
-```
+   ```bash
+   # Get the list of all merged changes between two betas:
+   git log --merges beta-2017####..beta-2017####
+   # Get the count of merges:
+   git log --oneline --merges beta-2017####..beta-2017#### | wc -l
+   # Get the list of contributors:
+   git log --format=%aN --no-merges beta-2017####..beta-2017#### | sort | uniq -c |sort -n
+   ```
    * See https://github.com/cockroachdb/cockroach/compare/beta-20170126...beta-20170209 (editing the url; use the candidate SHA if the new tag hasn't been pushed yet) for a list of all new changes in the release.
    * Add release notes as a new `<build-name>.md` file in root directory.
    * If it's a stable release, add the new file to [https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json](https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json). 
