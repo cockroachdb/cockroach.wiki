@@ -226,16 +226,11 @@ Update the Docker image tag version in our various Kubernetes config files, or b
 
 ## Documentation
 
-* Update version and build:
-  * In [https://github.com/cockroachdb/docs/blob/master/_config.yml](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
-  * Update the `version: ` line with the new tag
-  * Update the `build_time: ` line with the new tag and build date
-  * Update the `start_time: ` line to any time after the build_time
+* In [https://github.com/cockroachdb/docs/blob/master/_config.yml](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
+  * Update the `version: ` line with the new tag.
+  * Update the `build_time: ` line with the new tag and build date.
+  * Update the `start_time: ` line to any time after the build_time.
 * If a new top-level SQL statement was added, add it to the `specs` list in `github.com/cockroachdb/docs/generate/main.go`.
-* Update cockroach.
-* Update auto-generated SQL diagrams and functions and operators:
-  * `cd github.com/cockroachdb/docs`
-  * `make`
 * Write release notes:
 ```bash
 # Get the list of all merged changes between two betas:
@@ -246,12 +241,12 @@ git log --oneline --merges beta-2017####..beta-2017#### | wc -l
 git log --format=%aN --no-merges beta-2017####..beta-2017#### | sort | uniq -c |sort -n
 ```
    * See https://github.com/cockroachdb/cockroach/compare/beta-20170126...beta-20170209 (editing the url; use the candidate SHA if the new tag hasn't been pushed yet) for a list of all new changes in the release.
-   * Add release notes as a new `<build-name>.md` file in root directory
+   * Add release notes as a new `<build-name>.md` file in root directory.
    * If it's a stable release, add the new file to [https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json](https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json). 
    * Add the release to either the **Production Releases**
  or **Testing Releases** section of [https://github.com/cockroachdb/docs/blob/master/_data/releases.yml](https://github.com/cockroachdb/docs/blob/master/_data/releases.yml). If it's a production release, be sure to move `latest: true` to the new version. 
-* Ask Jesse to take over the PR, adding links and doc updates. He'll merge.
-* Once the PR is merged, add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
+* Ask Jesse (or someone on Docs) to take over the PR, adding links and doc updates and regenerating SQL diagrams and functions and operators docs.
+* Once Docs has merged the PR, add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version).
 
 ## External Communications
 
