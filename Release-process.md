@@ -57,6 +57,7 @@ Deployment status: XXX EDIT ME XXX.
 - For stable releases only:
   - [ ] Update the [Homebrew Formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb)
   - [ ] Update the image tag in our [Kubernetes configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#kubernetes-configurations)
+  - [ ] Update the version label in our [Red Hat Atomic Docker image](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile). For minor releases, also update the documentation link in the [image's help file](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/help.1)
   - [ ] Announce version to the [registration cluster](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
 
 - [ ] Update docs
