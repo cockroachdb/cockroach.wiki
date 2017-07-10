@@ -50,6 +50,8 @@ started, to take the place of automatic bootstrapping on a node with no join fla
 
 * Provide a native UUID column type - Improves our support for SQLAlchemy ORM
 
+* Provide support for Flyway to simplify migrations for Java developers. 
+
 ## Enterprise Roadmap
 In the 1.1 release, we are improving our distributed backup and restore story and providing more ways for teams to minimize downtime for their mission critical apps.
 
