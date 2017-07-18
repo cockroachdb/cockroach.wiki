@@ -52,6 +52,8 @@ started, to take the place of automatic bootstrapping on a node with no join fla
 
 * Provide support for Flyway to simplify migrations for Java developers. 
 
+* ActiveRecord support for Rails 4 (we already support Rails 5)
+
 ## Enterprise Roadmap
 In the 1.1 release, we are improving our distributed backup and restore story and providing more ways for teams to minimize downtime for their mission critical apps.
 
