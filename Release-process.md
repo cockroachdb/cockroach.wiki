@@ -47,8 +47,12 @@ Candidate SHA: XXX EDIT ME XXX.
 Deployment status: XXX EDIT ME XXX.
 
 [Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
+Prep date: `XXX fill in date to roll out: usually Thursday the week before the release XXX`
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
 - [ ] Deploy to test clusters, fill in `Deployment status` above
+- Keep an eye on clusters until release date.
+
+Release date: `XXX fill in date: usually Thursday XXX`
 - [ ] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
 - [ ] [Tag release](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-release)
 - [ ] [Trigger release build](https://github.com/cockroachdb/cockroach/wiki/Release-Process#trigger-build)
@@ -62,6 +66,8 @@ Deployment status: XXX EDIT ME XXX.
 
 - [ ] Update docs
 - [ ] External communications for release
+
+- [ ] File issue for next release and assign to release coordinator
 ```
 
 For unstable releases, you remove the `Homebrew`, `Kubernetes` and `registration cluster` steps.
