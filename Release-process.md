@@ -67,7 +67,6 @@ Release date: `XXX fill in date: usually Thursday XXX`
 
 - [ ] Update docs
 - [ ] External communications for release
-
 - [ ] File issue for next release and assign to release coordinator
 ```
 
