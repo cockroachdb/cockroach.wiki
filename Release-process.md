@@ -47,6 +47,7 @@ Candidate SHA: XXX EDIT ME XXX.
 Deployment status: XXX EDIT ME XXX.
 
 [Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
+
 Prep date: `XXX fill in date to roll out: usually Thursday the week before the release XXX`
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
 - [ ] Deploy to test clusters, fill in `Deployment status` above
