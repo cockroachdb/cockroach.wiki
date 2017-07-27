@@ -134,6 +134,8 @@ After verifying the binaries in `s3://binaries-test.cockroachdb.com`, you can no
 
 # <a name="check-binaries"></a>Check binaries
 
+🎉🎉🎉 **EXPERIMENTAL:** Nikhil is working on a script to automatically verify the binaries. Follow the instructions at [benesch/bincheck](https://github.com/benesch/bincheck#testing-a-new-release). Be sure to commit to the right branch!
+
 On success, new binaries will have been pushed S3. See them in the [WEB UI](https://console.aws.amazon.com/s3/buckets/binaries.cockroachdb.com/?region=us-west-2&tab=overview) or:
 
 ```bash
