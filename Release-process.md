@@ -50,7 +50,7 @@ Deployment status: XXX EDIT ME XXX.
 
 Prep date: `XXX fill in date to roll out: usually Thursday the week before the release XXX`
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
-- [ ] [Deploy to test clusters](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-test-clusters)
+- [ ] [Deploy to test clusters](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
 - [ ] fill in `Deployment status` above
 - Keep an eye on clusters until release date.
 
