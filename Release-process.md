@@ -50,7 +50,7 @@ Deployment status: XXX EDIT ME XXX.
 
 Prep date: `XXX fill in date to roll out: usually Thursday the week before the release XXX`
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
-- [ ] Build a `portable` binary (e.g. using `make build TYPE=portable` or, better, `crl-stage-binaries`)
+- [ ] [Build a `portable` binary](https://github.com/cockroachdb/cockroach/wiki/Release-Process#build-a-portable-binary) (e.g. using `make build TYPE=portable` or, better, `crl-stage-binaries`)
 - [ ] Deploy to test clusters, fill in `Deployment status` above
 - Keep an eye on clusters until release date.
 
