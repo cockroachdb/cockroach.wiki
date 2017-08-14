@@ -50,6 +50,7 @@ Deployment status: XXX EDIT ME XXX.
 
 Prep date: `XXX fill in date to roll out: usually Thursday the week before the release XXX`
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
+- [ ] Build a `portable` binary (e.g. using `make build TYPE=portable` or, better, `crl-stage-binaries`)
 - [ ] Deploy to test clusters, fill in `Deployment status` above
 - Keep an eye on clusters until release date.
 
@@ -94,6 +95,13 @@ To get your changes into a release branch, do the following: example for a `1.1.
     1. CC `@cockroachdb/release` and mention the reason for inclusion
     1. If there were any non-trivial merge conflicts, be sure to call those out in the PR message so reviewers can pay closer attention to the diff
 
+# Build a portable binary
+
+For testing we use "portable" binaries. Portable binaries are built against a more compatible (read: older) libc that is expected to be available across more linux distributions.
+
+Currently the corresponding Makefile rule is activated with `make TYPE=portable`. Additionally for test clusters that need a race detection binary (e.g. `cerulean`) the additional flag `GOFLAGS=-race` can be added.
+
+The script `crl-stage-binaries` automates this process.
 
 # <a name="check-cluster"></a>Check cluster status
 
