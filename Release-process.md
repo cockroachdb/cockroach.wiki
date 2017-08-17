@@ -152,6 +152,8 @@ After verifying the binaries in `s3://binaries-test.cockroachdb.com`, you can no
 2. In the **Active branches** drop-down, select the branch that matches the tag.
 3. Click **Run** in the upper right.
 
+**Wait for the TC build to complete successfully before the next step.**
+
 # <a name="check-binaries"></a>Check binaries
 
 🎉🎉🎉 **EXPERIMENTAL:** Nikhil is working on a script to automatically verify the binaries. Follow the instructions at [benesch/bincheck](https://github.com/benesch/bincheck#testing-a-new-release). Be sure to commit to the right branch!
