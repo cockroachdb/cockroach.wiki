@@ -1,0 +1,1 @@
+High-level SQL benchmarks: https://perf.golang.org/trend?q=pkg%3Agithub.com%2Fcockroachdb%2Fcockroach%2Fpkg%2Fsql+sub1%3ACockroach
