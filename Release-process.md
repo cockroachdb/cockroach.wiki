@@ -107,7 +107,7 @@ For a rulling upgrade of a cluster e normally just do
 COCKROACH_SHA=<blahblahblah> crl-stage-binaries <clustername> all
 ```
 
-(`crl-stage-binaries` will pick the CI-build automatically)
+(`crl-stage-binaries` will pick the binary built by CI automatically on every master commit)
 
 This should even work:
 
