@@ -104,16 +104,17 @@ These binaries are built automatically from merges to the `master` branch.
 For a rolling upgrade of a cluster normally just do 
 
 ```
+COCKROACH_SHA=<blahblahblah> continuous_deployment/rolling_restart_cluster.sh adriatic
+```
+
+If that doesn't work for some reason, manually stage the binaries with
+
+```
 COCKROACH_SHA=<blahblahblah> crl-stage-binaries <clustername> all cockroach
 ```
 
-(`crl-stage-binaries` will pick the binary built by CI automatically on every master commit)
+and do the rolling restart by hand.
 
-This should even work:
-
-```
-COCKROACH_SHA=blahblahblah continuous_deployment/rolling_restart_cluster.sh adriatic
-```
 
 # <a name="check-cluster"></a>Check cluster status
 
