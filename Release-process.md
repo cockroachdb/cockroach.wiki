@@ -101,10 +101,10 @@ For testing we use "portable" binaries. Portable binaries are built against a mo
 
 These binaries are built automatically from merges to the `master` branch.
 
-For a rulling upgrade of a cluster e normally just do 
+For a rolling upgrade of a cluster normally just do 
 
 ```
-COCKROACH_SHA=<blahblahblah> crl-stage-binaries <clustername> all
+COCKROACH_SHA=<blahblahblah> crl-stage-binaries <clustername> all cockroach
 ```
 
 (`crl-stage-binaries` will pick the binary built by CI automatically on every master commit)
