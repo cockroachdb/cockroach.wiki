@@ -248,10 +248,13 @@ Homebrew's CI will automatically build the `cockroach` binary and run a [basic t
 
 ## Kubernetes configurations
 
-Update the Docker image tag version in our various Kubernetes config files, or bug @a-robinson to do so. Currently that includes these files:
+Update the Docker image tag version in our Kubernetes config files to the new version number. Currently that includes:
 
 * https://github.com/cockroachdb/cockroach/blob/master/cloud/kubernetes/cockroachdb-statefulset.yaml#L123
 * https://github.com/cockroachdb/cockroach/blob/master/cloud/kubernetes/cockroachdb-statefulset-secure.yaml#L149
+
+We also maintain configuration files outside our own repo. It's ok if these lag behind by a couple patch versions, but if you'd like to contribute to them it's welcome. Assign @a-robinson to any such reviews.
+
 * https://github.com/kubernetes/kubernetes/blob/master/examples/cockroachdb/cockroachdb-statefulset.yaml#L123
 * https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/values.yaml#L8
 
