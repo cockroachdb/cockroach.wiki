@@ -1,66 +1,49 @@
-Below is the roadmap for our 1.1 release. 
 
 _Please note that the roadmap is intended to provide high-level visibility into the short term direction of the product. This can change at any time._
 
-# 1.1 Product Roadmap
+# 1.2 Product Roadmap Highlights
+Below you'll find the features we plan to deliver in the 1.2 release of CockroachDB. Note this does not include the work we are doing to improve performance and stability. Those efforts can be found in our GitHub. 
 
 ## Core Roadmap
-While the theme of 1.0 was production readiness, in the 1.1 we’re focused on ruggedizing the product and improving the production experience for operators and developers
 
-### Ruggedization
+### SQL Updates
+* JSON support - Better support unstructured data by storing, validating, indexing, and performing operations on JSON documents. 
 
-* Faster DROP and TRUNCATE table - Improve the speed and reliability of drop and truncate table
+* Row-level CASCADE (ON DELETE/UPDATE) - Give users more power to maintain the integrity of their database by automatically deleting or updating rows when the rows on which they depend change. 
 
-* Reduce time to recovery after chaos events - Improve the speed at which we recover from Chaos events without impacting traffic. 
+* SQL sequences - Support objects that generate sequential integers according to some rule. 
 
-* Improve schema change backfill performance - Improve speed of schema changes by an order of magnitude. 
+* Support inet and cidr data types - Improve support for ip addresses. 
 
-* Support distributed OUTER JOIN, UNION, INTERSECT, EXCEPT  - Increase DistSQL feature parity by adding these operations.
+* Query optimizer hints - Give users the ability to control query plans to improve the performance of certain queries. 
 
-* Plan queries with merge joins - Allow merge joins to be used in distributed queries.
+* Support UNION, INTERSECT, EXCEPT for distributed queries - Increase DistSQL feature parity.
 
-* Other performance improvements - ex. improved rebalancing heuristics, fixes for 99%-tile latencies, and correcting performance degradations.
+* Support LIMIT for distributed queries - Speed up queries that can be satisfied with a small fraction of the ranges for the specified tables.
 
-### Improved production operations
+### Integrations
 
-* Inspect and cancel running queries via CLI - Provide ability to manage queries 
+* Change Data Capture (CDC) - Support pushing database changes into another system (ex via ETL pipeline using something like Kafka) rather than having to run periodic/polling jobs to pull data out. 
 
-* Inspect connected sessions on a cluster via CLI - Provide ability to list sessions
+### Troubleshooting & Supportability
+* Pause / resume / cancel schema changes via SQL - Provide ability to manage in-flight schema changes
  
-* Explicit cluster “init” - a new init command to be run after nodes have been
-started, to take the place of automatic bootstrapping on a node with no join flags.
+* Pause / resume / cancel import via SQL - Provide ability to manage in-flight imports 
 
-* Distributed bulk ingest via CSV - Enables fast migrations from other databases.
+* Visual query plan - Generate a query plan that shows how queries are executed
 
-* Decommissioning (removing) a node - Enable a node to be permanently removed from a cluster.
+### Admin UI
+* Cluster Visualization: General Overview - Provide a visual overview for a cluster so people can understand the value proposition and quickly resolve problems.
 
-* Network diagnostics - Provide a network diagnostics tool that checks: DNS resolution, Ping connectivity, latencies, etc.
+* User Authentication in the Admin UI - Enable users to config basic login for the admin UI.
 
-* Track and report in-flight query execution stats - Add more stats to provide more insight into how queries execute. 
+* Graph event annotations - Place markers on graphs that reveal when events occur. 
 
-* Read-only Jobs Table in the Admin UI - Component for visualizing running jobs and their status.
+* Zoom on time scale - Allow click and drag navigation of time series metrics. Also allow panning. This should be reflected in the URL so that it is shareable.
 
-* User Authentication in the Admin UI - basic login for the admin UI. 
-
-### Improved developer experience
-
-* Iterate on Hibernate - Improve support for the popular Java ORM
-
-* Enable storing non-PK ARRAY columns. - Support PostgreSQL array types and operations.
-
-* Provide a native UUID column type - Improves our support for SQLAlchemy ORM
-
-* Provide support for Flyway to simplify migrations for Java developers. 
-
-* ActiveRecord support for Rails 4 (we already support Rails 5)
+* Display cluster configs - Surface important configurations (zone, cluster, network, and certs) in the admin UI. 
 
 ## Enterprise Roadmap
-In the 1.1 release, we are improving our distributed backup and restore story and providing more ways for teams to minimize downtime for their mission critical apps.
+Partitioning - This feature allows developers to specify where rows physically live using a combination of key prefixes and zone configurations (http://bit.ly/2tQ0pwD) to help their businesses comply with industry regulations, improve performance, and reduce costs. 
 
-* Improve performance on restore (i.e. RocksDB AddFile) - Improve distributed restore performance
-
-* Pause / resume / cancel jobs via CLI - Manage backup/restore job lifecycle
-
-* Backup and restore jobs in the Admin UI (read only) - Provide the ability for users to see which distributed backup and restore jobs are running.
-
-
+Role based access control (RBAC) - This gives users the ability to assign permissions to groups of users rather than individuals to simplify access control.
