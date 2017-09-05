@@ -1,7 +1,7 @@
 
 _Please note that the roadmap is intended to provide high-level visibility into the short term direction of the product. This can change at any time._
 
-# 1.1 Product Roadmap
+# 1.1 Product Roadmap Highlights
 
 ## Core Roadmap
 
