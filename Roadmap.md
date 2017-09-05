@@ -44,6 +44,8 @@ Below you'll find the features we plan to deliver in the 1.2 release of Cockroac
 * **Display cluster configs** - Surface important configurations (zone, cluster, network, and certs) in the admin UI. 
 
 ## Enterprise Roadmap
-**Partitioning** - This feature allows developers to specify where rows physically live using a combination of key prefixes and zone configurations (http://bit.ly/2tQ0pwD) to help their businesses comply with industry regulations, improve performance, and reduce costs. 
+* **Partitioning** - This feature allows developers to specify where rows physically live using a combination of key prefixes and zone configurations (http://bit.ly/2tQ0pwD) to help their businesses comply with industry regulations, improve performance, and reduce costs. 
 
-**Role based access control (RBAC)** - This gives users the ability to assign permissions to groups of users rather than individuals to simplify access control.
+* **Role based access control (RBAC)** - This gives users the ability to assign permissions to groups of users rather than individuals to simplify access control.
+
+* **Point-in-time restore** - The ability to quickly rollback a table to any point in time within the garbage collection threshold (default 24h). 
