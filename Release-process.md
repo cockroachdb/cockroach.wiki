@@ -90,9 +90,9 @@ To get your changes into a release branch, do the following: example for a `1.1.
 1. create a branch for your cherry-pick: `github checkout -b <username>/cherrypick_<pr number>`
 1. cherry-pick the commits from the PR: `github cherry-pick <commit sha>`
 1. send a pull-request for your cherry-picked changes
-    1. prepend `cherrypick:` to the title
-    1. ask the reviewers of the original `master` pull request to review the cherry-pick
-    1. CC `@cockroachdb/release` and mention the reason for inclusion
+    1. prepend `cherrypick-1.x:` to the title
+    1. choose the appropriate `release-1.x` branch as the target for the PR
+    1. assign `@cockroachdb/release` and the author or reviewer of the original `master` PR as reviewers
     1. If there were any non-trivial merge conflicts, be sure to call those out in the PR message so reviewers can pay closer attention to the diff
 
 # Deploy to test clusters
