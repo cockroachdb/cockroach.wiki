@@ -75,20 +75,15 @@ For unstable releases, you remove the `Homebrew`, `Kubernetes` and `registration
 
 # <a name="pick-sha"></a>Picking a sha
 
-## From the `master` branch: `alpha` releases only
+Alpha releases use commits from the `master` branch; all other releases use a branch named `release-<major>.<minor>`. eg: `release-1.1`.
 
-Alpha releases are built directly from the `master` branch.
+# Cherry-pick procedure
 
-## From a release branch
+All development starts on the `master` branch. In most cases, to add a commit to a patch release (or a beta/rc after a release branch has been created), you should submit a PR to `master` first and get it reviewed and merged there. After the PR is merged to master, follow these steps to cherry-pick it into the release branch.
 
-Non-alpha releases are built from a release branch named `release-<major>.<minor>`. eg: `release-1.1`.
-
-To get your changes into a release branch, do the following: example for a `1.1.2` version.
-1. get your change reviewed and merged into `master` as usual
-1. add a version label to your pull request (eg: `1.1.2`)
-1. checkout the release branch: `github checkout release-1.1`
-1. create a branch for your cherry-pick: `github checkout -b <username>/cherrypick_<pr number>`
-1. cherry-pick the commits from the PR: `github cherry-pick <commit sha>`
+1. checkout the release branch: `git checkout origin/release-1.1`
+1. create a branch for your cherry-pick: `git checkout -b <username>/cherrypick_<pr number>` (the branch name doesn't matter)
+1. cherry-pick the commits from the PR: `git cherry-pick <commit sha>` (if the PR contained multiple commits, do this for each one in order)
 1. send a pull-request for your cherry-picked changes
     1. prepend `cherrypick-1.x:` to the title
     1. choose the appropriate `release-1.x` branch as the target for the PR
