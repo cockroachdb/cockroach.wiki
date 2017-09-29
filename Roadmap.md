@@ -37,8 +37,6 @@ While the theme of 1.0 was production readiness, in the 1.1 we’re focused on r
 
 * Read-only Jobs Table in the Admin UI - Component for visualizing running jobs and their status.
 
-* User Authentication in the Admin UI - basic login for the admin UI.
-
 ### Improved developer experience
 
 * Iterate on Hibernate - Improve support for the popular Java ORM
