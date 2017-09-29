@@ -35,8 +35,6 @@ While the theme of 1.0 was production readiness, in the 1.1 we’re focused on r
 
 * Network diagnostics - Provide a network diagnostics tool that checks: DNS resolution, Ping connectivity, latencies, etc.
 
-* Track and report in-flight query execution stats - Add more stats to provide more insight into how queries execute.
-
 * Read-only Jobs Table in the Admin UI - Component for visualizing running jobs and their status.
 
 * User Authentication in the Admin UI - basic login for the admin UI.
