@@ -15,7 +15,7 @@ While the theme of 1.0 was production readiness, in the 1.1 we’re focused on r
 
 * Improve schema change backfill performance - Improve speed of schema changes by an order of magnitude.
 
-* Support distributed OUTER JOIN, UNION, INTERSECT, EXCEPT - Increase DistSQL feature parity by adding these operations.
+* Support distributed OUTER JOIN - Increase DistSQL feature parity by adding these operations.
 
 * Plan queries with merge joins - Allow merge joins to be used in distributed queries.
 
