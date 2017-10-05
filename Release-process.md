@@ -19,20 +19,20 @@ We follow the [semver](http://semver.org/) versioning scheme.
 
 Version naming and relation to branches is as follows: example for a 1.1 release.
 
-* `1.1-alpha.20170601`:
+* `1.1.0-alpha.20170601`:
   * type: **testing**
   * branch: `master`
   * the `YYYYMMDD` string is the release date
-* `1.1-beta.20170901`:
+* `1.1.0-beta.20170901`:
   * type: **testing**
-  * branch: `release-1.1`. Branch is cut for the first `beta` release
+  * branch: `release-1.1.0`. Branch is cut for the first `beta` release
   * the `YYYYMMDD` string is the release date
-* `1.1-rc.1`:
+* `1.1.0-rc.1`:
   * type: **testing**
-  * branch: `release-1.1`
+  * branch: `release-1.1.0`
 * `1.1.0`:
   * type: **production**
-  * branch: `release-1.1`
+  * branch: `release-1.1.0`
 
 
 # Release tracking
@@ -75,13 +75,13 @@ For unstable releases, you remove the `Homebrew`, `Kubernetes` and `registration
 
 # <a name="pick-sha"></a>Picking a sha
 
-Alpha releases use commits from the `master` branch; all other releases use a branch named `release-<major>.<minor>`. eg: `release-1.1`.
+Alpha releases use commits from the `master` branch; all other releases use a branch named `release-<major>.<minor>.<patch>`. eg: `release-1.1.0`.
 
 # Cherry-pick procedure
 
 All development starts on the `master` branch. In most cases, to add a commit to a patch release (or a beta/rc after a release branch has been created), you should submit a PR to `master` first and get it reviewed and merged there. After the PR is merged to master, follow these steps to cherry-pick it into the release branch.
 
-1. checkout the release branch: `git checkout origin/release-1.1`
+1. checkout the release branch: `git checkout origin/release-1.1.0`
 1. create a branch for your cherry-pick: `git checkout -b <username>/cherrypick_<pr number>` (the branch name doesn't matter)
 1. cherry-pick the commits from the PR: `git cherry-pick <commit sha>` (if the PR contained multiple commits, do this for each one in order)
 1. send a pull-request for your cherry-picked changes
