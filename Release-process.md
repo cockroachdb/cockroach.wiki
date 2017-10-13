@@ -253,6 +253,7 @@ We also maintain configuration files outside our own repo. It's ok if these lag 
 
 * https://github.com/kubernetes/kubernetes/blob/master/examples/cockroachdb/cockroachdb-statefulset.yaml#L123
 * https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/values.yaml#L8
+* https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/Chart.yaml.yaml#L3
 
 ## Documentation
 
