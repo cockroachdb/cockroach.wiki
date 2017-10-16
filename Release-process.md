@@ -94,7 +94,7 @@ All development starts on the `master` branch. In most cases, to add a commit to
 
 For testing we use "portable" binaries. Portable binaries are built against a more compatible (read: older) libc that is expected to be available across more linux distributions.
 
-These binaries are built automatically from merges to the `master` branch.
+These binaries are built automatically from merges to the `master/release` branch.
 
 For a rolling upgrade of a cluster normally just do 
 
