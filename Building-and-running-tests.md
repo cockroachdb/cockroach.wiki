@@ -15,6 +15,11 @@ Verbose test output:
 ````
 make test PKG=./sql TESTFLAGS='-v'
 ````
+Finding a test that fails:
+````
+make test PKG=./sql TESTFLAGS='-v' | grep FAIL
+````
+
 Running a particular test: 
 ````
 make test PKG=./sql TESTS=Logic
