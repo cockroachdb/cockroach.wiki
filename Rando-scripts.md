@@ -1,3 +1,7 @@
+The following code snippets are for general reuse.
+
+Some more scripts can be found here too: https://github.com/cockroachdb/scripts
+
 - Get a PR locally, or create a PR from the current branch.
 Courtesy of @tamird.
 `TODO:` refuse to create a PR if the current branch diverged from the tracker.
