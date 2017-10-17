@@ -7,7 +7,7 @@ Below you'll find the features we plan to deliver in the 1.2 release of Cockroac
 ## Core Roadmap
 
 ### SQL Updates
-* **JSON support** - Better support unstructured data by storing, validating, indexing, and performing operations on JSON documents. 
+* **JSONB support** - Better support unstructured data by storing, validating, indexing, and performing operations on JSONB documents. 
 
 * **Row-level CASCADE (ON DELETE/UPDATE)** - Give users more power to maintain the integrity of their database by automatically deleting or updating rows when the rows on which they depend change. 
 
