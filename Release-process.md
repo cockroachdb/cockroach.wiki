@@ -62,7 +62,7 @@ Release date: `XXX fill in date: usually Thursday XXX`
 
 - For stable releases only:
   - [ ] Update the [Homebrew Formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb)
-  - [ ] Update the image tag in our [Kubernetes configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#kubernetes-configurations)
+  - [ ] Update the image tag in our [Orchestrator configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#orchestrator-configurations)
   - [ ] Update the version label in our [Red Hat Atomic Docker image](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile). For major/minor releases, also update the documentation link in the [image's help file](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/help.1)
   - [ ] Announce version to the [registration cluster](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
 
@@ -71,7 +71,7 @@ Release date: `XXX fill in date: usually Thursday XXX`
 - [ ] File issue for next release and assign to release coordinator
 ```
 
-For unstable releases, you remove the `Homebrew`, `Kubernetes` and `registration cluster` steps.
+For unstable releases, you remove the `Homebrew`, `Orchestrator` and `registration cluster` steps.
 
 # <a name="pick-sha"></a>Picking a sha
 
@@ -246,7 +246,7 @@ Otherwise, something like the following should do the trick:
 
 Homebrew's CI will automatically build the `cockroach` binary and run a [basic test](https://github.com/Homebrew/homebrew-core/blob/14682b9a9fccaf74f9bd913f80a36ec831fcdc01/Formula/cockroach.rb#L69-L83). Circle back in about ten minutes. If Homebrew's CI is happy, that's it! You're done.
 
-## Orchestration configurations
+## Orchestrator configurations
 
 Update the Docker image tag version in our Kubernetes config files to the new version number. Currently that includes:
 
