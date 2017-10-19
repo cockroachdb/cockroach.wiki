@@ -285,7 +285,9 @@ We also maintain configuration files outside our own repo. It's ok if these lag 
    * Add the release to either the **Production Releases**
  or **Testing Releases** section of [https://github.com/cockroachdb/docs/blob/master/_data/releases.yml](https://github.com/cockroachdb/docs/blob/master/_data/releases.yml). If it's a production release, be sure to move `latest: true` to the new version. 
 * Ask Jesse (or someone on Docs) to take over the PR, adding links and doc updates and regenerating SQL diagrams and functions and operators docs.
-* Once Docs has merged the PR, add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version).
+
+## Update the registration cluster
+* Once Docs has merged their PR and the URL for the version docs is visible, add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version).
 
 ## External Communications
 
