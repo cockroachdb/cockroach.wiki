@@ -143,7 +143,7 @@ First, you should test that the release binaries are properly built:
 2. In the **Active branches** drop-down, select the branch that matches the tag.
 3. Click **Run** in the upper right.
 
-After verifying the binaries in `s3://binaries-test.cockroachdb.com`, you can now trigger the real release build:
+After verifying the binaries in [`s3://binaries-test.cockroachdb.com`] (https://console.aws.amazon.com/s3/buckets/binaries-test.cockroachdb.com), you can now trigger the real release build:
 1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_ReleaseBuild) in teamcity.
 2. In the **Active branches** drop-down, select the branch that matches the tag.
 3. Click **Run** in the upper right.
