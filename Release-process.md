@@ -246,12 +246,16 @@ Otherwise, something like the following should do the trick:
 
 Homebrew's CI will automatically build the `cockroach` binary and run a [basic test](https://github.com/Homebrew/homebrew-core/blob/14682b9a9fccaf74f9bd913f80a36ec831fcdc01/Formula/cockroach.rb#L69-L83). Circle back in about ten minutes. If Homebrew's CI is happy, that's it! You're done.
 
-## Kubernetes configurations
+## Orchestration configurations
 
 Update the Docker image tag version in our Kubernetes config files to the new version number. Currently that includes:
 
 * https://github.com/cockroachdb/cockroach/blob/master/cloud/kubernetes/cockroachdb-statefulset.yaml#L123
 * https://github.com/cockroachdb/cockroach/blob/master/cloud/kubernetes/cockroachdb-statefulset-secure.yaml#L149
+
+Update the version numbers in our Mesosphere DC/OS configuration files to the new version number. See the below PR for an example:
+
+* https://github.com/cockroachdb/dcos-cockroachdb-service/pull/39
 
 We also maintain configuration files outside our own repo. It's ok if these lag behind by a couple patch versions, but if you'd like to contribute to them it's welcome. Assign @a-robinson to any such reviews.
 
