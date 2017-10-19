@@ -111,6 +111,13 @@ COCKROACH_SHA=<blahblahblah> crl-stage-binaries <clustername> all cockroach
 and do the rolling restart by hand.
 
 
+Wait for 24 hours, when all looks good, tell everyone on #release/production that you are pushing the binary to omega 
+
+```
+COCKROACH_SHA=<blahblahblah> continuous_deployment/rolling_restart_cluster.sh omega
+```
+
+
 # <a name="check-cluster"></a>Check cluster status
 
 * Look at the health of the cluster
