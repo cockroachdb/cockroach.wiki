@@ -221,7 +221,7 @@ On macOS, `scripts/verify-release-binaries.sh` will perform the above steps auto
 
 ## Brew recipe
 
-If you have Homebrew, just run:
+If you have Homebrew, just run (with `TAG` set. For example, `TAG=v1.1.1`):
 
 ```shell
 $ brew bump-formula-pr --url=https://binaries.cockroachdb.com/cockroach-${TAG}.src.tgz --version=${TAG#v} cockroach 
