@@ -264,7 +264,7 @@ We also maintain configuration files outside our own repo. It's ok if these lag 
 * https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/values.yaml#L8
 * https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/Chart.yaml.yaml#L3
 
-## Documentation
+## Documentation (hand over to docs team for now)
 
 * In [https://github.com/cockroachdb/docs/blob/master/_config.yml](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
   * Update the `version: ` line with the new tag.
