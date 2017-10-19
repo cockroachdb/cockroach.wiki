@@ -129,7 +129,7 @@ COCKROACH_SHA=<blahblahblah> continuous_deployment/rolling_restart_cluster.sh om
 
 1. Sync to the SHA you want to use: `$ git checkout ${SHA}`
 1. export TAG=`v<version string>`
-1. Add a git tag named `v<version string>`. eg: `$ git tag ${TAG}`
+1. Add a git tag named: `$ git tag ${TAG}`
 1. Push the git tag: `$ git push origin ${TAG}`
 1. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
 
