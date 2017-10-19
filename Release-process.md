@@ -215,9 +215,6 @@ Build Type:   release
 
 On macOS, `scripts/verify-release-binaries.sh` will perform the above steps automatically. (On Linux, the script will be unable to verify the macOS binaries.) You'll need the [AWS CLI installed](https://aws.amazon.com/cli/).
 
-# <a name="reg-cluster"></a>Announce the version to the registration cluster
-
-https://github.com/cockroachlabs/production#publishing-a-new-release-version
 
 # <a name="update-docs"></a>Update docs and version numbers
 
