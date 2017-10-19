@@ -128,8 +128,9 @@ COCKROACH_SHA=<blahblahblah> continuous_deployment/rolling_restart_cluster.sh om
 # <a name="tag-release"></a>Tag the release
 
 1. Sync to the SHA you want to use: `$ git checkout ${SHA}`
-1. Add a git tag named `v<version string>`. eg: `$ git tag v1.1.2`
-1. Push the git tag: `$ git push origin v1.1.2`
+1. export TAG=`v<version string>`
+1. Add a git tag named `v<version string>`. eg: `$ git tag ${TAG}`
+1. Push the git tag: `$ git push origin ${TAG}`
 1. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
 
 If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
