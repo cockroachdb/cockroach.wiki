@@ -257,7 +257,8 @@ Update the Docker image tag version in our Kubernetes config files to the new ve
 * https://github.com/cockroachdb/cockroach/blob/master/cloud/kubernetes/cockroachdb-statefulset.yaml#L123
 * https://github.com/cockroachdb/cockroach/blob/master/cloud/kubernetes/cockroachdb-statefulset-secure.yaml#L149
 
-Update the version label in our [Red Hat Atomic Docker image (https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile). Send out a PR with these changes.
+Update the version label in our [Red Hat Atomic Docker image]
+ (https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile). Send out a PR with these changes.
 
 Update the version numbers in our Mesosphere DC/OS configuration files to the new version number. See the below PR for an example:
 
