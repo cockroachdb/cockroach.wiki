@@ -77,6 +77,8 @@ For unstable releases, you remove the `Homebrew`, `Orchestrator` and `registrati
 
 Alpha releases use commits from the `master` branch; all other releases use a branch named `release-<major>.<minor>.<patch>`. eg: `release-1.1.0`.
 
+**IMPORTANT:** Be sure to pick a SHA that has a green ["Publish Bleeding Edge"](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster&tab=buildTypeHistoryList&branch_Cockroach=__all_branches__) build in TeamCity. Sometimes broken commits can end up on master or a release branch due to merge skew. It's also possible for a commit to pass the PR build, but not the release build--this happens whenever a commit breaks only the Windows build, for example.
+
 # Cherry-pick procedure
 
 All development starts on the `master` branch. In most cases, to add a commit to a patch release (or a beta/rc after a release branch has been created), you should submit a PR to `master` first and get it reviewed and merged there. After the PR is merged to master, follow these steps to cherry-pick it into the release branch.
