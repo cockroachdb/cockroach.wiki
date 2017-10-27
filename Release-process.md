@@ -98,6 +98,8 @@ For testing we use "portable" binaries. Portable binaries are built against a mo
 
 These binaries are built automatically from merges to the `master/release` branch.
 
+See here for the clusters to use: https://github.com/cockroachlabs/production/wiki
+
 For a rolling upgrade of a cluster normally just do 
 
 ```
