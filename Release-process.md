@@ -99,6 +99,12 @@ For testing we use "portable" binaries. Portable binaries are built against a mo
 These binaries are built automatically from merges to the `master/release` branch.
 
 See here for the clusters to use: https://github.com/cockroachlabs/production/wiki
+Note that we tend to use clusters for alpha and the patch releases, which means that you
+may run into cluster version errors. In such a case, you simply wipe the offending cluster
+after verifying that the error is expected. For instance, if a cluster previously ran the
+latest alpha and you deploy a patch release, you may see nodes crash at startup with
+
+> cockroach server exited with error: inspecting engines: engine <no-attributes>=/mnt/data1 requires at least v1.1-3, but running version is 1.1
 
 For a rolling upgrade of a cluster normally just do 
 
