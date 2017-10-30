@@ -53,7 +53,7 @@ Prep date: `XXX fill in date to roll out: usually Thursday the week before the r
 - [ ] [Deploy to test clusters](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
 - [ ] fill in `Deployment status` above
 - Keep an eye on clusters until release date.
-- Force a node to panic with `select crdb_internal.force_panic('testing');` and ensure the report appears in sentry.io.
+- Connect to a node (`crl-sql adriatic 1`) and ask it to crash `select crdb_internal.force_panic('testing');` to verify that the crash report appears in sentry.io.
 
 Release date: `XXX fill in date: usually Thursday XXX`
 - [ ] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
