@@ -1,4 +1,4 @@
-# Profiling your code
+# Profiling Cockroach for fun and profit.
 
 `go tool pprof` is a profiling tool built into Go. It is useful for understanding hotspots in your code. One can profile a running cockroach binary, or a specific go benchmark.
 
@@ -12,10 +12,17 @@ No profile will give you a smoking gun, pointing you to a particular spot that, 
 
 ## Pulling profiles from a running Cockroach server.
 
-A running cockroach node can directly serve a pprof compatible profile. The Admin UI debug page (`http://localhost:8080/#/debug`, replacing localhost with the URI of a remote cluster). Do note on a multi-node cluster this gives you the profile from the node you talk to, which may or may not be the node(s) you care about.
+A running cockroach node can directly serve a pprof compatible profile. The Admin UI debug page (`http://localhost:8080/#/debug`, replacing localhost with the URI of a remote cluster). Do note on a multi-node cluster this gives you the profile from the node you talk to, which may or may not be the node(s) you care about. You can get them directly with `go tool pprof ./cockroach http://localhost:8080/#debug/profile?heap=1` (the URLs for the various profile types are listed on the main `debug` page).
 
-Profiles benefit from optionally specifying the binary that is being profiled. This binary must be *exact*: if you take a binary from a remote linux serve, and are profiling on your local OS X machine, you should copy over the Linux binary as well. If you also have the exact same revision checked out in your `$GOPATH`, you will see accurate source code lines, which can be very useful.
+Profiles benefit from optionally specifying the binary that is being profiled. This binary must be *exact*: if you take a binary from a remote linux serve, and are profiling on your local OS X machine, you should copy over the Linux binary as well. If you also have the exact same revision checked out in your `$GOPATH`, you will see accurate source code lines, which can be very useful.  Do note that the `./cockroach` binary must be the same one locally as the one running on the cluster at the URL, so if you point it at a remote linux machine, first copy over the linux binary. Be careful about this because `pprof` won't give you an error message, it will just happily show you incorrect symbols and you will be scratching your head about why some completely unconnected innocent function is taking up 80% of your CPU. 
 
+## Pulling a profile from a go benchmark
+
+Go benchmarks are nice because they let you isolate a very specific code path, as opposed to wading through the entire running Cockroach system. If you have a benchmark `Foo` in package `bar`, you can run:
+
+`make bench PKG=./pkg/bar BENCHES=BenchmarkFoo TESTFLAGS=-cpuprofile.out`.
+
+Then you can run `go tool pprof ./bar.test ./cpuprofile.out` to jump into a CPU profile (or whatever other profile you are looking for) of that benchmark run.
 
 ## Which profile to use when?
 
@@ -67,3 +74,11 @@ To open this black box, you have to
 1) Run Cockroach/Your benchmark on linux
 2) follow the instructions [here](https://github.com/cockroachdb/cockroach/issues/19651) to make sure your binary is running with the appropriate C++ symbols compiled in that pprof can use to decipher beyond the CGo barrier.
 
+
+## I'm confused! This is overwhelming!
+
+I was too when I started. Here are some initial tips:
+
+1. Start with a `cpuprofile`. It's the simplest profile.
+2. Use `web` a lot. Browsing around on a single pprof graph is easier than trying to use the command line.
+3. Run the program/benchmark with different settings (e.g. pprofing against Cockroach running against a load generator at one setting versus another setting), looking at the graphs in each case, rather than trying to navigate pprof over the command line. Try to just take in how the graphs look different.
