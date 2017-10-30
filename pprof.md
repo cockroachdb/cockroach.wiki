@@ -82,3 +82,4 @@ I was too when I started. Here are some initial tips:
 1. Start with a `cpuprofile`. It's the simplest profile.
 2. Use `web` a lot. Browsing around on a single pprof graph is easier than trying to use the command line.
 3. Run the program/benchmark with different settings (e.g. pprofing against Cockroach running against a load generator at one setting versus another setting), looking at the graphs in each case, rather than trying to navigate pprof over the command line. Try to just take in how the graphs look different.
+4. Understand that profiling is difficult *because* so many hours have gone into looking at profiles. The low hanging fruit has mostly been picked! If you're looking for things to optimize, chances are you will not find it in existing code without some deeper digging. Talk to other engineers if you're looking for juicy trails to follow.
