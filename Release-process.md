@@ -53,6 +53,7 @@ Prep date: `XXX fill in date to roll out: usually Thursday the week before the r
 - [ ] [Deploy to test clusters](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
 - [ ] fill in `Deployment status` above
 - Keep an eye on clusters until release date.
+- Force a node to panic with `select crdb_internal.force_panic('testing');` and ensure the report appears in sentry.io.
 
 Release date: `XXX fill in date: usually Thursday XXX`
 - [ ] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
@@ -65,6 +66,7 @@ Release date: `XXX fill in date: usually Thursday XXX`
   - [ ] Update the image tag in our [Orchestrator configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#orchestrator-configurations)
   - [ ] Update the version label in our [Red Hat Atomic Docker image](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile). For major/minor releases, also update the documentation link in the [image's help file](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/help.1)
   - [ ] Announce version to the [registration cluster](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
+  - [ ] Upgrade the registration cluster (reg runs latest stable version)
 
 - [ ] Update docs
 - [ ] External communications for release
