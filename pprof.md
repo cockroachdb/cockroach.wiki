@@ -43,7 +43,7 @@ There are four kinds of heap profiles:
 
 `inuse` profiles count only those memory allocations that occur during the running of the profile generation, `alloc` profiles count from the start of the program start. `space` measures total size of allocation, `objects` counts the total number of objects regardless of size. 
 
-In general you probably care t start with `inuse` over `alloc` since CockroachDB uses a lot of memory by design. Lots of small allocations are likely what you're looking to find and minimize (this is `inuse_objects`), especially if a CPU profile shows you that a large chunk of your CPU time is taken up by the garbage collector running, or `runtime.growSlice` or one of the other allocators of memory. Of course, if you are profiling a benchmark run that precisely tracks your specific code path from program start, `alloc` can be more accurate.
+In general you probably care to start with `inuse` over `alloc` since CockroachDB uses a lot of memory by design. Lots of small allocations are likely what you're looking to find and minimize (this is `inuse_objects`), especially if a CPU profile shows you that a large chunk of your CPU time is taken up by the garbage collector running, or `runtime.growSlice` or one of the other allocators of memory. Of course, if you are profiling a benchmark run that precisely tracks your specific code path from program start, `alloc` can be more accurate.
 
 ### Mutex profile
 
