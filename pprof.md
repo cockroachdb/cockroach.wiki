@@ -31,6 +31,8 @@ The following profiles exist:
 ### CPU profiles 
 shows you the functions that use the most CPU time. Strictly speaking, it periodically samples the callstack of the running program, and populates a graph of function calls, with percentages indicating what fraction of the samples were "in" each of the functions.
 
+Unlike all other profile types, CPU profiles sample over a window of time instead of taking a point-in-time snapshot. The default profiling duration is 30 seconds, but it is possible to adjust this by adding the `seconds=n` query param to the debug URL.
+
 ### Heap profile
 There are four kinds of heap profiles:
 
@@ -52,6 +54,10 @@ you set a probability (which you can set via ENV variable `COCKROACH_MUTEX_PROFI
 ### Block profile
 
 like a mutex profile, but on all blocking events (mutexes, condition variables, select statements).
+
+### Goroutine profile
+
+shows a snapshot of stack traces for all goroutines running at a given point in time.
 
 ## Useful `pprof` commands
 
