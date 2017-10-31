@@ -66,6 +66,8 @@ shows a snapshot of stack traces for all goroutines running at a given point in 
 * `web`: the most useful tool: fire up your browser with an SVG image of the current view of the profiler. The variables listed below (the kinds that are `x=y`) manipulate the state of pprof, and subsequent calls to `web` redraw a new image, with the new view.
 * `pdf`: like `web`, but generate a PDF instead of an SVG. Useful for uploading damning evidence to GitHub, which does not allow SVG uploads.
 * `top10` shows you the top 10 (by whatever metric you are currently profiling) functions. Some people use this, but I find it confusing and prefer to look at the web view.
+* `list`: outputs annotated source for functions matching regexp. This is great for seeing where in a function resources are being used.
+* `weblist`: like `list`, but opens up in a browser for easier viewing.
 * `call_tree`. By default, pprof draws a directed acyclic graph. This can get a little messy to understand, particularly if you care exactly *when* a particular hot node in the graph is getting called, and it has multiple callers. `call_tree` draws a tree (so child nodes from different callers are separated into different subtrees).
 * `focus=foo`: focus on functions named `foo` (i.e. draw a root node for each function that matches the regexp `foo`).
 * `nodefraction=xyz`: by default, pprof tries to intelligently "prune" the tree to only show a subset of nodes so t the graph is manageable. But sometimes this is too aggressive, and you want to relax it/make your browser suffer. Do note that on each SVG/PDF, the legend box shows the current edgefraction (under "Dropped nodes (cum <=xyzs)"). 
