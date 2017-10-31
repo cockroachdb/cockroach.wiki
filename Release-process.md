@@ -48,14 +48,14 @@ Deployment status: XXX EDIT ME XXX.
 
 [Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
 
-Prep date: `XXX fill in date to roll out: usually Thursday the week before the release XXX`
+Prep date: `XXX fill in date to roll out: usually Monday, a week before the release XXX`
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
 - [ ] [Deploy to test clusters](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
 - [ ] fill in `Deployment status` above
 - [ ] Connect to a node (`crl-sql adriatic 1`) and ask it to crash `select crdb_internal.force_panic('testing');` to verify that the crash report appears in sentry.io.
 - Keep an eye on clusters until release date.
 
-Release date: `XXX fill in date: usually Thursday XXX`
+Release date: `XXX fill in date: usually Monday XXX`
 - [ ] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
 - [ ] [Tag release](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-release)
 - [ ] [Trigger release build](https://github.com/cockroachdb/cockroach/wiki/Release-Process#trigger-build)
