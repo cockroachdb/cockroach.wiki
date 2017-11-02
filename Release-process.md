@@ -286,7 +286,7 @@ We also maintain configuration files outside our own repo. It's ok if these lag 
 
 * Once Docs has merged their PR and the URL for the version docs is visible, add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version).
 
-# Update docs <a name="update-docs"></a> 
+# Update docs
 
 For now, this is handled by the Docs team. 
 
