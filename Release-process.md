@@ -320,11 +320,11 @@ For now, this is handled by the Docs team.
 
     If you prefer, you can use the GitHub UI get these commits. Go to [https://github.com/cockroachdb/cockroach/compare/v1.1.1...c726df29](https://github.com/cockroachdb/cockroach/compare/v1.1.1...c726df29) and adjust the `base` and `compare` fields.
 1. Identify the changes that should be mentioned in the release notes.
-    * For production releases, assume almost everything is worth mentioning.
-    * For testing releases, exclude:
-        * fefactoring changes
+    * For both production and testing release, exclude:
+        * refactoring changes
         * test deflaking/changes
-        * incomplete features (larger features tend to be spread across multiple PRs)
+    * For production releases, assume almost everything else is worth mentioning.
+    * For testing releases, also exclude incomplete features (larger features tend to be spread across multiple PRs).
 1. Add all release note-worthy changes to the relevant section of the release notes file:
     * Command-Line Interface Changes
     * SQL Language Changes
