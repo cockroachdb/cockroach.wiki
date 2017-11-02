@@ -340,6 +340,7 @@ For now, this is handled by the Docs team.
 1. If there are new docs or doc changes worth calling out, add a **Doc Updates** section and summarize the changes there. 
 1. If there are new or changed SQL statements, functions, or operators, regenerate the relevant docs (more guidance coming soon).
 1. Open the PR and get it reviewed.
+1. Once the release binaries are ready, rerun TeamCity and then merge when green.
 
 # Send external communications
 
