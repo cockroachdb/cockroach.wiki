@@ -228,9 +228,7 @@ Build Type:   release
 
 On macOS, `scripts/verify-release-binaries.sh` will perform the above steps automatically. (On Linux, the script will be unable to verify the macOS binaries.) You'll need the [AWS CLI installed](https://aws.amazon.com/cli/).
 
-
-# <a name="update-docs"></a>Update docs and version numbers
-
+# Update version numbers
 
 ## Brew recipe
 
@@ -284,33 +282,66 @@ We also maintain configuration files outside our own repo. It's ok if these lag 
 * https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/values.yaml#L8
 * https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/Chart.yaml.yaml#L3
 
-## Documentation (hand over to docs team for now)
-
-* In [https://github.com/cockroachdb/docs/blob/master/_config.yml](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
-  * Update the `version: ` line with the new tag.
-  * Update the `build_time: ` line with the new tag and build date.
-  * Update the `start_time: ` line to any time after the build_time.
-* If a new top-level SQL statement was added, add it to the `specs` list in `github.com/cockroachdb/docs/generate/main.go`.
-* Write release notes:
-   ```bash
-   # Get the list of all merged changes between two betas:
-   git log --merges beta-2017####..beta-2017####
-   # Get the count of merges:
-   git log --oneline --merges beta-2017####..beta-2017#### | wc -l
-   # Get the list of contributors:
-   git log --format=%aN --no-merges beta-2017####..beta-2017#### | sort | uniq -c |sort -n
-   ```
-   * See https://github.com/cockroachdb/cockroach/compare/beta-20170126...beta-20170209 (editing the url; use the candidate SHA if the new tag hasn't been pushed yet) for a list of all new changes in the release.
-   * Add release notes as a new `<build-name>.md` file in root directory.
-   * If it's a stable release, add the new file to [https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json](https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json). 
-   * Add the release to either the **Production Releases**
- or **Testing Releases** section of [https://github.com/cockroachdb/docs/blob/master/_data/releases.yml](https://github.com/cockroachdb/docs/blob/master/_data/releases.yml). If it's a production release, be sure to move `latest: true` to the new version. 
-* Ask Jesse (or someone on Docs) to take over the PR, adding links and doc updates and regenerating SQL diagrams and functions and operators docs.
-
 ## Update the registration cluster
+
 * Once Docs has merged their PR and the URL for the version docs is visible, add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version).
 
-## External Communications
+# Update docs <a name="update-docs"></a> 
+
+For now, this is handled by the Docs team. 
+
+## Update the docs site
+
+1. Create a new `docs` branch.
+1. In the `releases` directory, add a new `<version>.md` file for the release notes, e.g., `v1.1.3.md`. 
+    * Use the content of the previous release notes file as a starting point.
+    * Be sure to update the version in the `title` and `summary` front-matter fields, the h1 header, and the binary download links.
+1. In [`_config.yml`](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
+    * Update the `version: ` line with the new tag.
+    * Update the `build_time: ` line with the new tag and build date.
+    * Update the `start_time: ` line to any time after the build_time.
+1. In the `_data` directory, add the release to either the **Production Releases** or **Testing Releases** section of [`releases.yml`](https://github.com/cockroachdb/docs/blob/master/_data/releases.yml). 
+    * If it's a production release, be sure to move `latest: true` to the new version. 
+1. If it's a production release (e.g., `v1.1.2` not `v1.2-alpha.20171026`), in the `_includes` directory, add the new release notes file to [`sidebar-releases.json`](https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json). 
+
+## Write release notes
+
+1. In the `cockroach` issue for the new release, copy the candidate SHA.
+1. Get all commits included in the new release:
+
+    ```
+    git log <tag of last release>...<candidate SHA>
+    ```
+    For example:
+
+    ```
+    git log v1.1.1...c726df2
+    ```
+
+    If you prefer, you can use the GitHub UI get these commits. Go to [https://github.com/cockroachdb/cockroach/compare/v1.1.1...c726df29](https://github.com/cockroachdb/cockroach/compare/v1.1.1...c726df29) and adjust the `base` and `compare` fields.
+1. Identify the changes that should be mentioned in the release notes.
+    * For production releases, assume almost everything is worth mentioning.
+    * For testing releases, exclude:
+        * fefactoring changes
+        * test deflaking/changes
+        * incomplete features (larger features tend to be spread across multiple PRs)
+1. Add all release note-worthy changes to the relevant section of the release notes file:
+    * Command-Line Interface Changes
+    * SQL Language Changes
+    * Web UI Changes
+    * Performance Improvements
+    * Bug Fixes
+    * General Changes (e.g., change of required Go version)
+    * Build Changes (e.g., compatibility with older CPUs)
+    * Enterprise Feature Changes (e.g., change to backup/restore)
+    * Backwards-Incompatible Changes
+
+    If a commit message includes a `Release note:` summary, use that as a starting point. Otherwise, draft a summary yourself or ask the engineer who made the change to provide a summary. 
+1. If there are new docs or doc changes worth calling out, add a **Doc Updates** section and summarize the changes there. 
+1. If there are new or changed SQL statements, functions, or operators, regenerate the relevant docs (more guidance coming soon).
+1. Open the PR and get it reviewed.
+
+# Send external communications
 
 * Send release notes to users.
    * Create styled email in HubSpot.
