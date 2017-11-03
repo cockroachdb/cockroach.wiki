@@ -61,7 +61,7 @@ Release date: `XXX fill in date: usually Monday XXX`
 - [ ] [Trigger release build](https://github.com/cockroachdb/cockroach/wiki/Release-Process#trigger-build)
 - [ ] [Check binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-binaries)
 
-- For stable releases only:
+- For stable releases only (**stable** means: no dash in the version):
   - [ ] Update the [Homebrew Formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb)
   - [ ] Update the image tag in our [Orchestrator configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#orchestrator-configurations)
   - [ ] Update the version label in our [Red Hat Atomic Docker image](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile). For major/minor releases, also update the documentation link in the [image's help file](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/help.1)
@@ -72,8 +72,6 @@ Release date: `XXX fill in date: usually Monday XXX`
 - [ ] External communications for release
 - [ ] File issue for next release and assign to release coordinator
 ```
-
-For unstable releases, you remove the `Homebrew`, `Orchestrator` and `registration cluster` steps.
 
 # <a name="pick-sha"></a>Picking a sha
 
@@ -158,6 +156,8 @@ Otherwise, make sure you're pushing to upstream.
 
 Pushing a tag matching does **not** automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
 
+**NB**: it has happened that the first time the release binaries were built, teamcity hadn't picked up the tag yet. When this happens (you'll find out during verification), try to rebuild but be aware that the S3 bucket serving the binaries may cache the old binary. You'll need to find someone with cloud**front** (*not* cloudflare) access to clear the cache.
+
 First, you should test that the release binaries are properly built:
 1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_TestPublishReleases) in teamcity.
 2. In the **Active branches** drop-down, select the branch that matches the tag.
@@ -172,70 +172,28 @@ After verifying the [binaries](https://console.aws.amazon.com/s3/buckets/binarie
 
 # <a name="check-binaries"></a>Check binaries
 
-🎉🎉🎉 **EXPERIMENTAL:** Nikhil is working on a script to automatically verify the binaries. Follow the instructions at [benesch/bincheck](https://github.com/benesch/bincheck#testing-a-new-release). Tests are only run once a PR is made!
+Follow the instructions at [benesch/bincheck](https://github.com/benesch/bincheck#testing-a-new-release). Tests are only run once a PR is made! If the tests are green, merge and continue below. If you run into trouble, carry out the steps in `bincheck` manually.
 
-On success, new binaries will have been pushed S3. See them in the [WEB UI](https://console.aws.amazon.com/s3/buckets/binaries.cockroachdb.com/?region=us-west-2&tab=overview) or:
-
-```bash
-# Check the S3 bucket for the list of binaries.
-$ aws s3 ls s3://binaries.cockroachdb.com
-...
-2016-06-02 13:03:44   12707379 cockroach-beta-20160602.darwin-10.9-amd64.tgz
-2016-06-02 13:03:38   13146080 cockroach-beta-20160602.linux-amd64.tgz
-...
-
-# On linux: check the linux binary.
-$ curl https://binaries.cockroachdb.com/cockroach-${TAG}.linux-amd64.tgz | tar xz
-$ ./cockroach-${TAG}.linux-amd64/cockroach version
-Build Tag:    beta-20170209
-Build Time:   2017/02/09 16:11:47
-Distribution: CCL
-Platform:     linux amd64
-Go Version:   go1.7.5
-C Compiler:   gcc 4.9.3
-Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
-Build Type:   release
-
-# On OSX: check the darwin binary.
-$ curl https://binaries.cockroachdb.com/cockroach-${TAG}.darwin-10.9-amd64.tgz | tar xz
-$ ./cockroach-${TAG}.darwin-10.9-amd64/cockroach version
-Build Tag:    beta-20170209
-Build Time:   2017/02/09 16:15:10
-Distribution: CCL
-Platform:     darwin amd64
-Go Version:   go1.7.4
-C Compiler:   4.2.1 Compatible Clang 3.8.0 (tags/RELEASE_380/final)
-Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
-Build Type:   release
-
-# Check the Windows binary.
-$ curl https://binaries.cockroachdb.com/cockroach-${TAG}.windows-6.2-amd64.tgz | tar xz
-$ file cockroach-${TAG}.windows-6.2-amd64/cockroach.exe
-cockroach-${TAG}.windows-6.2-amd64/cockroach.exe: PE32+ executable (console) x86-64 (stripped to external PDB), for MS Windows
+Next,
 
 # Check the docker image.
 $ docker run cockroachdb/cockroach:${TAG} version
 Status: Downloaded newer image for cockroachdb/cockroach:beta-20170209
-Build Tag:    beta-20170209
+Build Tag:    beta-20170209 // verify tag!
 Build Time:   2017/02/09 16:11:47
 Distribution: CCL
 Platform:     linux amd64
 Go Version:   go1.7.5
 C Compiler:   gcc 4.9.3
-Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5
-Build Type:   release
+Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5 // verify!
+Build Type:   release // verify!
 ```
-
-On macOS, `scripts/verify-release-binaries.sh` will perform the above steps automatically. (On Linux, the script will be unable to verify the macOS binaries.) You'll need the [AWS CLI installed](https://aws.amazon.com/cli/).
 
 # Update version numbers
 
 ## Brew recipe
 
 If you have Homebrew, just run (with `TAG` set. For example, `TAG=v1.1.1`):
-```shell
-$ brew upgrade cockroach 
-```
 
 ```shell
 $ brew bump-formula-pr --url=https://binaries.cockroachdb.com/cockroach-${TAG}.src.tgz --version=${TAG#v} cockroach 
