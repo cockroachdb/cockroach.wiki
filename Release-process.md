@@ -98,7 +98,7 @@ For testing we use "portable" binaries. Portable binaries are built against a mo
 
 These binaries are built automatically from merges to the `master/release` branch.
 
-See here for the clusters to use: https://github.com/cockroachlabs/production/wiki
+As of 2017-11-06, you push to adriatic and then omega 24 hours later if all goes well. See here for the definitive list of clusters to use: https://github.com/cockroachlabs/production/wiki
 Note that we tend to use clusters for alpha and the patch releases, which means that you
 may run into cluster version errors. In such a case, you simply wipe the offending cluster
 after verifying that the error is expected. For instance, if a cluster previously ran the
