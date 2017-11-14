@@ -134,6 +134,7 @@ COCKROACH_SHA=<blahblahblah> continuous_deployment/rolling_restart_cluster.sh om
 * Ask it to crash with `select crdb_internal.force_panic('testing');`
 * Verify that the crash report appears in sentry.io.
 * Resolve the crash report in sentry.io.
+* Restart the node.
 
 # <a name="check-cluster"></a>Check cluster status
 
