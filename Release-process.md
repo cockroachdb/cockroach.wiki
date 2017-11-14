@@ -52,7 +52,7 @@ Prep date: `XXX fill in date to roll out: usually Monday, a week before the rele
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
 - [ ] [Deploy to test clusters](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
 - [ ] fill in `Deployment status` above
-- [ ] Connect to a node (`crl-sql adriatic 1`) and ask it to crash `select crdb_internal.force_panic('testing');` to verify that the crash report appears in sentry.io.
+- [ ] [Verify node crash reports](https://github.com/cockroachdb/cockroach/wiki/Release-Process#verify-crash-reports)
 - Keep an eye on clusters until release date.
 
 Release date: `XXX fill in date: usually Monday XXX`
@@ -127,6 +127,13 @@ Wait for 24 hours, when all looks good, tell everyone on #release/production tha
 COCKROACH_SHA=<blahblahblah> continuous_deployment/rolling_restart_cluster.sh omega
 ```
 
+# <a name="verify-crash-reports"></a> Verify node crash reports appear in sentry.io
+
+* Warn in #monitoring that you're about to intentionally crash a node.
+* Connect to a node (e.g., `crl-sql adriatic 1`)
+* Ask it to crash with `select crdb_internal.force_panic('testing');`
+* Verify that the crash report appears in sentry.io.
+* Resolve the crash report in sentry.io.
 
 # <a name="check-cluster"></a>Check cluster status
 
