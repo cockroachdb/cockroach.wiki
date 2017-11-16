@@ -13,7 +13,7 @@ Below you'll find the features we plan to deliver in the 1.2 release of Cockroac
 
 * **SQL sequences** - Support objects that generate sequential integers according to some rule. 
 
-* **Support inet and cidr data types** - Improve support for ip addresses. 
+* **Support inet data types** - Improve support for ip addresses. 
 
 * **Query optimizer hints** - Give users the ability to control query plans to improve the performance of certain queries. 
 
@@ -42,6 +42,6 @@ Below you'll find the features we plan to deliver in the 1.2 release of Cockroac
 ## Enterprise Roadmap
 * **Partitioning** - This feature allows developers to specify where rows physically live using a combination of key prefixes and zone configurations (http://bit.ly/2tQ0pwD) to help their businesses comply with industry regulations, improve performance, and reduce costs. 
 
-* **Role based access control (RBAC)** - This gives users the ability to assign permissions to groups of users rather than individuals to simplify access control.
+* **Role-based access control (RBAC)** - This gives users the ability to assign permissions to groups of users rather than individuals to simplify access control.
 
 * **Point-in-time restore** - The ability to quickly rollback a table to any point in time within the garbage collection threshold (default 24h). 
