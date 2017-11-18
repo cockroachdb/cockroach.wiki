@@ -24,20 +24,14 @@ Below you'll find the features we plan to deliver in the 1.2 release of Cockroac
 ### Troubleshooting & Supportability
 * **Pause / resume / cancel schema changes via SQL** - Provide ability to manage in-flight schema changes
  
-* **Pause / resume / cancel import via SQL** - Provide ability to manage in-flight imports 
-
-* **Visual query plan** - Generate a query plan that shows how queries are executed
+* **Pause / cancel import via SQL** - Provide ability to manage in-flight imports 
 
 ### Admin UI
-* **Cluster Visualization: General Overview** - Provide a visual overview for a cluster so people can understand the value proposition and quickly resolve problems.
+* **Cluster Visualization: General Overview** - Visually explore a geographically distributed cluster
 
-* **User Authentication in the Admin UI** - Enable users to config basic login for the admin UI.
+* **Graph event annotations** - Place markers on graphs that reveal when events occur
 
-* **Graph event annotations** - Place markers on graphs that reveal when events occur. 
-
-* **Zoom on time scale** - Allow click and drag navigation of time series metrics. Also allow panning. This should be reflected in the URL so that it is shareable.
-
-* **Display cluster configs** - Surface important configurations (zone, cluster, network, and certs) in the admin UI. 
+* **Display cluster configs** - Surface important configurations in the admin UI. 
 
 ## Enterprise Roadmap
 * **Partitioning** - This feature allows developers to specify where rows physically live using a combination of key prefixes and zone configurations (http://bit.ly/2tQ0pwD) to help their businesses comply with industry regulations, improve performance, and reduce costs. 
@@ -45,3 +39,5 @@ Below you'll find the features we plan to deliver in the 1.2 release of Cockroac
 * **Role-based access control (RBAC)** - This gives users the ability to assign permissions to groups of users rather than individuals to simplify access control.
 
 * **Point-in-time restore** - The ability to quickly rollback a table to any point in time within the garbage collection threshold (default 24h). 
+
+* **Encryption at rest** - Allow users to encrypt data on a per-store basis
