@@ -114,7 +114,7 @@ As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if al
     ```
     
     Then do the rolling restart by hand.
-1. Wait for 24 hours. If all looks good, tell everyone on #release/production that you are pushing the binary to `omega`.
+1. Wait for 24 hours. If all looks good, tell everyone on #release and #production that you are pushing the binary to `omega`.
 1. Repeat the rolling upgrade process on `omega`:
 
     ```
