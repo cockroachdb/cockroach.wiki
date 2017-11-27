@@ -185,6 +185,8 @@ Follow the instructions at [benesch/bincheck](https://github.com/benesch/binchec
 Next,
 
 # Check the docker image.
+
+```
 $ docker run cockroachdb/cockroach:${TAG} version
 Status: Downloaded newer image for cockroachdb/cockroach:beta-20170209
 Build Tag:    beta-20170209 // verify tag!
