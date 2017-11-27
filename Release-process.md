@@ -129,12 +129,12 @@ COCKROACH_SHA=<blahblahblah> continuous_deployment/rolling_restart_cluster.sh om
 
 # <a name="verify-crash-reports"></a> Verify node crash reports appear in sentry.io
 
-* Warn in #monitoring that you're about to intentionally crash a node.
-* Connect to a node (e.g., `crl-sql adriatic 1`)
-* Ask it to crash with `select crdb_internal.force_panic('testing');`
-* Verify that the crash report appears in sentry.io.
-* Resolve the crash report in sentry.io.
-* Restart the node.
+1. Warn in #monitoring that you're about to intentionally crash a node.
+2. Connect to a node (e.g., `crl-sql adriatic 1`)
+3. Ask it to crash with `select crdb_internal.force_panic('testing');`
+4. Verify that the crash report appears in sentry.io.
+5. Resolve the crash report in sentry.io.
+6. Restart the node (e.g., `crl-supervisor adriatic 1 start cockroach`).
 
 # <a name="check-cluster"></a>Check cluster status
 
