@@ -94,38 +94,39 @@ All development starts on the `master` branch. In most cases, to add a commit to
 
 # Deploy to test clusters
 
-For testing we use "portable" binaries. Portable binaries are built against a more compatible (read: older) libc that is expected to be available across more linux distributions.
+For testing we use "portable" binaries. Portable binaries are built against a more compatible (read: older) libc that is expected to be available across more linux distributions. These binaries are built automatically from merges to the `master/release` branch.
 
-These binaries are built automatically from merges to the `master/release` branch.
+As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if all goes well. See the [production wiki](https://github.com/cockroachlabs/production/wiki) for the definitive list of clusters to use. 
 
-As of 2017-11-06, you push to adriatic and then omega 24 hours later if all goes well. See here for the definitive list of clusters to use: https://github.com/cockroachlabs/production/wiki
+1. Make sure you have a current version of the [cockroachlabs/production](https://github.com/cockroachlabs/production) repository.
+1. You'll use [`crl-prod`](https://github.com/cockroachlabs/production/tree/master/crl-prod) tools in some of the next steps. If you haven't already, add the relevant directory to your `PATH` so you can run the tools from anywhere:
+    ```
+    export PATH=${PATH}:${GOPATH}/src/github.com/cockroachlabs/production/crl-prod
+    ```
+1. Perform a rolling upgrade on `adriatic`:
+    ```
+    COCKROACH_SHA=<candidate SHA for release> continuous_deployment/rolling_restart_cluster.sh adriatic
+    ```
+
+    If that doesn't work, manually stage the binaries:
+    ```
+    COCKROACH_SHA=<candidate SHA for release> crl-stage-binaries adriatic all cockroach
+    ```
+    
+    Then do the rolling restart by hand.
+1. Wait for 24 hours. If all looks good, tell everyone on #release/production that you are pushing the binary to `omega`.
+1. Repeat the rolling upgrade process on `omega`:
+
+    ```
+    COCKROACH_SHA=<candidate SHA for release> continuous_deployment/rolling_restart_cluster.sh omega
+    ```
+
 Note that we tend to use clusters for alpha and the patch releases, which means that you
-may run into cluster version errors. In such a case, you simply wipe the offending cluster
+may run into cluster version errors. In such a case, simply wipe the offending cluster
 after verifying that the error is expected. For instance, if a cluster previously ran the
-latest alpha and you deploy a patch release, you may see nodes crash at startup with
+latest alpha and you deploy a patch release, you may see nodes crash at startup with:
 
 > cockroach server exited with error: inspecting engines: engine <no-attributes>=/mnt/data1 requires at least v1.1-3, but running version is 1.1
-
-For a rolling upgrade of a cluster normally just do 
-
-```
-COCKROACH_SHA=<blahblahblah> continuous_deployment/rolling_restart_cluster.sh adriatic
-```
-
-If that doesn't work for some reason, manually stage the binaries with
-
-```
-COCKROACH_SHA=<blahblahblah> crl-stage-binaries <clustername> all cockroach
-```
-
-and do the rolling restart by hand.
-
-
-Wait for 24 hours, when all looks good, tell everyone on #release/production that you are pushing the binary to omega 
-
-```
-COCKROACH_SHA=<blahblahblah> continuous_deployment/rolling_restart_cluster.sh omega
-```
 
 # <a name="verify-crash-reports"></a> Verify node crash reports appear in sentry.io
 
