@@ -232,7 +232,8 @@ Update the Docker image tag version in our Kubernetes config files to the new ve
 Find files that need updating by running:
 
 ```
-cockroach/cloud/kubernetes $ grep "cockroachdb/cockroach:" *
+$ cd cockroach/cloud/kubernetes
+$ grep "cockroachdb/cockroach:" *
 ```
 
 Update the version label in our Red Hat Atomic Docker image:
