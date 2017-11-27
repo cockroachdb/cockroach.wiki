@@ -228,10 +228,12 @@ Homebrew's CI will automatically build the `cockroach` binary and run a [basic t
 
 ## Orchestrator configurations
 
-Update the Docker image tag version in our Kubernetes config files to the new version number. Currently that includes:
+Update the Docker image tag version in our Kubernetes config files to the new version number.
+Find files that need updating by running:
 
-* https://github.com/cockroachdb/cockroach/blob/master/cloud/kubernetes/cockroachdb-statefulset.yaml#L123
-* https://github.com/cockroachdb/cockroach/blob/master/cloud/kubernetes/cockroachdb-statefulset-secure.yaml#L149
+```
+cockroach/cloud/kubernetes $ grep "cockroachdb/cockroach:" *
+```
 
 Update the version label in our Red Hat Atomic Docker image:
 * https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile
