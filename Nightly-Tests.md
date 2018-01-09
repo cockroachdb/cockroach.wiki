@@ -7,18 +7,18 @@ Every night, a set of tests run as part of the TeamCity project [Nightlies](http
 
 All nightly tests, except for [Jepsen](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_Nightlies_Jepsen), use [Terraform](https://www.terraform.io/) to create and destroy their temporary cluster. It may be wise to remove Terraform in the future, given the cognitive overhead of using a tool that provides much more functionality than we need.
 
+## Manually Running Nightly Tests
+
+* The simplest way to run a nightly test is to go to the [Nightlies project](https://teamcity.cockroachdb.com/project.html?projectId=Cockroach_Nightlies&tab=projectOverview), find the test you want to run, and click the *Run* button.
+* To specify flags for `cockroach` for a single test run, click the *...* button next to the *Run* button for a test. Then, go to the *Parameters* tab and specify a value for `env.COCKROACH_EXTRA_FLAGS`.
+* To launch a test locally, use the appropriate `build/teamcity-*.sh` script. For many nightlies, this is [build/teamcity-nightly-acceptance.sh](https://github.com/cockroachdb/cockroach/blob/master/build/teamcity-nightly-acceptance.sh). See the comments at the top of that script for setup steps.
+
 ## Test Entry Points
 
 TeamCity jobs execute various bash scripts that, in turn, run the relevant tests. These files are named `teamcity/build-*.sh`. Key files include:
 
 * [build/teamcity-nightly-acceptance.sh](https://github.com/cockroachdb/cockroach/blob/master/build/teamcity-nightly-acceptance.sh) - Wrapper script for running allocator, continuous load, and backup & restore tests.
 * [build/teamcity-jepsen.sh](https://github.com/cockroachdb/cockroach/blob/master/build/teamcity-jepsen.sh) - Runs Jepsen tests.
-
-## Manually Running Nightly Tests
-
-* The simplest way to run a nightly test is to go to the [Nightlies project](https://teamcity.cockroachdb.com/project.html?projectId=Cockroach_Nightlies&tab=projectOverview), find the test you want to run, and click the *Run* button.
-* To specify flags for `cockroach` for a single test run, click the *...* button next to the *Run* button for a test. Then, go to the *Parameters* tab and specify a value for `env.COCKROACH_EXTRA_FLAGS`.
-* To launch a test locally, use the appropriate `build/teamcity-*.sh` script. For many nightlies, this is [build/teamcity-nightly-acceptance.sh](https://github.com/cockroachdb/cockroach/blob/master/build/teamcity-nightly-acceptance.sh). See the comments at the top of that script for setup steps.
 
 ## Key Source Files
 
