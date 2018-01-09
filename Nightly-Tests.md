@@ -49,3 +49,4 @@ These are straightforward tests that set up test clusters and run load against t
 * The cloud provider Terraform uses for the temporary clusters is independent of the cloud provider used by TeamCity agents. For example, at the time I'm writing this, TeamCity agents run on GCE agents, and most Terraform clusters run on Azure.
 * Azure-based tests can take a long time to iterate on.
 * [Core dumps aren't enabled for cockroach](https://github.com/cockroachdb/cockroach/issues/19905) 
+* Pressing control-C at certain times will leak cloud resources. Fortunately, there is a [nightly script](https://github.com/cockroachdb/cockroach/blob/master/build/teamcity-reset-nightlies.sh) to clean up resource leaks.
