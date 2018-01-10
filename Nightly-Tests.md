@@ -50,4 +50,4 @@ These are straightforward tests that set up test clusters and run load against t
 * Azure-based tests can take a long time to iterate on.
 * [Core dumps aren't enabled for cockroach](https://github.com/cockroachdb/cockroach/issues/19905) 
 * Pressing control-C at certain times will leak cloud resources. Fortunately, there is a [nightly script](https://github.com/cockroachdb/cockroach/blob/master/build/teamcity-reset-nightlies.sh) to clean up resource leaks.
-* Terraform is not needed for our relatively needs. It'd be helpful to replace it with `roachprod` and `roachperf`.
+* Terraform is not needed for our relatively simple needs. It'd be helpful to replace it with `roachprod` and `roachperf`.
