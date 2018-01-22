@@ -1,21 +1,19 @@
 
-_Please note that the roadmap is intended to provide high-level visibility into the short term direction of the product. This can change at any time._
+_Please note that the roadmap is intended to provide high-level visibility into the short-term direction of the product. This can change at any time._
 
-# 1.2 Product Roadmap Highlights
-Below you'll find the features we plan to deliver in the 1.2 release of CockroachDB. Note this does not include the work we are doing to improve performance and stability. Those efforts can be found in our GitHub. 
+# 2.0 Product Roadmap Highlights
+Below you'll find the features we plan to deliver in the 2.0 release of CockroachDB. Note this does not include the work we are doing to improve performance and stability. Those efforts can be found in our GitHub. 
 
 ## Core Roadmap
 
 ### SQL Updates
-* **JSONB support** - Better support unstructured data by storing, validating, indexing, and performing operations on JSONB documents. 
+* **JSON support** - Better support unstructured data by storing, validating, indexing, and performing operations on JSON documents (implemented via JSONB). 
 
 * **Row-level CASCADE (ON DELETE/UPDATE)** - Give users more power to maintain the integrity of their database by automatically deleting or updating rows when the rows on which they depend change. 
 
 * **SQL sequences** - Support objects that generate sequential integers according to some rule. 
 
 * **Support inet data types** - Improve support for ip addresses. 
-
-* **Query optimizer hints** - Give users the ability to control query plans to improve the performance of certain queries. 
 
 * **Support UNION, INTERSECT, EXCEPT for distributed queries** - Increase DistSQL feature parity.
 
@@ -40,4 +38,4 @@ Below you'll find the features we plan to deliver in the 1.2 release of Cockroac
 
 * **Point-in-time restore** - The ability to quickly rollback a table to any point in time within the garbage collection threshold (default 24h). 
 
-* **Encryption at rest** - Allow users to encrypt data on a per-store basis
+* **Encryption at rest** - Allow users to encrypt data on a per-store basis.
