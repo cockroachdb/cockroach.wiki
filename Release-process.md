@@ -278,39 +278,16 @@ For now, this is handled by the Docs team.
 
 ## Write release notes
 
-1. In the `cockroach` issue for the new release, copy the candidate SHA.
-1. Get all commits included in the new release:
+1. In the `cockroach` repo, make sure `master` is up-to-date.
+1. Use [`scripts/release-notes.py`](https://github.com/cockroachdb/cockroach/blob/master/scripts/release-notes.py) to auto-generate draft release notes:
 
     ```
-    git log <tag of last release>...<candidate SHA>
-    ```
-    For example:
-
-    ```
-    git log v1.1.1...c726df2
+    python3 scripts/release-notes.py --from=<tag of last release> --until=<candidate SHA> --hide-unambiguous-shas > draft-release-notes.md
     ```
 
-    If you prefer, you can use the GitHub UI get these commits. Go to [https://github.com/cockroachdb/cockroach/compare/v1.1.1...c726df29](https://github.com/cockroachdb/cockroach/compare/v1.1.1...c726df29) and adjust the `base` and `compare` fields.
-1. Identify the changes that should be mentioned in the release notes.
-    * For both production and testing release, exclude:
-        * refactoring changes
-        * test deflaking/changes
-    * For production releases, assume almost everything else is worth mentioning.
-    * For testing releases, also exclude incomplete features (larger features tend to be spread across multiple PRs).
-1. Add all release note-worthy changes to the relevant section of the release notes file:
-    * Command-Line Interface Changes
-    * SQL Language Changes
-    * Web UI Changes
-    * Performance Improvements
-    * Bug Fixes
-    * General Changes (e.g., change of required Go version)
-    * Build Changes (e.g., compatibility with older CPUs)
-    * Enterprise Feature Changes (e.g., change to backup/restore)
-    * Backwards-Incompatible Changes
-
-    If a commit message includes a `Release note:` summary, use that as a starting point. Otherwise, draft a summary yourself or ask the engineer who made the change to provide a summary. 
+    You can get the tag of the last release from the [Tags](https://github.com/cockroachdb/cockroach/tags) page and the candidate SHA from the `cockroach` issue for the release.
+1. Back in your `docs` branch, copy the contents of `draft-release-notes.md` into the release notes file and copy edit. 
 1. If there are new docs or doc changes worth calling out, add a **Doc Updates** section and summarize the changes there. 
-1. If there are new or changed SQL statements, functions, or operators, regenerate the relevant docs (more guidance coming soon).
 1. Open the PR and get it reviewed.
 1. Once the release binaries are ready, rerun TeamCity and then merge when green.
 
