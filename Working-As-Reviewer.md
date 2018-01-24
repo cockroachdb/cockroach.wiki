@@ -7,6 +7,7 @@ More detailed guidelines / background:
 - Karl E. Wiegers' [Humanizing Peer Review](http://www.processimpact.com/articles/humanizing_reviews.html)
 - [Guidelines at Tumblr](https://engineering.tumblr.com/post/170040992289/how-i-review-code)
 - [IBM's](https://www.ibm.com/developerworks/rational/library/11-proven-practices-for-peer-review/) / [SmartBear's](https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/) best practices
+- Jason Cohen's [Four ways to a practical code review](http://www.methodsandtools.com/archive/archive.php?id=66)
 
 Science:
 
