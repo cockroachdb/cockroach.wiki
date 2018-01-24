@@ -5,7 +5,7 @@ We follow most [general engineering best practices from other projects](#how-oth
 
 **tl'dr:**
 - General best practices:
-  - (must) [Keep in mind who reads](#keep-in-mind-who-reads): think of the reviewer, think of the release notes
+  - (must) Keep in mind who reads: think of the reviewer, think of the release notes
   - (must) [Separate subject from body with a blank line](#commit-title)
   - (must) [Use the body to explain *what* and *why* vs. *how*](#commit-description)
   - (recommended) [Limit the subject line to 50 characters](#commit-title)
