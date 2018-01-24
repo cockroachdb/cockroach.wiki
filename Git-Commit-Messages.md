@@ -8,7 +8,7 @@ We follow most [general engineering best practices from other projects](#how-oth
   - (must) Keep in mind who reads: think of the reviewer, think of the release notes
   - (must) [Separate subject from body with a blank line](#commit-title)
   - (must) [Use the body to explain *what* and *why* vs. *how*](#commit-description)
-  - (recommended) [Limit the subject line to 50 characters](#commit-title)
+  - (recommended) [Keep the commit title concise but information-rich](#commit-title)
   - (recommended) [Use the imperative mood in the subject line](#commit-title)
   - (recommended) [Wrap the body at 100, preferably 72 characters](#commit-description)
   - (suggested) [Do not end the subject line with a period](#commit-title)
@@ -40,14 +40,17 @@ Table of contents:
 # General structure of a commit message
 
 ```
-docs: Summarize changes in around 50 characters or less
+docs: summarize changes in title, but be specific
 
-More detailed explanatory text, if necessary. Wrap it to about 72
-characters or so. In many contexts, the first line is treated as the
-subject of the commit and the rest of the text as the body. The
-blank line separating the summary from the body is critical (unless
-you omit the body entirely); various tools like `log`, `shortlog`
-and `rebase` can get confused if you run the two together.
+More detailed explanatory text, if necessary. In many contexts,
+the first line is treated as the subject of the commit and the
+rest of the text as the body. The blank line separating the summary
+from the body is critical (unless you omit the body entirely);
+various tools like `log`, `shortlog` and `rebase` can get confused
+if you run the two together.
+
+Wrap the body to a fixed width consistent with the rest of the
+git history.
 
 Explain the problem that this commit is solving. Focus on why you
 are making this change as opposed to how (the code explains that).
@@ -91,7 +94,7 @@ The first line of the commit message is the commit title.
 
   Nothing more need be said; if the reader wonders what the typo was, she can simply take a look at the change itself.
 
-- Limit the commit title to 50 characters. 50 characters is not a hard limit, just a rule of thumb. Keeping subject lines at this length ensures that they are readable, and forces the author to think for a moment about the most concise way to explain what’s going on.
+- Make the commit title short. Other projects have a guideline of trying to keep it around 50 characters. Keeping subject lines short ensures that they are readable in `git log --pretty=oneline`, and forces the author to think for a moment about the most concise way to explain what's going on.
 
   Tip: If you’re having a hard time summarizing, you might be committing too many changes at once. Strive for atomic commits.
 
@@ -130,7 +133,7 @@ The first line of the commit message is the commit title.
   - Use git hashes instead of URLs to refer to other changes.
   - If there was external documentation or discussions, also summarise the relevant points.
 - Wrap the message body so that lines are less than 100 characters long. There are too many tools that cannot re-flow paragraphs, or do a miserable job at it, to afford using unwrapped paragraphs in commit messages.
-  - Wrap to 72 characters so as to make commit messages uniform across the entire project—many of your fellow developers use the default configuration of their editor that will also wrap at 72 columns.
+  - Suggestion: use your editor's standard wrapping width of 72 characters so as to make commit messages uniform across the entire project. Many of your fellow developers also use the default configuration of their editor that will wrap at 72 columns.
   - If a URL is too long, give it its own line, but don't break or wrap it.
 
 ## Pay attention to
