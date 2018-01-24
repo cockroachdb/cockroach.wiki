@@ -22,6 +22,7 @@ Table of contents:
 - [Commit title](#commit-title)
   - [CockroachDB-specific guidelines](#cockroachdb-specific-guidelines)
 - [Commit description](#commit-description)
+  - [How to write a good commit description](#how-to-write-a-good-commit-description)
   - [Pay attention to](#pay-attention-to)
   - [CockroachDB-specific guidelines](#cockroachdb-specific-guidelines-1)
 - [Release notes](#release-notes)
