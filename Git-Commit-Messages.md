@@ -1,7 +1,7 @@
 When you're ready to commit, be sure to write a Good Commit Message™.
 What's in a Good Commit Message™?
 
-We follow most [general engineering best practices from other projects](#how-other-do-it) using Git. Some additional guidelines specific to CockroachDB apply.
+We follow most [general engineering best practices from other projects](#how-others-do-it) using Git. Some additional guidelines specific to CockroachDB apply.
 
 tl'dr: 
 - General best practices:
