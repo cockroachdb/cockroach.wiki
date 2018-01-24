@@ -3,7 +3,7 @@ What's in a Good Commit Message™?
 
 We follow most [general engineering best practices from other projects](#how-others-do-it) using Git. Some additional guidelines specific to CockroachDB apply.
 
-tl'dr: 
+**tl'dr:**
 - General best practices:
   - (must) [Keep in mind who reads](#keep-in-mind-who-reads): think of the reviewer, think of the release notes
   - (must) [Separate subject from body with a blank line](#commit-title)
@@ -19,7 +19,12 @@ tl'dr:
 Table of contents:
 - [How others do it](#how-others-do-it)
 - [General structure of a commit message](#general-structure-of-a-commit-message)
-
+- [Commit title](#commit-title)
+  - [CockroachDB-specific guidelines](#cockroachdb-specific-guidelines)
+- [Commit description](#commit-description)
+  - [Pay attention to](#pay-attention-to)
+  - [CockroachDB-specific guidelines](#cockroachdb-specific-guidelines-1)
+- [Release notes](#release-notes)
 
 # How others do it
 
@@ -179,3 +184,38 @@ OpenStack's chapter [Information in commit messages](https://wiki.openstack.org/
 
       Release note (general change): the release note.
 
+# Release notes
+
+We publish detailed [release notes](https://www.cockroachlabs.com/docs/releases/)
+describing most non-test changes. To facilitate this, in every PR, at least one commit
+should contain a brief description of the change in terms that a user would recognize.
+
+- **Be sure to put these descriptions in commit messages and not in PR descriptions.**
+
+- Write the release note at the end of the commit message. (See below for why)
+
+- Each release note description should be prefixed with "`Release note (category):`",
+  where the "category" is one of the following:
+  - `cli change`
+  - `sql change`
+  - `admin ui change`
+  - `performance improvement`
+  - `bug fix`
+  - `general change` (e.g., change of required Go version)
+  - `build change` (e.g., compatibility with older CPUs)
+  - `enterprise change` (e.g., change to backup/restore)
+  - `backward-incompatible change`
+
+  (This list is also documented in the commit message template, which lives in
+  `githooks/prepare-commit-msg`.)
+
+- If there is no user-facing change, use "`Release note: none`". This is the only note for which a category can be legitimately omitted.
+
+- When a commit falls into more than one category, choose the category that matches best
+  or is most affected from a user's perspective.
+
+  - It is allowed to list multiple categories separated by commas. This will be visible to readers of `git log`, however in the actual release notes document the change will be listed for the first category only.
+
+- If a commit has multiple user-visible changes in different areas (e.g. a bug fix and a performance improvement), write multiple release notes. Each of them should start with its own "Release note" prefix.
+
+- A release note can contain multiple paragraphs. This is why the release note(s) must appear at the end of the commit message. If a release note was written first, then the rest of the detailed explanation would be considered part of the release note.
