@@ -106,7 +106,7 @@ The first line of the commit message is the commit title.
   Commits which affect many packages as a result of a shared dependency change
   should probably begin their subjects with the name of the shared dependency.
   Finally, some commits may need to affect many packages in a way which does
-  not point to a specific package; those commits may begin with "\*:" or "all:"
+  not point to a specific package; those commits may begin with "`*:`" or "`all:`"
   to indicate their reach.
 
 - If the title is prefixed with a package name, consider not capitalizing the title further. In English, the text that follows a colon (`:`) is not capitalized.
