@@ -1,7 +1,7 @@
 * [Home](Home)
 * [Jargon](Jargon)
 * [Roadmap](https://github.com/cockroachdb/cockroach/wiki/Roadmap)
-* [Git commit messages](GitCommitMessages)
+* [Git commit messages](Git-Commit-Messages)
 * [Release Process](Release-Process)
 * [Building and running tests](Building-and-running-tests)
 * [Code Coverage](Code-Coverage)
