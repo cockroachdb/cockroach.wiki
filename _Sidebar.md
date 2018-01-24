@@ -1,5 +1,4 @@
 * [Home](Home)
-* [Getting-Started](Getting-Started)
 * [Jargon](Jargon)
 * [Roadmap](https://github.com/cockroachdb/cockroach/wiki/Roadmap)
 * [Release Process](Release-Process)
