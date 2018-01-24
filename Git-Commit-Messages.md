@@ -10,7 +10,7 @@ We follow most [general engineering best practices from other projects](#how-oth
   - (must) [Use the body to explain *what* and *why* vs. *how*](#commit-description)
   - (recommended) [Keep the commit title concise but information-rich](#commit-title)
   - (recommended) [Use the imperative mood in the subject line](#commit-title)
-  - (recommended) [Wrap the body at 100, preferably 72 characters](#commit-description)
+  - (recommended) [Wrap the body at a consistent width under 100 characters](#commit-description)
   - (suggested) [Do not end the subject line with a period](#commit-title)
 - Specific to CockroachDB:
   - (must) [Include a release note annotation](#release-note), in the right position
