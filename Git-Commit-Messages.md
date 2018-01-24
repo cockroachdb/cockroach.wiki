@@ -10,11 +10,16 @@ tl'dr:
   - (must) [Use the body to explain *what* and *why* vs. *how*](#commit-description)
   - (recommended) [Limit the subject line to 50 characters](#commit-title)
   - (recommended) [Use the imperative mood in the subject line](#commit-title)
-  - (recommended) [Wrap the body at 72 characters](#commit-description)
+  - (recommended) [Wrap the body at 100, preferably 72 characters](#commit-description)
   - (suggested) [Do not end the subject line with a period](#commit-title)
 - Specific to CockroachDB:
   - (must) [Include a release note annotation](#release-note), in the right position
   - (recommended) [Prefix the subject line with the affected package/area](#commit-title)
+
+Table of contents:
+- [How others do it](#how-others-do-it)
+- [General structure of a commit message](#general-structure-of-a-commit-message)
+
 
 # How others do it
 
@@ -72,7 +77,7 @@ each of them should start with its own "Release note" prefix.
 
 The first line of the commit message is the commit title.
 
-- Tooling around git give this line a special role. The title can be at most one line. Do not break it across multiple lines. Separate it from the next paragraph with an empty line, otherwise other tools may become confused.
+- Tooling around git give this line a special role. The title can be at most one line. Do not break it across multiple lines. Separate it from the next paragraph with an empty line, otherwise other tools will become confused.
 
 - Not every commit requires both a title and a body. Sometimes a single line is fine, especially when the change is so simple that no further context is necessary. For example:
 
@@ -86,6 +91,8 @@ The first line of the commit message is the commit title.
 
 - Do not end the title with a period. It's a title, not a sentence.
 
+- Start the title with a capital. It's a title. (Caveat: see below)
+
 ## CockroachDB-specific guidelines
 
 - Prefix your commit subject line with the affected package, if one can easily
@@ -96,4 +103,79 @@ The first line of the commit message is the commit title.
   Finally, some commits may need to affect many packages in a way which does
   not point to a specific package; those commits may begin with "\*:" or "all:"
   to indicate their reach.
+
+- If the title is prefixed with a package name, consider not capitalizing the title further. In English, the text that follows a colon (`:`) is not capitalized.
+
+# Commit description
+
+[Chris Beams:](https://chris.beams.io/posts/git-commit/) A well-crafted Git commit message is the best way to communicate *context* about a change to fellow developers (and indeed to their future selves). A diff will tell you *what* changed, but only the commit message can properly tell you *why*. Peter Hutterer [makes this point](http://who-t.blogspot.co.at/2009/12/on-commit-messages.html) well:
+
+> Re-establishing the context of a piece of code is wasteful. We can’t avoid it completely, so our efforts should go to reducing it [as much] as possible. Commit messages can do exactly that and as a result, a commit message shows whether a developer is a good collaborator.
+
+## How to write a good commit description
+
+- Think about the following questions:
+  - Why should this change should be made? What is wrong with the current code? Explain how things were prior to the patch.
+  - Why should it be done in this particular way?
+  - Did you try a different way before? Describe alternate approaches you considered.
+  - Can a reviewer confirm that it works as intended?
+  - What are the consequences for further users of this code? Do they need to understand the code in a new way?
+- Avoid URLs in commit messages.
+  - Use git hashes instead of URLs to refer to other changes.
+  - If there was external documentation or discussions, also summarise the relevant points.
+- Wrap the message body so that lines are less than 100 characters long. There are too many tools that cannot re-flow paragraphs, or do a miserable job at it, to afford using unwrapped paragraphs in commit messages.
+  - Wrap to 72 characters so as to make commit messages uniform across the entire project—many of your fellow developers use the default configuration of their editor that will also wrap at 72 columns.
+  - If a URL is too long, give it its own line, but don't break or wrap it.
+
+## Pay attention to
+
+OpenStack's chapter [Information in commit messages](https://wiki.openstack.org/wiki/GitCommitMessages#Information_in_commit_messages):
+
+- Do not assume the reviewer understands what the original problem was.
+
+  When reading bug reports, after a number of back & forth comments, it is often as clear as mud, what the root   cause problem is. The commit message should have a clear statement as to what the original problem is. The bug is merely interesting historical background on /how/ the problem was identified. It should be possible to review a proposed patch for correctness without needing to read the bug ticket.
+
+- Do not assume the reviewer has access to external web services/site.
+
+  In 6 months time when someone is on a train/plane/coach/beach/pub troubleshooting a problem & browsing Git history, there is no guarantee they will have access to the online bug tracker, or online blueprint documents. The great step forward with distributed SCM is that you no longer need to be "online" to have access to all information about the code repository. The commit message should be totally self-contained, to maintain that benefit.
+
+- Do not assume the code is self-evident/self-documenting.
+
+  What is self-evident to one person, might be clear as mud to another person. Always document what the original problem was and how it is being fixed, for any change except the most obvious typos, or whitespace only commits.
+
+- Describe why a change is being made.
+
+  A common mistake is to just document how the code has been written, without describing /why/ the developer chose to do it that way. By all means describe the overall code structure, particularly for large changes, but more importantly describe the intent/motivation behind the changes.
+
+- Read the commit message to see if it hints at improved code structure.
+
+  Often when describing a large commit message, it becomes obvious that a commit should have in fact been split into 2 or more parts. Don't be afraid to go back and rebase the change to split it up into separate commits.
+
+- Ensure sufficient information to decide whether to review.
+
+  When [...] email alerts [are sent] for new patch submissions there is minimal information included, principally the commit message and the list of files changes. Given the high volume of patches, it is not reasonable to expect all reviewers to examine the patches in detail. The commit message must thus contain sufficient information to alert the potential reviewers to the fact that this is a patch they need to look at.
+
+- The first commit line is the most important.
+
+  In Git commits the first line of the commit message has special significance. It is used as email subject line, git annotate messages, gitk viewer annotations, merge commit messages and many more places where space is at a premium. As well as summarizing the change itself, it should take care to detail what part of the code is affected. eg if it affects the libvirt driver, mention 'libvirt' somewhere in the first line.
+
+- Describe any limitations of the current code.
+
+  If the code being changed still has future scope for improvements, or any known limitations then mention these in the commit message. This demonstrates to the reviewer that the broader picture has been considered and what tradeoffs have been done in terms of short term goals vs. long term wishes.
+
+- Do not include patch set-specific comments.
+
+  In other words, if you rebase your change please don't add "Patch set 2: rebased" to your commit message. That isn't going to be relevant once your change has merged. Please do make a note of that in [the PR comments] as a comment on your change, however. It helps reviewers know what changed between patch sets. This also applies to comments such as "Added unit tests", "Fixed localization problems", or any other such patch set to patch set changes that don't affect the overall intent of your commit. 
+
+## CockroachDB-specific guidelines
+
+- Place the references to bugs or github issues *after the explanation*, but *before the release note*. For example:
+
+      This is the commit title
+
+      Here's some explanation.
+
+      Fixes #123.
+
+      Release note (general change): the release note.
 
