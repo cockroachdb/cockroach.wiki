@@ -100,8 +100,6 @@ The first line of the commit message is the commit title.
 
 - Do not end the title with a period. It's a title, not a sentence.
 
-- Start the title with a capital. It's a title. (Caveat: see below)
-
 ## CockroachDB-specific guidelines
 
 - Prefix your commit subject line with the affected package, if one can easily
@@ -113,7 +111,9 @@ The first line of the commit message is the commit title.
   not point to a specific package; those commits may begin with "`*:`" or "`all:`"
   to indicate their reach.
 
-- If the title is prefixed with a package name, consider not capitalizing the title further. In English, the text that follows a colon (`:`) is not capitalized.
+- If the title is prefixed with a package name, don't capitalize the title. In English, the text that follows a colon (`:`) is not capitalized.
+
+- In the rare case that no package name is used, start the title with a capital (it's a title).
 
 # Commit description
 
