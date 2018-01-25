@@ -13,7 +13,7 @@ We follow most [general engineering best practices from other projects](#how-oth
   - (recommended) [Wrap the body at a consistent width under 100 characters](#commit-description)
   - (suggested) [Do not end the subject line with a period](#commit-title)
 - Specific to CockroachDB:
-  - (must) [Include a release note annotation](#release-note), in the right position
+  - (must) [Include a release note annotation](#release-notes), in the right position
   - (recommended) [Prefix the subject line with the affected package/area](#commit-title)
 
 Table of contents:
