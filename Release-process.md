@@ -278,7 +278,13 @@ For now, this is handled by the Docs team.
 
 ## Write release notes
 
-1. In the `cockroach` repo, make sure `master` is up-to-date.
+1. In the `cockroach` repo, make sure `master` is up-to-date and you have the latest tags:
+
+    ```
+    $ git checkout master
+    $ git pull
+    $ git fetch --tags
+    ```
 1. Use [`scripts/release-notes.py`](https://github.com/cockroachdb/cockroach/blob/master/scripts/release-notes.py) to auto-generate draft release notes:
 
     ```
