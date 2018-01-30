@@ -293,7 +293,8 @@ For now, this is handled by the Docs team.
 
     You can get the tag of the last release from the [Tags](https://github.com/cockroachdb/cockroach/tags) page and the candidate SHA from the `cockroach` issue for the release.
 1. Back in your `docs` branch, copy the contents of `draft-release-notes.md` into the release notes file and copy edit. 
-1. If there are new docs or doc changes worth calling out, add a **Doc Updates** section and summarize the changes there. 
+1. Update the version in the front-matter and download links. 
+1. If there are new docs or doc changes worth calling out, summarize the changes in the **Doc Updates** section; otherwise, delete that section. 
 1. Open the PR and get it reviewed.
 1. Once the release binaries are ready, rerun TeamCity and then merge when green.
 
