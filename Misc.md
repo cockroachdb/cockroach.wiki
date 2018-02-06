@@ -14,3 +14,12 @@ Some ccache FYIs:
 * There are a few environment variables (`MACOSX_DEPLOYMENT_TARGET` comes to mind) that affect compilation but are not include in ccache's cache key. On the whole, though, it's quite good at keeping track of everything (env vars, compiler flags, compiler versions, os versions) that might affect the compiled output.
 
 * If you do see a weird build failure that seems like it should be fixed by setting some env var or upgrading Xcode, it's probably `ccache` caching the broken build. You can bite the bullet and drop the entire cache with `ccache -C`.
+
+## GCE zone locations
+
+```sql
+INSERT INTO system.locations VALUES
+  ('zone', 'us-east1-b', 33.0641249, -80.0433347),
+  ('zone', 'us-west1-b', 45.6319052, -121.2010282),
+  ('zone', 'europe-west2-b' 51.509865, 0)
+```
