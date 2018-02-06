@@ -21,5 +21,5 @@ Some ccache FYIs:
 INSERT INTO system.locations VALUES
   ('zone', 'us-east1-b', 33.0641249, -80.0433347),
   ('zone', 'us-west1-b', 45.6319052, -121.2010282),
-  ('zone', 'europe-west2-b' 51.509865, 0)
+  ('zone', 'europe-west2-b', 51.509865, 0)
 ```
