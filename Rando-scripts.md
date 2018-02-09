@@ -2,7 +2,7 @@ The following code snippets are for general reuse.
 
 Some more scripts can be found here too: https://github.com/cockroachdb/scripts
 
-- Configure git to fetch PRs (particularly nice with `git log --decorate`).  Add this magic line under the existing `fetch` line for your GitHub remote in `$repo/.git/config`:
+- Configure git to fetch PRs (particularly nice with `git log --decorate` [try `git config log.decorate auto`]).  Add this magic line under the existing `fetch` line for your GitHub remote in `$repo/.git/config`:
 
 ```text
  fetch = +refs/pull/*/head:refs/pull/origin/*
