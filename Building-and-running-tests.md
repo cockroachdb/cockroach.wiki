@@ -29,10 +29,23 @@ Running a particular test:
 ````
 make test PKG=./sql TESTS=Logic
 ````
+
+Running the SQL logic tests:
+```
+make testlogic
+```
+
 Running a subtest of the logic test:
 ````
-make test PKG=./sql TESTS=Logic TESTFLAGS='-d ../../sqllogictest/test/index/orderby_nosort/10/slt_good_0.test'
+make testlogic FILES="show_trace explain"
 ````
+
+Changing the expected output of SQL logic tests:
+```
+make testLOGIC FILES="..." TESTFLAGS=-rewrite-results-in-testfiles
+```
+
+
 Running the sql logic test with the bigtest datasets:
 ````
 $ cd sql
@@ -50,8 +63,8 @@ $ git bisect bad
 $ git bisect good 59ee12f
 Bisecting: 10 revisions left to test after this (roughly 4 steps)
 ...
-$ git bisect run make test PKG=./sql TESTS=Logic TESTFLAGS='-d ../../sqllogictest/test/index/orderby_nosort/10/slt_good_0.test'
-running make test PKG=./sql TESTS=Logic TESTFLAGS=-d ../../sqllogictest/test/index/orderby_nosort/10/slt_good_0.test
+$ git bisect run make testlogic FILES=orderby_nosort'
+running make testlogic FILES=orderby_nosort
    ...
 
 0d1bfc4b92a26f2d6688340b41f9830f4cfc77dc is the first bad commit
