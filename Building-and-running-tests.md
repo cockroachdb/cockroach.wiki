@@ -20,6 +20,11 @@ Finding a test that fails:
 make test PKG=./sql TESTFLAGS='-v' | grep FAIL
 ````
 
+Running tests, showing which tests are run and test failures but not the CockroachDB log details:
+```
+make test PKG=./sql TESTFLAGS='-v -logtostderr NONE'
+```
+
 Running a particular test: 
 ````
 make test PKG=./sql TESTS=Logic
