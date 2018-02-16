@@ -40,7 +40,7 @@ make testlogic FILES="show_trace explain"
 
 Changing the expected output of SQL logic tests:
 ```
-make testLOGIC FILES="..." TESTFLAGS=-rewrite-results-in-testfiles
+make testlogic FILES="..." TESTFLAGS=-rewrite-results-in-testfiles
 ```
 
 
