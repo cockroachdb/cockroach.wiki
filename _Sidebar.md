@@ -19,6 +19,7 @@
     * [licence cla PR glitch](licence-cla-PR-glitch)
     * [Developing-on-AWS-or-GCE](Developing-on-AWS-or-GCE)
     * [Profiling your code](pprof)
+    * [Tracing with Jager](Tracing-logs-with-Jaeger-and-Zipkin)
 * [Life of a transaction](Life-of-a-transaction)
 * [Readings](Readings)
 * [Misc](Misc) (ccache)
