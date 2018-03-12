@@ -50,8 +50,9 @@ Deployment status: XXX EDIT ME XXX.
 
 Prep date: `XXX fill in date to roll out: usually Monday, a week before the release XXX`
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
+- [ ] [Deploy to test clusters and start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
 - [ ] [Deploy to test clusters](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
-- [ ] fill in `Deployment status` above
+- [ ] fill in `Deployment status` above with clusters and link to Nightly TeamCity Job
 - [ ] [Verify node crash reports](https://github.com/cockroachdb/cockroach/wiki/Release-Process#verify-crash-reports)
 - Keep an eye on clusters until release date.
 
@@ -80,6 +81,8 @@ Alpha releases use commits from the `master` branch; all other releases use a br
 **IMPORTANT:** Be sure to pick a SHA that has a green ["Publish Bleeding Edge"](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster&tab=buildTypeHistoryList&branch_Cockroach=__all_branches__) build in TeamCity. Sometimes broken commits can end up on master or a release branch due to merge skew. It's also possible for a commit to pass the PR build, but not the release build--this happens whenever a commit breaks only the Windows build, for example.
 
 # Cherry-pick procedure
+
+Trigger a [`Nightly Suite`](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_Nightlies_NightlySuite&branch_Cockroach_Nightlies=%3Cdefault%3E&tab=buildTypeStatusDiv) build for the chosen SHA.
 
 All development starts on the `master` branch. In most cases, to add a commit to a patch release (or a beta/rc after a release branch has been created), you should submit a PR to `master` first and get it reviewed and merged there. After the PR is merged to master, follow these steps to cherry-pick it into the release branch.
 
