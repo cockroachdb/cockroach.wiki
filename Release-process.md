@@ -264,21 +264,7 @@ We also maintain configuration files outside our own repo. It's ok if these lag 
 
 For now, this is handled by the Docs team. 
 
-## Update the docs site
-
-1. Create a new `docs` branch.
-1. In the `releases` directory, add a new `<version>.md` file for the release notes, e.g., `v1.1.3.md`. 
-    * Use the content of the previous release notes file as a starting point.
-    * Be sure to update the version in the `title` and `summary` front-matter fields, the h1 header, and the binary download links.
-1. In [`_config.yml`](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
-    * Update the `version: ` line with the new tag.
-    * Update the `build_time: ` line with the new tag and build date.
-    * Update the `start_time: ` line to any time after the build_time.
-1. In the `_data` directory, add the release to either the **Production Releases** or **Testing Releases** section of [`releases.yml`](https://github.com/cockroachdb/docs/blob/master/_data/releases.yml). 
-    * If it's a production release, be sure to move `latest: true` to the new version. 
-1. If it's a production release (e.g., `v1.1.2` not `v1.2-alpha.20171026`), in the `_includes` directory, add the new release notes file to [`sidebar-releases.json`](https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json). 
-
-## Write release notes
+### Generate release notes
 
 1. In the `cockroach` repo, make sure `master` is up-to-date and you have the latest tags:
 
@@ -294,11 +280,32 @@ For now, this is handled by the Docs team.
     ```
 
     You can get the tag of the last release from the [Tags](https://github.com/cockroachdb/cockroach/tags) page and the candidate SHA from the `cockroach` issue for the release.
-1. Back in your `docs` branch, copy the contents of `draft-release-notes.md` into the release notes file and copy edit. 
+
+## Update the docs site
+
+1. Create a new branch in `docs`.
+1. In the `releases` directory, add a new `<version>.md` file for the release notes, e.g., `v1.1.3.md`. 
+    * Use the content of the previous release notes file as a starting point.
+    * Be sure to update the version in the `title` and `summary` front-matter fields, the h1 header, and the binary download links.
+1. Copy the contents of `draft-release-notes.md` into the release notes file and copy edit. 
 1. Update the version in the front-matter and download links. 
-1. If there are new docs or doc changes worth calling out, summarize the changes in the **Doc Updates** section; otherwise, delete that section. 
-1. Open the PR and get it reviewed.
-1. Once the release binaries are ready, rerun TeamCity and then merge when green.
+1. In [`_config.yml`](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
+    * Update the `version: ` line with the new tag.
+    * Update the `build_time: ` line with the new tag and build date.
+    * Update the `start_time: ` line to any time after the build_time.
+1. In the `_data` directory, add the release to either the **Production Releases** or **Testing Releases** section of [`releases.yml`](https://github.com/cockroachdb/docs/blob/master/_data/releases.yml). 
+    * If it's a production release, be sure to move `latest: true` to the new version. 
+1. If it's a production release (e.g., `v1.1.2` not `v1.2-alpha.20171026`), in the `_includes` directory, add the new release notes file to [`sidebar-releases.json`](https://github.com/cockroachdb/docs/blob/master/_includes/sidebar-releases.json). 
+
+## Edit release notes
+
+1. Copy edit the generated text. Some guidelines:
+    * Use the past tense (e.g., "Fixed xyz") or use "now" to describe how the feature works currently (e.g., "The Node Map now shows")
+1. Ask @nate for summary bullets for the release and add at the top of the doc.
+1. If there are new docs or doc changes worth calling out, summarize the changes in the **Doc Updates** section; otherwise, delete that section. Ask @jseldess for this summary.
+1. Open the PR and get it reviewed by somebody on the Docs team.
+1. Once the release binaries are ready, click on their links to make sure they download, rerun TeamCity, and then merge when green.
+1. Once the PR is successfully merged, tell @swati in the #release channel that the release notes are live and send the link.
 
 # Send external communications
 
