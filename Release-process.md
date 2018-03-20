@@ -300,7 +300,8 @@ For now, this is handled by the Docs team.
 ## Edit release notes
 
 1. Copy edit the generated text. Some guidelines:
-    * Use the past tense (e.g., "Fixed xyz") or use "now" to describe how the feature works currently (e.g., "The Node Map now shows")
+    * Use the past tense (e.g., "Fixed xyz") or use "now" to describe how the feature works currently (e.g., "The Node Map now shows").
+    * Add links to docs where relevant.
 1. Ask @nate for summary bullets for the release and add at the top of the doc.
 1. If there are new docs or doc changes worth calling out, summarize the changes in the **Doc Updates** section; otherwise, delete that section. Ask @jseldess for this summary.
 1. Open the PR and get it reviewed by somebody on the Docs team.
