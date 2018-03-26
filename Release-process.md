@@ -199,7 +199,7 @@ Platform:     linux amd64
 Go Version:   go1.7.5
 C Compiler:   gcc 4.9.3
 Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5 // verify!
-Build Type:   release // verify!
+Build Type:   release // verify! This is release-gnu for 1.1 releases.
 ```
 
 # Update version numbers
@@ -229,9 +229,11 @@ Otherwise, something like the following should do the trick:
   ```
 * Send PR.
 
-Homebrew's CI will automatically build the `cockroach` binary and run a [basic test](https://github.com/Homebrew/homebrew-core/blob/14682b9a9fccaf74f9bd913f80a36ec831fcdc01/Formula/cockroach.rb#L69-L83). Circle back in about ten minutes. If Homebrew's CI is happy, that's it! You're done.
+Homebrew's CI will automatically build the `cockroach` binary and run a [basic test](https://github.com/Homebrew/homebrew-core/blob/14682b9a9fccaf74f9bd913f80a36ec831fcdc01/Formula/cockroach.rb#L69-L83). Circle back in about ten minutes. If Homebrew's CI is happy, that's it! You're done. Someone from Homebrew will come along and merge the PR later.
 
 ## Orchestrator configurations
+
+For stable releases in the last major version:
 
 Update the Docker image tag version in our Kubernetes config files to the new version number.
 Find files that need updating by running:
