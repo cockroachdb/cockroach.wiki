@@ -8,6 +8,7 @@
 * [Code Coverage](Code-Coverage)
 * [Continuous Integration (TeamCity)](TeamCity-Continuous-Integration)
 * [Nightly tests](Nightly-Tests)
+* [Large Scale Testing](Large-Scale-Testing)
 * [Productivity](Productivity)
     * [Multiple GOPATHs](Multiple-GOPATHs)
     * [Ben's Go Emacs setup](Ben's-Go-Emacs-setup)
