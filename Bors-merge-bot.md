@@ -1,6 +1,6 @@
 # Overview
 
-To enable true continuous integration, we merge pull requests using a bot.  Craig is that bot, an instance of `bors-ng`.  He runs the build for approved PRs as if they were merged, and merges them only after the build passes.  This is in contrast to the default GitHub workflow, which tests the PR itself, but doesn't test the merge to master until after merging.
+To enable true continuous integration, we merge pull requests using a bot.  Craig is that bot, an instance of [bors-ng].  He runs the build for approved PRs as if they were merged, and merges them only after the build passes.  This is in contrast to the default GitHub workflow, which tests the PR itself, but doesn't test the merge to master until after merging.
 
 # Workflow
 
@@ -32,4 +32,6 @@ If you'd like Craig to build your PR without merging to master, you can say `bor
 * [CRDB Bors Dashboard](https://bors.crdb.io)
 * #bors on Slack
 * [Bors Documentation](https://bors.tech/documentation)
-* [Bors on GitHub](https://github.com/bors-ng/bors-ng)
+* [Bors on GitHub][bors-ng]
+
+[bors-ng]: https://github.com/bors-ng/bors-ng
