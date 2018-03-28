@@ -83,6 +83,8 @@ Alpha releases use commits from the `master` branch; all other releases use a br
 
 All development starts on the `master` branch. In most cases, to add a commit to a patch release (or a beta/rc after a release branch has been created), you should submit a PR to `master` first and get it reviewed and merged there. After the PR is merged to master, follow these steps to cherry-pick it into the release branch.
 
+(These steps are automated by https://github.com/benesch/backport)
+
 1. checkout the release branch: `git checkout origin/release-2.0`
 1. create a branch for your cherry-pick: `git checkout -b <username>/cherrypick_<pr number>` (the branch name doesn't matter)
 1. cherry-pick the commits from the PR: `git cherry-pick <commit sha>` (if the PR contained multiple commits, do this for each one in order)
