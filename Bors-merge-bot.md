@@ -8,7 +8,7 @@ The normal workflow is pretty simple: once a PR has received an LGTM, add a comm
 
 Craig will take the approved PR (along with any other PRs approved at around the same time), merge them to `master` (or whatever the PR's target branch is), and push that as the branch named `staging`.  This will trigger the [TeamCity build](https://github.com/cockroachdb/cockroach/wiki/TeamCity-Continuous-Integration) for the merge candidate.  If everything goes right and the build passes, Craig will fast-forward `master` to `staging`, and each of the PRs will be marked as merged.
 
-If the combined changes end up breaking the build, you've found a situation where Craig saved us from "merge skew".  Craig will then proceed to bisect the PRs to identify which one(s) can merge safely and which one(s) caused the problem.
+If the combined changes end up breaking the build, you've found a situation where Craig saved us from "merge skew".  Craig will then proceed to bisect the PRs to identify which one(s) can merge safely and which one(s) caused the problem.  If your PR merges successfully at this stage, great!  Otherwise, Craig will comment with details about the failed build.  At that point you'll need to investigate and resolve the issue.  If the underlying cause was a flaky test, you can just try `bors r+` again (in addition to reporting the flake to the appropriate channels).  If the failure was due to merge skew, you'll need to resolve the merge.
 
 If you'd like Craig to build your PR without merging to master, you can say `bors try`.
 
