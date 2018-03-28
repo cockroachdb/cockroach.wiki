@@ -185,7 +185,7 @@ After verifying the [binaries](https://console.aws.amazon.com/s3/buckets/binarie
 
 # <a name="check-binaries"></a>Check binaries
 
-Follow the instructions at [benesch/bincheck](https://github.com/benesch/bincheck#testing-a-new-release). Tests are only run once a PR is made! If the tests are green, merge and continue below. If you run into trouble, carry out the steps in `bincheck` manually.
+Follow the instructions at [cockroachdb/bincheck](https://github.com/cockroachdb/bincheck#testing-a-new-release). Tests are only run once a PR is made! If the tests are green, merge and continue below. If you run into trouble, carry out the steps in `bincheck` manually.
 
 Next,
 
