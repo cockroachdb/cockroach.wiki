@@ -6,7 +6,9 @@
 * [Release Process](Release-Process)
 * [Building and running tests](Building-and-running-tests)
 * [Code Coverage](Code-Coverage)
-* [Continuous Integration (TeamCity)](TeamCity-Continuous-Integration)
+* Continuous Integration
+  * [TeamCity](TeamCity-Continuous-Integration)
+  * [Bors merge bot](Bors-merge-bot)
 * [Nightly tests](Nightly-Tests)
 * [Large Scale Testing](Large-Scale-Testing)
 * [Productivity](Productivity)
