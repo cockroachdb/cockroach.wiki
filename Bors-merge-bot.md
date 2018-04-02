@@ -4,7 +4,7 @@ To enable true continuous integration, we merge pull requests using a bot.  Crai
 
 # Workflow
 
-The normal workflow is pretty simple: once a PR has received an LGTM, add a comment saying either `bors r=<reviewer>` or `bors r+`.  The former will record the person listed as the reviewer (normally the one who gave the LGTM), and the latter will list you as reviewer.  (See the [Bors docs](https://bors.tech/documentation) for a full list of commands).  If you have multiple LGTMs, feel free to record them all with, e.g. `bors r=bdarnell,spencerkimball,petermattis`.  If you want autocomplete for usernames, Craig also understands `bors r= @bdarnell`.
+The normal workflow is pretty simple: once a PR has received an LGTM, add a comment saying `bors r+`.  (See the [Bors docs](https://bors.tech/documentation) for a full list of commands).  
 
 Craig will take the approved PR (along with any other PRs approved at around the same time), merge them to `master` (or whatever the PR's target branch is), and push that as the branch named `staging`.  This will trigger the [TeamCity build](https://github.com/cockroachdb/cockroach/wiki/TeamCity-Continuous-Integration) for the merge candidate.  If everything goes right and the build passes, Craig will fast-forward `master` to `staging`, and each of the PRs will be marked as merged.
 
