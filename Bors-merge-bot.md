@@ -25,7 +25,17 @@ If you'd like Craig to build your PR without merging to master, you can say `bor
 
 - [#163](https://github.com/bors-ng/bors-ng/issues/163): currently Bors will not automatically close issues if they are listed only in commit messages, however they will be closed if they appear in the PR description.
 - [#165](https://github.com/bors-ng/bors-ng/issues/165): user management is currently relatively manual.  If you need permissions to act as a reviewer, ask someone to add you.
-- [#382](https://github.com/bors-ng/bors-ng/issues/382): the merge commit does not list the PR's author as co-author, so identifying the source of a merge commit is a two-step process.
+
+# Restarting Bors
+
+- Log into the Google cloud dashboard.
+- Navigate to Compute > Compute Engine > VM Instances and find Bors.
+- Click "Stop", wait for the instance to stop, then click "Start".
+- Copy the new IP address of the instance.
+- Navigate to Storage > SQL and find bors-db.
+- Under Authorization, update the whitelist with the new IP address.
+- DO NOT change the DNS settings.  The DNS is pointing to the LB, which is pointing to the instance group, which gets the updated IP address automatically.
+- Visit the dashboard and try a `bors ping` to make sure Bors is back up.
 
 # More information
 
