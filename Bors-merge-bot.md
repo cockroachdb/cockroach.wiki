@@ -19,7 +19,7 @@ If you'd like Craig to build your PR without merging to master, you can say `bor
 - *Is there a log of what Bors does somewhere?*  Yep!  For this repo, you can find it [here](https://bors.crdb.io/repositories/56/log).
 - *How do I add Craig to other repos?*  Craig is already listening to all the repos under @cockroachdb.  There are two steps to making Craig respond to commands somewhere else: part one is to add a `bors.toml` config file to the repo that tells Bors what CI status to wait on, and part two is adding everyone as reviewers on the repo's settings page on the Bors dashboard.
 - *Craig told me "Permission denied"!*  You are not currently a reviewer, so just ask someone who is to add you to the list of reviewers [on the settings page](https://bors.crdb.io/repositories/56/settings).
-- *My question isn't answered here!*  Ask on Slack in the channel #bors.
+- *My question isn't answered here!*  Ask on [the mailing list](https://groups.google.com/forum/#!forum/cockroach-db), or if you're an internal Cockroach dev, on Slack in the channel #bors.
 
 # Known Limitations
 
