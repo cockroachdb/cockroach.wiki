@@ -96,8 +96,10 @@ All development starts on the `master` branch. In most cases, to add a commit to
 
 # Deploy to test clusters
 
-For testing we use "portable" binaries. Portable binaries are built against a more compatible (read: older) libc that is expected to be available across more linux distributions. These binaries are built automatically from merges to the `master/release` branch. Check that a binary for your sha exists (https://edge-binaries.cockroachdb.com/cockroach/cockroach.linux-gnu-amd64.<candidate SHA for release>)
-
+For testing we use "portable" binaries. Portable binaries are built against a more compatible (read: older) libc that is expected to be available across more linux distributions. These binaries are built automatically from merges to the `master/release` branch. Check that a binary for your sha exists:
+```
+https://edge-binaries.cockroachdb.com/cockroach/cockroach.linux-gnu-amd64.<candidate SHA for release>
+```
 As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if all goes well. See the [production wiki](https://github.com/cockroachlabs/production/wiki) for the definitive list of clusters to use. 
 
 1. Make sure you have a current version of the [cockroachlabs/production](https://github.com/cockroachlabs/production) repository.
