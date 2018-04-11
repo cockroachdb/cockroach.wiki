@@ -14,7 +14,7 @@ If you'd like Craig to build your PR without merging to master, you can say `bor
 
 # FAQ
 
-- *How is Bors configured?*  There's not many configuration options, but what there is can be found in `bors.toml` in the root of the repository.
+- *How is Bors configured?*  There's not many configuration options, but what there is can be found in `bors.toml` in the `.github` directory.
 - *When does Bors process the config file?*  At the time commands are issued, Bors looks for a `bors.toml` in the PR to be merged.  This means if you haven't changed it, the config file from your PR's target branch is used.
 - *Is there a log of what Bors does somewhere?*  Yep!  For this repo, you can find it [here](https://bors.crdb.io/repositories/56/log).
 - *How do I add Craig to other repos?*  Craig is already listening to all the repos under @cockroachdb.  There are two steps to making Craig respond to commands somewhere else: part one is to add a `bors.toml` config file to the repo that tells Bors what CI status to wait on, and part two is adding everyone as reviewers on the repo's settings page on the Bors dashboard.
