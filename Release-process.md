@@ -316,3 +316,10 @@ For now, this is handled by the Docs team.
    * Create styled email in HubSpot.
    * Send styled email to "release notes" list. 
    * Send copy of styled email [less the "unsubscribe" options] to the User Group and Developers Group. 
+
+# Upgrade reg cluster
+
+The reg cluster runs the latest stable release.
+
+1. e.g. `RELEASE_VERSION=v2.0 crl-stage-binaries register all release`
+2. For each node id [1..4]: `crl-supervisor register <node id> restart cockroach`
