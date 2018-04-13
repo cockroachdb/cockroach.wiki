@@ -53,7 +53,7 @@ Prep date: `XXX fill in date to roll out: usually Monday, a week before the rele
 - [ ] [Deploy to test clusters and start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
 - [ ] fill in `Deployment status` above with clusters and link to Nightly TeamCity Job
 - [ ] [Verify node crash reports](https://github.com/cockroachdb/cockroach/wiki/Release-Process#verify-crash-reports)
-- Keep an eye on clusters until release date.
+- Keep an eye on clusters until release date. Do not proceed below until the release date.
 
 Release date: `XXX fill in date: usually Monday XXX`
 - [ ] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
@@ -150,6 +150,7 @@ latest alpha and you deploy a patch release, you may see nodes crash at startup 
 
 # <a name="tag-release"></a>Tag the release
 
+1. Wait until the release date before proceeding.
 1. Sync to the SHA you want to use: `$ git checkout ${SHA}`
 1. export TAG=`v<version string>`
 1. Add a git tag named: `$ git tag ${TAG}`
