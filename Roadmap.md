@@ -1,41 +1,38 @@
 
 _Please note that the roadmap is intended to provide high-level visibility into the short-term direction of the product. This can change at any time._
 
-# 2.0 Product Roadmap Highlights
-Below you'll find the features we plan to deliver in the 2.0 release of CockroachDB. Note this does not include the work we are doing to improve performance and stability. Those efforts can be found in our GitHub. 
+# 2.1 Product Roadmap Highlights
+Below you'll find the features we plan to deliver in the 2.1 release of CockroachDB. Note this does not include the work we are doing to improve performance and stability. Those efforts can be found in our GitHub. 
 
-## Core Roadmap
-
+## CockroachDB Core Roadmap
 ### SQL Updates
-* **JSON support** - Better support unstructured data by storing, validating, indexing, and performing operations on JSON documents (implemented via JSONB). 
+* **Query Optimizer v1**
+* **Zigzag Joins** 
+* **Query optimizer hints/ extensible optimizer hinting syntax**
+* **Correlated subqueries**
+* **Support timetz datatype**
 
-* **Row-level CASCADE (ON DELETE/UPDATE)** - Give users more power to maintain the integrity of their database by automatically deleting or updating rows when the rows on which they depend change. 
-
-* **SQL sequences** - Support objects that generate sequential integers according to some rule. 
-
-* **Support inet data types** - Improve support for ip addresses. 
-
-* **Support UNION, INTERSECT, EXCEPT for distributed queries** - Increase DistSQL feature parity.
-
-* **Support LIMIT for distributed queries** - Speed up queries that can be satisfied with a small fraction of the ranges for the specified tables.
+### Core Updates
+* **Load-based splitting**
+* **Read from follower with timestamp bound**
 
 ### Troubleshooting & Supportability
-* **Pause / resume / cancel schema changes via SQL** - Provide ability to manage in-flight schema changes
- 
-* **Pause / cancel import via SQL** - Provide ability to manage in-flight imports 
+* **Track and report in-flight query execution stats**
+* **Pause / resume / cancel schema changes via SQL**
+* **Persist stmtstats table results** 
 
-### Admin UI
-* **Cluster Visualization: General Overview** - Visually explore a geographically distributed cluster
+### Other
+* **V2 AWS CloudFormation Template: Secure**
+* **Global / Multi-DC Kubernetes configurations**
+* **Pivotal Cloud Foundry: Service Broker GA** 
 
-* **Graph event annotations** - Place markers on graphs that reveal when events occur
-
-* **Display cluster configs** - Surface important configurations in the admin UI. 
+### Web UI
+* **Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues**
+**User Authentication**
 
 ## Enterprise Roadmap
-* **Partitioning** - This feature allows developers to specify where rows physically live using a combination of key prefixes and zone configurations (http://bit.ly/2tQ0pwD) to help their businesses comply with industry regulations, improve performance, and reduce costs. 
-
-* **Role-based access control (RBAC)** - This gives users the ability to assign permissions to groups of users rather than individuals to simplify access control.
-
+* **Change Data Capture (CDC)** - Support pushing database changes into Kafka rather than having to run periodic/polling jobs to pull data out. 
 * **Point-in-time restore** - The ability to quickly rollback a table to any point in time within the garbage collection threshold (default 24h). 
-
+* **Distributed CSV Export**
 * **Encryption at rest** - Allow users to encrypt data on a per-store basis.
+* **SELECT foo PARTITION (p1) syntax**
