@@ -6,7 +6,7 @@ This document covers the release process. We distinguish between two types of re
   * frequent releases, small to medium testing durations
   * release notes under [testing](https://www.cockroachlabs.com/docs/releases.html#testing-releases)
   * not recommended for production use
-* **production**:
+* **production or stable**:
   * major/minor/patch releases
   * rare releases, long testing durations
   * release nodes under [production](https://www.cockroachlabs.com/docs/releases.html#production-releases)
@@ -61,7 +61,7 @@ Release date: `XXX fill in date: usually Monday XXX`
 - [ ] [Trigger release build](https://github.com/cockroachdb/cockroach/wiki/Release-Process#trigger-build)
 - [ ] [Check binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-binaries)
 
-- For stable releases in the latest major release series
+- For production or stable releases in the latest major release series
   - [ ] Update the [Homebrew Formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb)
   - [ ] Update the image tag in our [Orchestrator configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#orchestrator-configurations)
   - [ ] Update the version label in our [Red Hat Atomic Docker image](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile). For major/minor releases, also update the documentation link in the [image's help file](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/help.1)
@@ -188,7 +188,7 @@ After verifying the [binaries](https://console.aws.amazon.com/s3/buckets/binarie
 
 Follow the instructions at [cockroachdb/bincheck](https://github.com/cockroachdb/bincheck#testing-a-new-release). Tests are only run once a PR is made! If the tests are green, merge and continue below. If you run into trouble, carry out the steps in `bincheck` manually.
 
-Next,
+Next only for production or stable release,
 
 # Check the docker image.
 
