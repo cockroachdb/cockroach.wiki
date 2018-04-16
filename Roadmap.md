@@ -8,7 +8,6 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 ### SQL Updates
 * **[Cost-based Query Optimizer](https://github.com/cockroachdb/cockroach/blob/e0307f6586cd6109d09319e9000901e1ad3dc997/docs/RFCS/20170908_sql_optimizer_statistics.md)** - Provide orders of magnitude query speed-ups by using statistics to improve query plan selection.
 * **Zigzag Joins** 
-* **Query optimizer hints/ extensible optimizer hinting syntax**
 * **Correlated subqueries**
 * **Support timetz datatype**
 
@@ -34,5 +33,5 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **Change Data Capture (CDC)** - Support pushing database changes into Kafka rather than having to run periodic/polling jobs to pull data out. 
 * **Point-in-time restore** - The ability to quickly rollback a table to any point in time within the garbage collection threshold (default 24h). 
 * **Distributed CSV Export**
-* **Encryption at rest** - Allow users to encrypt data on a per-store basis.
+* **Encryption at Rest** - Allow users to encrypt data on a per-store basis.
 * **SELECT foo PARTITION (p1) syntax**
