@@ -140,7 +140,7 @@ latest alpha and you deploy a patch release, you may see nodes crash at startup 
 1. Warn in #monitoring that you're about to intentionally crash a node.
 2. Connect to a node (e.g., `crl-prod/crl-sql adriatic 1`)
 3. Ask it to crash with `select crdb_internal.force_panic('testing');`
-4. Verify that the crash report appears in sentry.io. You may have to dig on sentry.io, intentional panics get suppressed and don't make it to the slack channel.
+4. Verify that the crash report appears in sentry.io. You may have to dig on [sentry.io](https://sentry.io/cockroach-labs/#), intentional panics get suppressed and don't make it to the slack channel.
 5. Resolve the crash report in sentry.io.
 6. Restart the node (e.g., `crl-prod/crl-supervisor adriatic 1 start cockroach`).
 
