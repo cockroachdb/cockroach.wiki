@@ -79,17 +79,17 @@ Alpha releases use commits from the `master` branch; all other releases use a br
 
 **IMPORTANT:** Be sure to pick a SHA that has a green ["Publish Bleeding Edge"](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster&tab=buildTypeHistoryList&branch_Cockroach=__all_branches__) build in TeamCity. Sometimes broken commits can end up on master or a release branch due to merge skew. It's also possible for a commit to pass the PR build, but not the release build--this happens whenever a commit breaks only the Windows build, for example.
 
-# Cherry-pick procedure
+# Backport procedure
 
 All development starts on the `master` branch. In most cases, to add a commit to a patch release (or a beta/rc after a release branch has been created), you should submit a PR to `master` first and get it reviewed and merged there. After the PR is merged to master, follow these steps to cherry-pick it into the release branch.
 
 (These steps are automated by https://github.com/benesch/backport)
 
 1. checkout the release branch: `git checkout origin/release-2.0`
-1. create a branch for your cherry-pick: `git checkout -b <username>/cherrypick_<pr number>` (the branch name doesn't matter)
+1. create a branch for your backport: `git checkout -b <username>/backport_<pr number>` (the branch name doesn't matter)
 1. cherry-pick the commits from the PR: `git cherry-pick <commit sha>` (if the PR contained multiple commits, do this for each one in order)
-1. send a pull-request for your cherry-picked changes
-    1. prepend `cherrypick-2.x:` to the title
+1. send a pull-request for your backported changes
+    1. prepend `release-2.x:` to the title
     1. choose the appropriate `release-2.0` branch as the target for the PR
     1. assign `@cockroachdb/release` and the author or reviewer of the original `master` PR as reviewers
     1. If there were any non-trivial merge conflicts, be sure to call those out in the PR message so reviewers can pay closer attention to the diff
