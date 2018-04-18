@@ -21,9 +21,9 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **Persist stmtstats table results** 
 
 ### Other
-* **V2 AWS CloudFormation Template: Secure**
-* **Global / Multi-DC Kubernetes configurations**
-* **Pivotal Cloud Foundry: Service Broker GA** 
+* **V2 AWS CloudFormation Template: Secure** - Provide template for running secure dev/test CockroachDB clusters in AWS using Cockroach Labs' best practices
+* **Global / Multi-DC Kubernetes configurations** - Support running CockroachDB in a K8 cluster across multiple regions so that a developer can have a highly available application, low latency and fault isolation
+* **Pivotal Cloud Foundry: Service Broker GA** - Make CockroachDB Cloud foundry integration secure and available on the Pivnet marketplace. 
 
 ### Web UI
 * **Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues**
