@@ -77,8 +77,142 @@ roachprod ssh <cluster>:1 -- ./workload fixtures make <generator> [flags] --csv-
 
 # roachprod
 
-TODO (In the meantime, check out the --help.) (Update: Or check out the [notes from a talk I gave on workload and roachprod](https://gist.github.com/danhhz/81b3fd481f607e4e2146697be4903c2e).)
+TODO (In the meantime, check out the --help.)
 
 # roachtest
 
 TODO (In the meantime, check out the --help.)
+
+# Intro to roachprod and workload (raw notes from a presentation Dan gave)
+
+## roachprod
+
+Roachprod is designed to be as unopinionated as possible. It's mostly a way to
+start/stop/run commands on many nodes at once, with a bit of crdb knowledge
+baked in.
+
+Install roachprod:
+```
+go get -u github.com/cockroachdb/roachprod
+```
+
+The best source of documentation about roachprod is definitely the --help:
+```
+roachprod --help
+```
+
+Start a local roachprod cluster with 3 nodes:
+```
+roachprod create local -n 3
+```
+
+Download cockroach onto it:
+```
+roachprod run local "curl https://binaries.cockroachdb.com/cockroach-v2.0.0.darwin-10.9-amd64.tgz | tar -xJ; mv cockroach-v2.0.0.darwin-10.9-amd64/cockroach cockroach"
+```
+
+- sorry, this should be easier
+
+Run a unix command on one node:
+```
+roachprod run local:1 "ls"
+```
+
+Start a cluster!
+```
+roachprod start local
+```
+
+- If `export COCKROACH_DEV_LICENSE=crl-<sekret license string in #backup>aW5n`
+  is in your .bashrc, start will also apply the license.
+
+View the admin ui for node 1 (note the "1"):
+```
+roachprod admin local:1 --open
+```
+
+View the admin ui for all nodes:
+```
+roachprod admin local --open
+```
+
+Open a SQL shell:
+```
+roachprod sql local:1
+```
+
+Shut it down:
+```
+roachprod destroy local
+```
+
+Make one in the cloud (so fast!):
+```
+roachprod create dan-crdb -n 4
+```
+
+- the cluster must start with your username
+- it will be shutdown and collected if you leave it running (the deadline can be
+  increased via `roachprod extend`)
+
+Download cockroach onto it:
+```
+roachprod run dan-crdb "curl https://binaries.cockroachdb.com/cockroach-v2.0.0.linux-amd64.tgz | tar -xvz; mv cockroach-v2.0.0.linux-amd64/cockroach cockroach"
+```
+
+Start it up (leave node 4 for the load generator):
+```
+roachprod start dan-crdb:1-3
+```
+
+- note the 1-3 means nodes 1 to 3
+
+## workload
+
+Workload is many things, but it's most important purpose is to run queryloads
+and report throughput/latency statistics. Each of these (kv, tpcc, roachmart) is
+a "generator" and defines it's own set of initial data. Generators are
+configured by flags, which are very powerful and generator implementors can use
+them to control almost any behavior.
+
+Workload's help is also good:
+```
+roachprod ssh dan-crdb:1 -- ./workload --help
+roachprod ssh dan-crdb:1 -- ./workload run --help
+roachprod ssh dan-crdb:1 -- ./workload run kv --help
+roachprod ssh dan-crdb:1 -- ./workload run tpcc --help
+```
+
+Download workload onto your GCE cluster:
+```
+roachprod run dan-crdb "curl -L https://edge-binaries.cockroachdb.com/cockroach/workload.LATEST > workload; chmod a+x workload"
+```
+
+Run TPCC warehouses=1:
+```
+roachprod ssh dan-crdb:4 -- ./workload run tpcc --init --warehouses=1 --duration=1m  {pgurl:1-3}
+```
+
+- note the {pgurl} which roachprod expands into the connection url
+
+Wipe your cluster:
+```
+roachprod wipe dan-crdb
+```
+
+And restart it:
+```
+roachprod start dan-crdb:1-3
+```
+
+Init-ing TPCC with large numbers of warehouses would be slow, so use a fixture:
+```
+roachprod admin dan-crdb:1 --open
+roachprod ssh dan-crdb:1 -- ./workload fixtures load tpcc --warehouses=10
+```
+
+Now run it:
+```
+roachprod ssh dan-crdb:4 -- ./workload run tpcc --warehouses=10 --duration=1m  {pgurl:1-3}
+```
+
