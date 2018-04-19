@@ -27,12 +27,12 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **Package Managers** - Support deployment of CockroachDB via DEB and RPM
 
 ### Web UI
-* **Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues**
-**User Authentication**
+* **Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to meet their performance needs
+**User Authentication** - Implement basic login (authentication) that gives logged in users the ability to access the admin UI (rather than giving everyone with the URL root access).
 
 ## Enterprise Roadmap
 * **Change Data Capture (CDC)** - Support pushing database changes into Kafka rather than having to run periodic/polling jobs to pull data out. 
 * **Point-in-time restore** - The ability to quickly rollback a table to any point in time within the garbage collection threshold (default 24h). 
-* **Distributed CSV Export**
+* **Distributed CSV Export** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to hit their performance needs
 * **Encryption at Rest** - Allow users to encrypt data on a per-store basis.
-* **SELECT foo PARTITION (p1) syntax**
+* **SELECT foo PARTITION (p1) syntax** - Support querying data directly from a partition to improve performance.
