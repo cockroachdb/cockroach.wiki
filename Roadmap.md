@@ -8,17 +8,17 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 ### SQL Updates
 * **[Cost-based Query Optimizer](https://github.com/cockroachdb/cockroach/blob/e0307f6586cd6109d09319e9000901e1ad3dc997/docs/RFCS/20170908_sql_optimizer_statistics.md)** - Provide orders of magnitude query speed-ups by using statistics to improve query plan selection.
 * **Zigzag Joins** 
-* **Correlated subqueries**
-* **Support timetz datatype**
+* **Correlated subqueries** - Support subquery that uses values from the outer query. Implementing this increases our support for more ORM functionality. 
+* **Support timetz datatype** - Increased SQL coverage to improve our drop-in compatibility with existing Hibernate applications
 
 ### Core Updates
-* **Load-based splitting**
-* **Read from follower with timestamp bound**
+* **Load-based splitting** - Use per-replica load as an input for splitting a range.
+* **Read from follower with timestamp bound** - Support consistent reads from a historical snapshot.
 
 ### Troubleshooting & Supportability
-* **Track and report in-flight query execution stats**
-* **Pause / resume / cancel schema changes via SQL**
-* **Persist stmtstats table results** 
+* **Track and report in-flight query execution stats** - Add more stats in our existing tracing pathway to get more insight into how queries execute.
+* **Pause / resume / cancel schema changes via SQL** - Manage schema change job lifecycle
+* **Persist stmtstats table results** - Store stmtstats on disk so if the database crashes or if time has passed and the cache has been cleared, developers can retroactively view query statistics.
 
 ### Other
 * **V2 AWS CloudFormation Template: Secure** - Provide template for running secure dev/test CockroachDB clusters in AWS using Cockroach Labs' best practices
