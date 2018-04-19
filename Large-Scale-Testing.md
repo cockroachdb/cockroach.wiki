@@ -77,7 +77,7 @@ roachprod ssh <cluster>:1 -- ./workload fixtures make <generator> [flags] --csv-
 
 # roachprod
 
-TODO (In the meantime, check out the --help.)
+TODO (In the meantime, check out the --help.) (Update: Or check out the [notes from a talk I gave on workload and roachprod](https://gist.github.com/danhhz/81b3fd481f607e4e2146697be4903c2e).)
 
 # roachtest
 
