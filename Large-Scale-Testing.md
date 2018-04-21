@@ -42,7 +42,7 @@ _elapsed___errors_____ops(total)___ops/sec(cum)__avg(ms)__p50(ms)__p95(ms)__p99(
 BenchmarkWorkload/generator=ycsb          185998             61564 ns/op
 ``` 
 
-There are a few common flags and each generator can define its own, so be sure to check out `workload run <generator> --help` to see what’s available. By default, run expects the cluster to be on the default port on localhost, but this can be overridden: `workload run <generator> <crdb uri>`.
+There are a few common flags and each generator can define its own, so be sure to check out `workload run <generator> --help` to see what’s available. By default, `run` expects the cluster to be on the default port on localhost, but this can be overridden: `workload run <generator> <crdb uri>`.
 
 For ease of working with large datasets, `workload run <generator> [flags]` by default doesn’t create the necessary tables. The `--init` flag can be passed to a run invocation to cause it to first create tables and use batched SQL inserts to fill them with the generator-defined initial data before starting up the queryload. This works well for small datasets, but many generators can be configured to make large amounts of data. For that, you may want a fixture.
 
