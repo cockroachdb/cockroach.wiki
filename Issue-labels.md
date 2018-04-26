@@ -59,8 +59,8 @@ someone seeing the label for the first time.
    * C-performance: performance of queries or internals. Solution not expected to change functional behavior, only performance.
    * C-security-disclosure: this issue represents a security disclosure.
  * docs- status (labels that help the Docs team keep track of work - these may be added or removed over the lifecycle of an issue. Issues with PRs that have release notes don’t need a docs- status.)
-   * Docs-known-limitation: this issue should be documented as a known limitation.
-   * Docs-todo: docs need to be updated based on info in this issue, not based on any code change.
+   * docs-known-limitation: this issue should be documented as a known limitation.
+   * docs-todo: docs need to be updated based on info in this issue, not based on any code change.
  * E-xperience level: (call for participation: we’d appreciate or at least not
    mind if an external contributor tackled this issue. Most issues won’t have
    an E- label. There’s deliberately no E-difficult label. Note that this is
