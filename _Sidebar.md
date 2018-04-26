@@ -2,6 +2,7 @@
 * [Jargon](Jargon)
 * [Roadmap](https://github.com/cockroachdb/cockroach/wiki/Roadmap)
 * [Git commit messages](Git-Commit-Messages)
+* [Issue labels](Issue-Labels)
 * [Working as reviewer](Working-As-Reviewer)
 * [Release Process](Release-Process)
 * [Building and running tests](Building-and-running-tests)
