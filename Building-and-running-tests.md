@@ -38,6 +38,12 @@ Running a subtest of the logic test:
 make testlogic FILES="show_trace explain"
 ````
 
+Running a subtest of the logic test under stress (STRESSFLAGS is optional):
+
+````
+make stress PKG=./pkg/sql/logictest TESTS=TestLogic/.*/show_trace STRESSFLAGS="-p 16"
+````
+
 Changing the expected output of SQL logic tests:
 ```
 make testlogic FILES="..." TESTFLAGS=-rewrite-results-in-testfiles
