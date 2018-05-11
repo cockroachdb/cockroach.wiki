@@ -155,8 +155,8 @@ latest alpha and you deploy a patch release, you may see nodes crash at startup 
 
 1. Wait until the release date before proceeding.
 1. Sync to the SHA you want to use: `$ git checkout ${SHA}`
-1. `$ export TAG=v<version string>`, where `<version string>` is the version string from the title of the issue.
-1. Add a git tag named: `$ git tag ${TAG}`
+1. Create a name for the tag: `$ export TAG=v<version string>`, where `<version string>` is the version string from the title of the issue.
+1. Add the git tag: `$ git tag ${TAG}`
 1. Push the git tag: `$ git push origin ${TAG}`
 1. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
 
