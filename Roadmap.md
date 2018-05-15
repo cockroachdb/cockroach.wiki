@@ -16,7 +16,7 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **Read from follower with timestamp bound** - Support consistent reads from a historical snapshot.
 
 ### Troubleshooting & Supportability
-* **Track and report in-flight query execution stats** - Add more stats in our existing tracing pathway to get more insight into how queries execute.
+* **[Track and report in-flight query execution stats](https://github.com/cockroachdb/cockroach/issues/19476)** - Add more stats in our existing tracing pathway to get more insight into how queries execute.
 * **[Pause / resume / cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
 * **Persist stmtstats table results** - Store stmtstats on disk so if the database crashes or if time has passed and the cache has been cleared, developers can retroactively view query statistics.
 
