@@ -24,7 +24,6 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **[Global/ multi-region Kubernetes cluster](https://github.com/cockroachdb/docs/issues/2933)** - Support running CockroachDB in a K8 cluster across multiple regions so that a developer can have a highly available application, low latency and fault isolation
 * **Pivotal Cloud Foundry: Service Broker GA** - Make CockroachDB Cloud foundry integration secure and available on the Pivnet marketplace. 
 * **MySQL to CockroachDB via IMPORT** -A fast and easy way to migrate from a mysql dump file to CockroachDB. 
-* **[Support Package Managers](https://github.com/cockroachdb/cockroach/issues/11783)** - Support deployment of CockroachDB via DEB and RPM
 * **V2 AWS CloudFormation Template: Secure** - Provide template for running secure dev/test CockroachDB clusters in AWS using Cockroach Labs' best practices
 
 ### Web UI
