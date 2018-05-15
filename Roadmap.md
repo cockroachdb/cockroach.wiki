@@ -27,8 +27,8 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **V2 AWS CloudFormation Template: Secure** - Provide template for running secure dev/test CockroachDB clusters in AWS using Cockroach Labs' best practices
 
 ### Web UI
-* **Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to meet their performance needs
-**User Authentication** - Implement basic login (authentication) that gives logged in users the ability to access the admin UI (rather than giving everyone with the URL root access).
+* **[Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues](https://github.com/cockroachdb/cockroach/issues/21416)** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to meet their performance needs
+* **[User Authentication](https://github.com/cockroachdb/cockroach/issues/25529)** - Implement basic login (authentication) that gives logged in users the ability to access the admin UI (rather than giving everyone with the URL root access).
 
 ## Enterprise Roadmap
 * **[Change Data Capture (CDC)](https://github.com/cockroachdb/cockroach/issues/2656)** - Support pushing database changes into Kafka rather than having to run periodic/polling jobs to pull data out. 
