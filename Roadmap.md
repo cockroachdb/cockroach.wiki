@@ -21,10 +21,11 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **Persist stmtstats table results** - Store stmtstats on disk so if the database crashes or if time has passed and the cache has been cleared, developers can retroactively view query statistics.
 
 ### Other
-* **V2 AWS CloudFormation Template: Secure** - Provide template for running secure dev/test CockroachDB clusters in AWS using Cockroach Labs' best practices
 * **[Global/ multi-region Kubernetes cluster](https://github.com/cockroachdb/docs/issues/2933)** - Support running CockroachDB in a K8 cluster across multiple regions so that a developer can have a highly available application, low latency and fault isolation
 * **Pivotal Cloud Foundry: Service Broker GA** - Make CockroachDB Cloud foundry integration secure and available on the Pivnet marketplace. 
+* **MySQL to CockroachDB via IMPORT** -A fast and easy way to migrate from a mysql dump file to CockroachDB. 
 * **[Support Package Managers](https://github.com/cockroachdb/cockroach/issues/11783)** - Support deployment of CockroachDB via DEB and RPM
+* **V2 AWS CloudFormation Template: Secure** - Provide template for running secure dev/test CockroachDB clusters in AWS using Cockroach Labs' best practices
 
 ### Web UI
 * **Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to meet their performance needs
