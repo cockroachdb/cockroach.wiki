@@ -7,7 +7,7 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 ## CockroachDB Core Roadmap
 ### SQL Updates
 * **[Cost-based Query Optimizer](https://github.com/cockroachdb/cockroach/blob/e0307f6586cd6109d09319e9000901e1ad3dc997/docs/RFCS/20170908_sql_optimizer_statistics.md)** - Provide orders of magnitude query speed-ups by using statistics to improve query plan selection.
-* **Zigzag Joins** - Efficiently calculates the cartesian product of rows to improve performance.
+* **[ZigZag Joins](https://github.com/cockroachdb/cockroach/issues/23520)** - Efficiently calculates the cartesian product of rows to improve performance.
 * **Correlated subqueries** - Support subquery that uses values from the outer query. Implementing this increases our support for more ORM functionality. 
 * **Support timetz datatype** - Increased SQL coverage to improve our drop-in compatibility with existing Hibernate applications
 
