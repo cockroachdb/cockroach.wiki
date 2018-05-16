@@ -35,4 +35,4 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **Point-in-time restore** - The ability to quickly rollback a table to any point in time within the garbage collection threshold (default 24h). 
 * **[Distributed CSV Export](https://github.com/cockroachdb/cockroach/pull/24755)** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to hit their performance needs
 * **[Encryption at Rest](https://github.com/cockroachdb/cockroach/issues/19783)** - Allow users to encrypt data on a per-store basis.
-* **SELECT foo PARTITION (p1) syntax** - Support querying data directly from a partition to improve performance.
+* **[Select foo Partition (p1) Syntax](https://github.com/cockroachdb/cockroach/issues/20885)** - Support querying data directly from a partition to improve performance.
