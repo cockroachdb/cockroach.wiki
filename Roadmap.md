@@ -13,7 +13,7 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 
 ### Core Updates
 * **[Load-based Splitting](https://github.com/cockroachdb/cockroach/issues/19154)** - Use per-replica load as an input for splitting a range.
-* **[Load-based Splitting](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
+* **[Read from follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
 
 ### Troubleshooting & Supportability
 * **[Track and report in-flight query execution stats](https://github.com/cockroachdb/cockroach/issues/19476)** - Add more stats in our existing tracing pathway to get more insight into how queries execute.
