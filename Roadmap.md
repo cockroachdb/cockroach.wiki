@@ -12,7 +12,7 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **[Support Timetz Datatype](https://github.com/cockroachdb/cockroach/issues/20944)** - Increased SQL coverage to improve our drop-in compatibility with existing Hibernate applications
 
 ### Core Updates
-* **Load-based splitting** - Use per-replica load as an input for splitting a range.
+* **[Load-based Splitting](https://github.com/cockroachdb/cockroach/issues/19154)** - Use per-replica load as an input for splitting a range.
 * **Read from follower with timestamp bound** - Support consistent reads from a historical snapshot.
 
 ### Troubleshooting & Supportability
