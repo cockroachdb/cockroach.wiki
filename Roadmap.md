@@ -18,7 +18,6 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 ### Troubleshooting & Supportability
 * **[Track and report in-flight query execution stats](https://github.com/cockroachdb/cockroach/issues/19476)** - Add more stats in our existing tracing pathway to get more insight into how queries execute.
 * **[Pause / resume / cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
-* **Persist stmtstats table results** - Store stmtstats on disk so if the database crashes or if time has passed and the cache has been cleared, developers can retroactively view query statistics.
 
 ### Other
 * **[Global/ multi-region Kubernetes cluster](https://github.com/cockroachdb/docs/issues/2933)** - Support running CockroachDB in a K8 cluster across multiple regions so that a developer can have a highly available application, low latency and fault isolation
