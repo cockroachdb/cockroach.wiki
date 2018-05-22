@@ -23,7 +23,6 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **[Global/ multi-region Kubernetes cluster](https://github.com/cockroachdb/docs/issues/2933)** - Support running CockroachDB in a K8 cluster across multiple regions so that a developer can have a highly available application, low latency and fault isolation
 * **[CockroachDB performance optimization on Kubernetes](https://www.cockroachlabs.com/docs/stable/kubernetes-performance.html)** - Provide performance optimization suggestions to run CRDB in Kubernetes
 * **[MySQL to CockroachDB via IMPORT](https://github.com/cockroachdb/cockroach/issues/25163)** -A fast and easy way to migrate from a mysql dump file to CockroachDB. 
-* **V2 AWS CloudFormation Template: Secure** - Provide template for running secure dev/test CockroachDB clusters in AWS using Cockroach Labs' best practices
 
 ### Web UI
 * **[Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues](https://github.com/cockroachdb/cockroach/issues/21416)** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to meet their performance needs
