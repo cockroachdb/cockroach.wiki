@@ -10,6 +10,7 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **[ZigZag Joins](https://github.com/cockroachdb/cockroach/issues/23520)** - Efficiently calculates the cartesian product of rows to improve performance.
 * **[Correlated Subqueries](https://github.com/cockroachdb/cockroach/issues/3288)** - Support subquery that uses values from the outer query. Implementing this increases our support for more ORM functionality. 
 * **[Support Timetz Datatype](https://github.com/cockroachdb/cockroach/issues/20944)** - Increased SQL coverage to improve our drop-in compatibility with existing Hibernate applications
+* **[support ALTER TABLE ... ALTER COLUMN ... SET DATA TYPE ...](https://github.com/cockroachdb/cockroach/issues/9851)** - Enable users and client apps to change the type of any column in a table.
 
 ### Core Updates
 * **[Load-based Splitting](https://github.com/cockroachdb/cockroach/issues/19154)** - Use per-replica load as an input for splitting a range.
