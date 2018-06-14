@@ -8,6 +8,8 @@ $ cd rocksdb
 $ make -jNCPUS db_bench DEBUG_LEVEL=0
 ```
 
+If you see an error about needing to install "gflags", you need to install https://github.com/gflags/gflags. On Debian, `sudo apt-get install libgflags-dev`; on macOS, `brew install gflags`. Then `make clean`. RocksDB won't relink against gflags unless you do a `make clean` first.
+
 To create a database with 1000 range tombstones, for example:
 
 ```shell
