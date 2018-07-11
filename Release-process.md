@@ -102,6 +102,8 @@ All development starts on the `master` branch. In most cases, to add a commit to
 
 - Trigger a [`Nightly Suite`](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_Nightlies_NightlySuite&branch_Cockroach_Nightlies=%3Cdefault%3E&tab=buildTypeStatusDiv) build for the chosen SHA.
 
+Note, you might need permissions within teamcity to use the run button necessary to trigger a nightly test. Once you have permissions, click the run options, then the changes tab, then select the appropriate release. For example, select release 2.0. Then in the include changes tab pick the same sha you identified previously. 
+
 - For testing we use "portable" binaries. Portable binaries are built against a more compatible (read: older) libc that is expected to be available across more linux distributions. These binaries are built automatically from merges to the `master/release` branch. Check that a binary for your sha exists:
 ```
 https://edge-binaries.cockroachdb.com/cockroach/cockroach.linux-gnu-amd64.<candidate SHA for release>
