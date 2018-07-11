@@ -79,6 +79,10 @@ Alpha releases use commits from the `master` branch; all other releases use a br
 
 **IMPORTANT:** Be sure to pick a SHA that has a green ["Publish Bleeding Edge"](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster&tab=buildTypeHistoryList&branch_Cockroach=__all_branches__) build in TeamCity. Sometimes broken commits can end up on master or a release branch due to merge skew. It's also possible for a commit to pass the PR build, but not the release build--this happens whenever a commit breaks only the Windows build, for example.
 
+On the teamcity bleeding edge page look for the latest green build on the appropriate branch. For example, the most recent 2.0 point release (e.g., 2.0.4) will look for a branch that says 2.0. Then click the drop down arrow under changes and select view source revisions. The candidate sha will be the top listing under revision and look like `d7c99735249c963177eadbc5fd57fc2094de6823`
+
+You can also doublecheck this by looking on https://github.com/cockroachdb/cockroach/, select the appropriate branch (e.g., release-2.0) and then looking at the latest commit.
+
 # Backport procedure
 
 All development starts on the `master` branch. In most cases, to add a commit to a patch release (or a beta/rc after a release branch has been created), you should submit a PR to `master` first and get it reviewed and merged there. After the PR is merged to master, follow these steps to cherry-pick it into the release branch.
