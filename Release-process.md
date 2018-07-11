@@ -110,6 +110,7 @@ https://edge-binaries.cockroachdb.com/cockroach/cockroach.linux-gnu-amd64.<candi
 As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if all goes well. See the [production wiki](https://github.com/cockroachlabs/production/wiki) for the definitive list of clusters to use. 
 
 1. Make sure you have a current version of the [cockroachlabs/production](https://github.com/cockroachlabs/production) repository.
+
 1. You'll use [`crl-prod`](https://github.com/cockroachlabs/production/tree/master/crl-prod) tools in some of the next steps. If you haven't already, add the relevant directory to your `PATH` so you can run the tools from anywhere:
     ```
     export PATH=${PATH}:${GOPATH}/src/github.com/cockroachlabs/production/crl-prod
@@ -118,6 +119,7 @@ As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if al
     ```
     COCKROACH_SHA=<candidate SHA for release> continuous_deployment/rolling_restart_cluster.sh adriatic
     ```
+You'll need to be in the production folder when you run that command. Also, you should delete <> as well.
 
     If that doesn't work, manually stage the binaries:
     ```
