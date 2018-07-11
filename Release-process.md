@@ -121,8 +121,13 @@ As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if al
     ```
     COCKROACH_SHA=<candidate SHA for release> continuous_deployment/rolling_restart_cluster.sh adriatic
     ```
+
 You'll need to be in the production folder when you run that command. Also, you should delete <> as well.
 
+You may also need to run this with a wipe of the cluster if it doesn't work such as
+```
+COCKROACH_SHA=<candidate SHA for release>./continuous_deployment/wipe_cluster.sh omega
+````
     If that doesn't work, manually stage the binaries:
     ```
     COCKROACH_SHA=<candidate SHA for release> crl-stage-binaries adriatic all cockroach
