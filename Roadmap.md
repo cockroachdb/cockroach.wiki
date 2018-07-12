@@ -20,7 +20,7 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **[Pause / resume / cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
 
 ### Other
-* **[Global/ multi-region Kubernetes cluster](https://github.com/cockroachdb/docs/issues/2933)** - Support running CockroachDB in a K8 cluster across multiple regions so that a developer can have a highly available application, low latency and fault isolation
+* **[Global/ multi-region Kubernetes cluster](https://github.com/cockroachdb/cockroach/pull/27092)** - Support running CockroachDB in a K8 cluster across multiple regions so that a developer can have a highly available application, low latency and fault isolation
 * **[CockroachDB performance optimization on Kubernetes](https://www.cockroachlabs.com/docs/stable/kubernetes-performance.html)** - Provide performance optimization suggestions to run CRDB in Kubernetes
 * **[MySQL to CockroachDB via IMPORT](https://github.com/cockroachdb/cockroach/issues/25163)** -A fast and easy way to migrate from a mysql dump file to CockroachDB. 
 
@@ -29,7 +29,7 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **[User Authentication](https://github.com/cockroachdb/cockroach/issues/25529)** - Implement basic login (authentication) that gives logged in users the ability to access the admin UI (rather than giving everyone with the URL root access).
 
 ## Enterprise Roadmap
-* **[Change Data Capture (CDC)](https://github.com/cockroachdb/cockroach/issues/2656)** - Support pushing database changes into Kafka rather than having to run periodic/polling jobs to pull data out. 
+* **[Change Data Capture (CDC)](https://www.cockroachlabs.com/docs/v2.1/change-data-capture.html)** - Support pushing database changes into Kafka rather than having to run periodic/polling jobs to pull data out. 
 * **[Distributed CSV Export](https://github.com/cockroachdb/cockroach/pull/24755)** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to hit their performance needs
 * **[Encryption at Rest](https://github.com/cockroachdb/cockroach/issues/19783)** - Allow users to encrypt data on a per-store basis.
 * **[Select foo Partition (p1) Syntax](https://github.com/cockroachdb/cockroach/issues/20885)** - Support querying data directly from a partition to improve performance.
