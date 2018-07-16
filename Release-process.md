@@ -285,7 +285,10 @@ We also maintain configuration files outside our own repo. It's ok if these lag 
 The reg cluster runs the latest stable release.
 
 1. e.g. `RELEASE_VERSION=v2.0 crl-stage-binaries register all release`
-2. For each node id [1..4]: `crl-supervisor register <node id> restart cockroach`
+2. For each node id [1..4]: `crl-supervisor register <node id> stop cockroach && sleep 1 && crl-supervisor register <node id> start cockroach`
+
+Make sure to do this one at a time and verify within the webui that it is back up and with the new version number.
+
 # Update docs
 
 For now, this is handled by the Docs team. 
