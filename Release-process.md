@@ -280,6 +280,12 @@ We also maintain configuration files outside our own repo. It's ok if these lag 
 
 * Once Docs has merged their PR and the URL for the version docs is visible, add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version).
 
+# Upgrade reg cluster
+
+The reg cluster runs the latest stable release.
+
+1. e.g. `RELEASE_VERSION=v2.0 crl-stage-binaries register all release`
+2. For each node id [1..4]: `crl-supervisor register <node id> restart cockroach`
 # Update docs
 
 For now, this is handled by the Docs team. 
@@ -335,9 +341,3 @@ For now, this is handled by the Docs team.
    * Send styled email to "release notes" list. 
    * Send copy of styled email [less the "unsubscribe" options] to the User Group and Developers Group. 
 
-# Upgrade reg cluster
-
-The reg cluster runs the latest stable release.
-
-1. e.g. `RELEASE_VERSION=v2.0 crl-stage-binaries register all release`
-2. For each node id [1..4]: `crl-supervisor register <node id> restart cockroach`
