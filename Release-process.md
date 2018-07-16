@@ -174,6 +174,7 @@ latest alpha and you deploy a patch release, you may see nodes crash at startup 
 1. Add the git tag: `$ git tag ${TAG}`
 1. Push the git tag: `$ git push origin ${TAG}`
 1. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
+1. Click on the tag and make sure the most recent commit has the SHA slated for release.
 
 If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
 
