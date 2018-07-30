@@ -190,12 +190,6 @@ Pushing a tag matching does **not** automatically trigger a build. We'll trigger
 
 **NB**: it has happened that the first time the release binaries were built, teamcity hadn't picked up the tag yet. When this happens (you'll find out during verification), try to rebuild but be aware that the S3 bucket serving the binaries may cache the old binary. You'll need to find someone with cloud**front** (*not* cloudflare) access to clear the cache.
 
-First, you should test that the release binaries are properly built:
-1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_TestPublishReleases) in teamcity.
-2. In the **Active branches** drop-down, select the branch that matches the tag.
-3. Click **Run** in the upper right.
-
-After verifying the [binaries](https://console.aws.amazon.com/s3/buckets/binaries-test.cockroachdb.com), you can now trigger the real release build:
 1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_ReleaseBuild) in teamcity.
 2. In the **Active branches** drop-down, select the branch that matches the tag.
 3. Click **Run** in the upper right.
