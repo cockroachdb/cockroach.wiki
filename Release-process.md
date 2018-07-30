@@ -35,6 +35,8 @@ Version naming and relation to branches is as follows: example for a 1.1 release
   * branch: `release-1.1.0`
 
 
+**Be sure to always include the trailing .0, if present! Tags should be named, e.g., v2.1.0, never v2.1.**
+
 # Release tracking
 
 When starting the process for a new release, you should file an issue to track progress.
