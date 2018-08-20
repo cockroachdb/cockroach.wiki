@@ -14,7 +14,6 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **[Read from follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
 
 ### Troubleshooting & Supportability
-* **[Track and report in-flight query execution stats](https://github.com/cockroachdb/cockroach/issues/19476)** - Add more stats in our existing tracing pathway to get more insight into how queries execute.
 * **[Cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
 
 ### Other
@@ -23,6 +22,7 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **[MySQL and PostgreSQL to CockroachDB via IMPORT](https://github.com/cockroachdb/cockroach/issues/25163)** -A fast and easy way to migrate from a MySQL or PG dump file to CockroachDB. 
 
 ### Web UI
+* **[Track and report in-flight query execution stats](https://github.com/cockroachdb/cockroach/issues/19476)** - Get more insight into how queries execute.
 * **[Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues](https://github.com/cockroachdb/cockroach/issues/21416)** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to meet their performance needs
 * **[User Authentication](https://github.com/cockroachdb/cockroach/issues/25529)** - Implement basic login (authentication) that gives logged in users the ability to access the admin UI (rather than giving everyone with the URL root access).
 
