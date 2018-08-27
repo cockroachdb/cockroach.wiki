@@ -218,6 +218,10 @@ C Compiler:   gcc 4.9.3
 Build SHA-1:  3271ce4097dcb2d7ad74b877b011dd6ee62f04d5 // verify!
 Build Type:   release // verify! This is release-gnu for 1.1 releases.
 ```
+If you're doing an alpha or beta release, you want to check an "unstable" image:
+```
+docker run cockroachdb/cockroach-unstable:${TAG} version
+```
 
 # Update version numbers
 
