@@ -224,6 +224,7 @@ docker run cockroachdb/cockroach-unstable:${TAG} version
 ```
 
 # Update version numbers
+For stable releases only.
 
 ## Brew recipe
 
