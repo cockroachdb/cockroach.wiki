@@ -41,19 +41,20 @@ Version naming and relation to branches is as follows: example for a 1.1 release
 
 When starting the process for a new release, you should file an issue to track progress.
 
-Title: `release: <release string>`. eg: `release: 1.1.2`
-Copy the following todo list into the issue:
+Title: `release: <release string>`. eg: `release: v1.1.2`
+Copy the following todo list into the issue, filling in the prep and release dates:
 
 ```
 Candidate SHA: XXX EDIT ME XXX.
 Deployment status: XXX EDIT ME XXX.
+Nightly Suite: XXX EDIT ME XXX.
 
 [Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
 
 Prep date: `XXX fill in date to roll out: usually Monday, a week before the release XXX`
 - [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
 - [ ] [Deploy to test clusters and start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
-- [ ] fill in `Deployment status` above with clusters and link to Nightly TeamCity Job
+- [ ] fill in `Deployment status` above with clusters and `Nightly Suite` with the link to Nightly TeamCity Job
 - [ ] [Verify node crash reports](https://github.com/cockroachdb/cockroach/wiki/Release-Process#verify-crash-reports)
 - Keep an eye on clusters until release date. Do not proceed below until the release date.
 
