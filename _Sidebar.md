@@ -24,6 +24,7 @@
     * [Developing-on-AWS-or-GCE](Developing-on-AWS-or-GCE)
     * [Profiling your code](pprof)
     * [Tracing with Jaeger](Tracing-logs-with-Jaeger-and-Zipkin)
+    * [Nikhil's rules of thumb](Nikhils-rules-of-thumb)
 * [Life of a transaction](Life-of-a-transaction)
 * [Readings](Readings)
 * [Misc](Misc) (ccache)
