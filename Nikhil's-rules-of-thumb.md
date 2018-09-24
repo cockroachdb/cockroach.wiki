@@ -1,0 +1,3 @@
+1. Any problem that mentions “context deadline exceeded” is not the same as any other problem that mentions “context deadline exceeded.”
+2. On macOS, your system headers and libraries are broken in arbitrary ways if you haven’t installed the XCode command line tools.
+3. On macOS, your system headers and libraries are probably still broken in arbitrary ways if you _have_ installed the XCode command line tools.
