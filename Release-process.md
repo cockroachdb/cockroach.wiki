@@ -261,7 +261,7 @@ For stable releases in the last major version:
 Update the Docker image tag version in our Kubernetes config files to the new version number. To replace all of them at once, run this command from the root of the repo with the appropriate old/new version numbers:
 
 ```
-find ./cloud/kubernetes/ -type f -exec sed -i '' -e 's/cockroach:v2.0.0/cockroach:v2.0.1/g' {} \;
+find ./cloud/kubernetes/ -type f -name *.yaml -exec sed -i '' -e 's/cockroach:v2.0.0/cockroach:v2.0.1/g' {} \;
 ```
 
 Update the version label in our Red Hat Atomic Docker image:
