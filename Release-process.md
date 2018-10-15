@@ -129,7 +129,7 @@ You'll need to be in the production folder when you run that command. Also, you 
 
 You may also need to run this with a wipe of the cluster if it doesn't work such as
 ```
-COCKROACH_SHA=<candidate SHA for release>./continuous_deployment/wipe_cluster.sh omega
+COCKROACH_SHA=<candidate SHA for release> continuous_deployment/wipe_cluster.sh adriatic
 ````
     If that doesn't work, manually stage the binaries:
     ```
