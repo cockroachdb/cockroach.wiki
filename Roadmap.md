@@ -23,5 +23,4 @@ Below you'll find a selection of features we plan to deliver in the next release
 
 ## Enterprise Roadmap
 * **[Change Data Capture (CDC)](https://www.cockroachlabs.com/docs/v2.1/change-data-capture.html)** - Support pushing database changes into Kafka rather than having to run periodic/polling jobs to pull data out. 
-* **[Distributed CSV Export](https://github.com/cockroachdb/cockroach/pull/24755)** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to hit their performance needs
 * **[Encryption at Rest](https://github.com/cockroachdb/cockroach/issues/19783)** - Allow users to encrypt data on a per-store basis.
