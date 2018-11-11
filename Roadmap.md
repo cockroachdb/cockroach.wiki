@@ -1,14 +1,13 @@
 
 _Please note that the roadmap is intended to provide high-level visibility into the short-term direction of the product. This can change at any time._
 
-# 2.1 Product Roadmap Highlights
-Below you'll find the features we plan to deliver in the 2.1 release of CockroachDB. Note this does not include the work we are doing to improve performance and stability. Those efforts can be found in our GitHub. 
+# 2.2 Product Roadmap Highlights
+Below you'll find a selection of features we plan to deliver in the next release of CockroachDB. Those efforts can be found in our GitHub. 
 
 ## CockroachDB Core Roadmap
 ### SQL Updates
 * **[Cost-based Query Optimizer](https://github.com/cockroachdb/cockroach/blob/e0307f6586cd6109d09319e9000901e1ad3dc997/docs/RFCS/20170908_sql_optimizer_statistics.md)** - Provide orders of magnitude query speed-ups by using statistics to improve query plan selection.
 * **[Correlated Subqueries](https://github.com/cockroachdb/cockroach/issues/3288)** - Support subquery that uses values from the outer query. Implementing this increases our support for more ORM functionality. 
-* **[support ALTER TABLE ... ALTER COLUMN ... SET DATA TYPE ...](https://github.com/cockroachdb/cockroach/issues/9851)** - Enable users and client apps to change the type of any column in a table.
 
 ### Core Updates
 * **[Read from follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
@@ -17,14 +16,10 @@ Below you'll find the features we plan to deliver in the 2.1 release of Cockroac
 * **[Cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
 
 ### Other
-* **[Global/ multi-region Kubernetes cluster](https://github.com/cockroachdb/cockroach/pull/27092)** - Support running CockroachDB in a K8 cluster across multiple regions so that a developer can have a highly available application, low latency and fault isolation
-* **[CockroachDB performance optimization on Kubernetes](https://www.cockroachlabs.com/docs/stable/kubernetes-performance.html)** - Provide performance optimization suggestions to run CRDB in Kubernetes
+
 * **[MySQL and PostgreSQL to CockroachDB via IMPORT](https://github.com/cockroachdb/cockroach/issues/25163)** -A fast and easy way to migrate from a MySQL or PG dump file to CockroachDB. 
 
 ### Web UI
-* **[Track and report in-flight query execution stats](https://github.com/cockroachdb/cockroach/issues/19476)** - Get more insight into how queries execute.
-* **[Allow users to identify bottlenecks in performance due to CPU / memory / IO / network issues](https://github.com/cockroachdb/cockroach/issues/21416)** - provide better visibility into how resources are being utilized so that users can plan for adequate hardware to meet their performance needs
-* **[User Authentication](https://github.com/cockroachdb/cockroach/issues/25529)** - Implement basic login (authentication) that gives logged in users the ability to access the admin UI (rather than giving everyone with the URL root access).
 
 ## Enterprise Roadmap
 * **[Change Data Capture (CDC)](https://www.cockroachlabs.com/docs/v2.1/change-data-capture.html)** - Support pushing database changes into Kafka rather than having to run periodic/polling jobs to pull data out. 
