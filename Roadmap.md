@@ -16,7 +16,7 @@ Below you'll find a selection of features we plan to deliver in the next release
 * **[Cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
 
 ### Other
-* **Self-service UI for managed CockroachDB** -- For new and existing managed customers, request a managed CockroachDB cluster
+* **Self-service UI for managed CockroachDB** - For new and existing managed customers, request a single tenant, managed CockroachDB cluster that runs Enterprise CockroachDB, with automatic machine provisioning, software upgrades, and automatic backups
 
 * **[MySQL and PostgreSQL to CockroachDB via IMPORT](https://github.com/cockroachdb/cockroach/issues/25163)** -A fast and easy way to migrate from a MySQL or PG dump file to CockroachDB. 
 
