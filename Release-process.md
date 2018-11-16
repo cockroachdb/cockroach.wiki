@@ -308,7 +308,7 @@ For now, this is handled by the Docs team.
 1. Use [`scripts/release-notes.py`](https://github.com/cockroachdb/cockroach/blob/master/scripts/release-notes.py) to auto-generate draft release notes:
 
     ```
-    python3 scripts/release-notes.py --from=<tag of last release> --until=<candidate SHA> --hide-unambiguous-shas --hide-per-contributor-section > draft-release-notes.md
+    python3 scripts/release-notes.py --from=<tag of last release> --until=<candidate SHA> --one-line --hide-unambiguous-shas --hide-per-contributor-section > draft-release-notes.md
     ```
 
     You can get the tag of the last release from the [Tags](https://github.com/cockroachdb/cockroach/tags) page and the candidate SHA from the `cockroach` issue for the release.
