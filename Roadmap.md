@@ -7,15 +7,18 @@ Below you'll find a selection of features we plan to deliver in the next release
 ## CockroachDB Core Roadmap
 ### SQL Updates
 * **[Cost-based Query Optimizer](https://github.com/cockroachdb/cockroach/blob/e0307f6586cd6109d09319e9000901e1ad3dc997/docs/RFCS/20170908_sql_optimizer_statistics.md)** - Provide orders of magnitude query speed-ups by using statistics to improve query plan selection.
-* **[Correlated Subqueries](https://github.com/cockroachdb/cockroach/issues/3288)** - Support subquery that uses values from the outer query. Implementing this increases our support for more ORM functionality. 
-* Support the creation of logical SQL schemas  
-* Support remaining read only features for cost-based optimizer 
+* Support remaining read-only features for cost-based optimizer 
 * Support mutations/CRUD in cost-based optimizer
+* Support hints for the cost-based optimizer
+* Include automatic statistics into planning decisions made by the cost-based optimizer
+* **[Correlated Subqueries](https://github.com/cockroachdb/cockroach/issues/3288)** - Support subquery that uses values from the outer query. Implementing this increases our support for more ORM functionality. 
+* Support the creation of a Query Plan Cache  
+* Support the creation of logical SQL schemas  
 
 ### Core Updates
 * **[Read from follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
 * **[Load-based splitting](https://github.com/cockroachdb/cockroach/issues/19154)** - Automatically split new tables to reduce contention and improve performance 
-* **[Parallel Commits](https://github.com/cockroachdb/cockroach/issues/30999)** - Cut the commit latency for the final batch of a transaction in half, from two rounds of consensus down to one through the introduction of a new transaction status STAGED which can be written in parallel with the final batch.
+* **[Parallel Commits](https://github.com/cockroachdb/cockroach/issues/30999)** - Improve secondary index performance by cutting the commit latency for the final batch of a transaction in half, from two rounds of consensus down to one through the introduction of a new transaction status STAGED which can be written in parallel with the final batch.
 
 ### Operational Usability
 * **[Cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
