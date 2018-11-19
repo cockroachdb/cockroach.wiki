@@ -15,7 +15,7 @@ Below you'll find a selection of features we plan to deliver in the next release
 ### Core Updates
 * **[Read from follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
 
-### Troubleshooting & Supportability
+### Operational Usability
 * **[Cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
 * Ability to control the impact of jobs on foreground traffic
 
