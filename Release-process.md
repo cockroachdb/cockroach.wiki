@@ -67,7 +67,6 @@ Release date: `XXX fill in date: usually Monday XXX`
 - For production or stable releases in the latest major release series
   - [ ] Update the [Homebrew Formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb)
   - [ ] Update the image tag in our [Orchestrator configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#orchestrator-configurations)
-  - [ ] Update the version label in our [Red Hat Atomic Docker image](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile). For major/minor releases, also update the documentation link in the [image's help file](https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/help.1)
   - [ ] Announce version to the [registration cluster](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
   - [ ] Upgrade the registration cluster (reg runs latest stable version)
 
@@ -264,20 +263,15 @@ Update the Docker image tag version in our Kubernetes config files to the new ve
 find ./cloud/kubernetes/ -type f -name *.yaml -exec sed -i '' -Ee "s/cockroach:v[1-9]+\.[0-9]+\.[0-9]+/cockroach:${TAG}/g" {} \;
 ```
 
-Update the version label in our Red Hat Atomic Docker image:
-* https://github.com/cockroachdb/cockroach/blob/master/build/deploy/rhel/Dockerfile
-
 Send out a PR with these changes.
+
+Update the default version in our Kubernetes Helm (package manager) Chart. See the below PR for an example:
+
+* https://github.com/helm/charts/pull/8081
 
 Update the version numbers in our Mesosphere DC/OS configuration files to the new version number. See the below PR for an example:
 
 * https://github.com/cockroachdb/dcos-cockroachdb-service/pull/39
-
-We also maintain configuration files outside our own repo. It's ok if these lag behind by a couple patch versions, but if you'd like to contribute to them it's welcome. Assign @a-robinson to any such reviews.
-
-* https://github.com/kubernetes/kubernetes/blob/master/examples/cockroachdb/cockroachdb-statefulset.yaml#L123
-* https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/values.yaml#L8
-* https://github.com/kubernetes/charts/blob/master/stable/cockroachdb/Chart.yaml#L4
 
 ## Update the registration cluster
 
