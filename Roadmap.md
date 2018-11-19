@@ -8,20 +8,33 @@ Below you'll find a selection of features we plan to deliver in the next release
 ### SQL Updates
 * **[Cost-based Query Optimizer](https://github.com/cockroachdb/cockroach/blob/e0307f6586cd6109d09319e9000901e1ad3dc997/docs/RFCS/20170908_sql_optimizer_statistics.md)** - Provide orders of magnitude query speed-ups by using statistics to improve query plan selection.
 * **[Correlated Subqueries](https://github.com/cockroachdb/cockroach/issues/3288)** - Support subquery that uses values from the outer query. Implementing this increases our support for more ORM functionality. 
+* Support the creation of logical SQL schemas  
+* Support remaining read only features for cost-based optimizer 
+* Support mutations/CRUD in cost-based optimizer
 
 ### Core Updates
 * **[Read from follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
 
 ### Troubleshooting & Supportability
 * **[Cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
+* Ability to control the impact of jobs on foreground traffic
 
-### Other
-* **Self-service UI for managed CockroachDB** - For new and existing managed customers, request a single tenant, managed CockroachDB cluster that runs Enterprise CockroachDB, with automatic machine provisioning, software upgrades, and automatic backups
-
+### Bulk IO
 * **[MySQL and PostgreSQL to CockroachDB via IMPORT](https://github.com/cockroachdb/cockroach/issues/25163)** -A fast and easy way to migrate from a MySQL or PG dump file to CockroachDB. 
+* Incremental IMPORT (append to existing tables) - Enable users to execute IMPORT statements to efficiently load large amounts of data into tables that already exist.
+ 
 
 ### Web UI
+* Allow users to view query plans and traces - We will be adding logical and physical query plans to the Statement details page in the Web UI
+* UI Alerting - Guide users' attention to problems and actionable solutions in the UI
 
 ## Enterprise Roadmap
 * **[Change Data Capture (CDC)](https://www.cockroachlabs.com/docs/v2.1/change-data-capture.html)** - Support pushing database changes into Kafka rather than having to run periodic/polling jobs to pull data out. 
+* Allow users to see historical statement performance in the Web UI
+* Group statements by a transaction in the Web UI
+### Security
 * **[Encryption at Rest](https://github.com/cockroachdb/cockroach/issues/19783)** - Allow users to encrypt data on a per-store basis.
+* GSSAPI (Kerberos) Authentication for LDAP/Active Directory
+
+## Managed CockroachDB
+* **Self-service UI for managed CockroachDB** - For new and existing managed customers, request a single tenant, managed CockroachDB cluster that runs Enterprise CockroachDB, with automatic machine provisioning, software upgrades, and automatic backups
