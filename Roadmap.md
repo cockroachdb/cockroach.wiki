@@ -14,6 +14,8 @@ Below you'll find a selection of features we plan to deliver in the next release
 
 ### Core Updates
 * **[Read from follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
+* **[Load-based splitting](https://github.com/cockroachdb/cockroach/issues/19154)** - Automatically split new tables to reduce contention and improve performance 
+* **[Parallel Commits](https://github.com/cockroachdb/cockroach/issues/30999)** - Cut the commit latency for the final batch of a transaction in half, from two rounds of consensus down to one through the introduction of a new transaction status STAGED which can be written in parallel with the final batch.
 
 ### Operational Usability
 * **[Cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
@@ -22,7 +24,6 @@ Below you'll find a selection of features we plan to deliver in the next release
 ### Bulk IO
 * **[MySQL and PostgreSQL to CockroachDB via IMPORT](https://github.com/cockroachdb/cockroach/issues/25163)** -A fast and easy way to migrate from a MySQL or PG dump file to CockroachDB. 
 * Incremental IMPORT (append to existing tables) - Enable users to execute IMPORT statements to efficiently load large amounts of data into tables that already exist.
- 
 
 ### Web UI
 * Allow users to view query plans and traces - We will be adding logical and physical query plans to the Statement details page in the Web UI
