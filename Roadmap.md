@@ -29,7 +29,7 @@ Below you'll find a selection of features we plan to deliver in the next release
 * Incremental IMPORT (append to existing tables) - Enable users to execute IMPORT statements to efficiently load large amounts of data into tables that already exist.
 
 ### Web UI
-* Allow users to view query plans and traces - We will be adding logical and physical query plans to the Statement details page in the Web UI
+* Allow users to view query plans - We will be adding [logical](https://github.com/cockroachdb/cockroach/pull/28603) and physical query plans to the Statement details page in the Web UI
 * UI Alerting - Guide users' attention to problems and actionable solutions in the UI
 
 ## Enterprise Roadmap
