@@ -7,7 +7,7 @@ Below you'll find a selection of features we plan to deliver in the next release
 ## CockroachDB Core Roadmap
 ### SQL Updates
 * **[Cost-based Query Optimizer](https://github.com/cockroachdb/cockroach/blob/e0307f6586cd6109d09319e9000901e1ad3dc997/docs/RFCS/20170908_sql_optimizer_statistics.md)** - Provide orders of magnitude query speed-ups by using statistics to improve query plan selection.
-* Support remaining read-only features for cost-based optimizer 
+* [Support remaining read-only features for cost-based optimizer](https://github.com/cockroachdb/cockroach/issues/32882)
 * Support mutations/CRUD in cost-based optimizer
 * Support hints for the cost-based optimizer
 * Include automatic statistics into planning decisions made by the cost-based optimizer
