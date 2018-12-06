@@ -10,13 +10,12 @@ Below you'll find a selection of features we plan to deliver in the next release
 * **[Support remaining read-only features for cost-based optimizer](https://github.com/cockroachdb/cockroach/issues/32882)**
 * **[Support mutations/CRUD in cost-based optimizer](https://github.com/cockroachdb/cockroach/issues/32884)**
 * **[Support hints for the cost-based optimizer](https://github.com/cockroachdb/cockroach/issues/19117)**
-* ** [Include automatic statistics into planning decisions made by the cost-based optimizer](https://github.com/cockroachdb/cockroach/issues/24586)**
+* **[Include automatic statistics into planning decisions made by the cost-based optimizer](https://github.com/cockroachdb/cockroach/issues/24586)**
 * **[Correlated Subqueries](https://github.com/cockroachdb/cockroach/issues/3288)** - Support subquery that uses values from the outer query. Implementing this increases our support for more ORM functionality. 
-* Support the creation of a Query Plan Cache  
-* Support the creation of logical SQL schemas  
+* **[Support the creation of a Query Plan Cache](https://github.com/cockroachdb/cockroach/issues/32886)**
 
 ### Core Updates
-* **[Read from follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
+* **[Read-from-follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
 * **[Load-based splitting](https://github.com/cockroachdb/cockroach/issues/19154)** - Automatically split new tables to reduce contention and improve performance 
 * **[Parallel Commits](https://github.com/cockroachdb/cockroach/issues/30999)** - Improve secondary index performance by cutting the commit latency for the final batch of a transaction in half, from two rounds of consensus down to one through the introduction of a new transaction status STAGED which can be written in parallel with the final batch.
 
