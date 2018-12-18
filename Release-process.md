@@ -72,7 +72,6 @@ Release date: `XXX fill in date: usually Monday XXX`
 
 - [ ] Update docs
 - [ ] External communications for release
-- [ ] File issue for next release and assign to release coordinator
 ```
 
 # <a name="pick-sha"></a>Picking a sha
