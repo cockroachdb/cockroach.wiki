@@ -29,7 +29,7 @@ Below you'll find a selection of features we plan to deliver in the next release
 * UI Alerting - Guide users' attention to problems and actionable solutions in the UI
 
 ## CockroachDB Enterprise Roadmap
-* **[Change Data Capture (CDC)](https://www.cockroachlabs.com/docs/v2.1/change-data-capture.html)** - Consistent, low-latency streaming delivery of database changes to downstream systems. See #33279.
+* **[Change Data Capture (CDC)](https://github.com/cockroachdb/cockroach/issues/33279)** - Consistent, low-latency streaming delivery of database changes to downstream systems.
 
 **Web UI**
 * Allow users to see historical statement performance in the Web UI
