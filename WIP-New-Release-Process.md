@@ -105,7 +105,7 @@ The release process is split into two phases. The first is to provisionally publ
 
 1. Make sure you are in cockroachdb/cockroach
 1. Run `git fetch`, if you haven't recently.
-1. Once the provisional SHA is selected, create a name for the git tag: `$ export TAG=provisional_$(date -u +%Y%m%d%H%M%S)_v<version string>`, where `<version string>` is the version string from the title of the issue.
+1. Once the provisional SHA is selected, create a name for the git tag: `$ export TAG=provisional_$(date -u +%Y%m%d%H%M)_v<version string>`, where `<version string>` is the version string from the title of the issue.
 1. Add the git tag: `$ git tag ${TAG} ${SHA}`
 1. Push the git tag: `$ git push origin ${TAG}`
 1. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
