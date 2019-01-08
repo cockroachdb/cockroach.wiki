@@ -152,18 +152,18 @@ As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if al
     ```
 1. Perform a rolling upgrade on `adriatic`:
     ```
-    BINARY_BRANCH=v<version string> continuous_deployment/rolling_restart_cluster.sh adriatic
+    RELEASE_VERSION=v<version string> continuous_deployment/rolling_restart_cluster.sh adriatic
     ```
 
 You'll need to be in the production folder when you run that command. Also, you should delete <> as well.
 
 You may also need to run this with a wipe of the cluster if it doesn't work such as
 ```
-BINARY_BRANCH=v<version string> continuous_deployment/wipe_cluster.sh adriatic
+continuous_deployment/wipe_cluster.sh adriatic
 ````
     If that doesn't work, manually stage the binaries:
     ```
-    BINARY_BRANCH=v<version string> crl-stage-binaries adriatic all release
+    RELEASE_VERSION=v<version string> crl-stage-binaries adriatic all release
     ```
     
     Then do the rolling restart by hand.
