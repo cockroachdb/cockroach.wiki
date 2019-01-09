@@ -314,7 +314,7 @@ For now, this is handled by the Docs team.
     * Be sure to update the version in the `title` and `summary` front-matter fields, the h1 header, and the binary download links.
 1. Copy the contents of `draft-release-notes.md` into the release notes file and copy edit. 
 1. Update the version in the front-matter and download links. 
-1. In [`_config.yml`](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
+1. In [`_config_base.yml`](https://github.com/cockroachdb/docs/blob/master/_config.yml), edit the `release_info` section:
     * Update the `version: ` line with the new tag.
     * Update the `build_time: ` line with the new tag and build date.
     * Update the `start_time: ` line to any time after the build_time.
@@ -331,7 +331,8 @@ For now, this is handled by the Docs team.
 1. If there are new docs or doc changes worth calling out, summarize the changes in the **Doc Updates** section; otherwise, delete that section. Ask @jseldess for this summary.
 1. Open the PR and get it reviewed by somebody on the Docs team.
 1. Once the release binaries are ready, click on their links to make sure they download, rerun TeamCity, and then merge when green.
-1. Once the PR is successfully merged, tell @swati in the #release channel that the release notes are live and send the link.
+1. Once the PR is successfully merged, tell @maria in the #release channel that the release notes are live and send the link.
+1. Tell Jesse to auto-generate docs issues from the release notes.
 
 # Send external communications
 
