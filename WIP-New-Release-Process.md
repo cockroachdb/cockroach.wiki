@@ -171,7 +171,7 @@ continuous_deployment/wipe_cluster.sh adriatic
 1. Repeat the rolling upgrade process on `omega`:
 
     ```
-    BINARY_BRANCH=v<version string> continuous_deployment/rolling_restart_cluster.sh omega
+    RELEASE_VERSION=v<version string> continuous_deployment/rolling_restart_cluster.sh omega
     ```
 
 Note that we tend to use clusters for alpha and the patch releases, which means that you
