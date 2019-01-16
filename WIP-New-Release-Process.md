@@ -161,12 +161,15 @@ You may also need to run this with a wipe of the cluster if it doesn't work such
 ```
 continuous_deployment/wipe_cluster.sh adriatic
 ````
-    If that doesn't work, manually stage the binaries:
-    ```
-    RELEASE_VERSION=v<version string> crl-stage-binaries adriatic all release
-    ```
+
+If that doesn't work, manually stage the binaries:
+```
+RELEASE_VERSION=v<version string> crl-stage-binaries adriatic all release
+```
+
+Note that however the cluster is wiped, you'll need to reset the various `workload` fixtures.  See instructions in the various [supervisor configs](https://github.com/cockroachlabs/production/tree/master/configs) for running `workload init`.
     
-    Then do the rolling restart by hand.
+Then do the rolling restart by hand.
 1. Wait for 24 hours. If all looks good, tell everyone on #release and #production that you are pushing the binary to `omega`.
 1. Repeat the rolling upgrade process on `omega`:
 
