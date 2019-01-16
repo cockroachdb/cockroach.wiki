@@ -99,16 +99,48 @@ All development starts on the `master` branch. In most cases, to add a commit to
     1. assign `@cockroachdb/release` and the author or reviewer of the original `master` PR as reviewers
     1. If there were any non-trivial merge conflicts, be sure to call those out in the PR message so reviewers can pay closer attention to the diff
 
-# Deploy to test clusters
+# Tag the provisional SHA
+
+The release process is split into two phases. The first is to provisionally publish the exact binaries we're planning to release. Then a number of long running tests are run. If everything is okay, we "bless" the binaries, finishing the release process. Otherwise, if some problem is found, a new SHA will be picked, new provisional binaries will be pushed, and the long running tests restarted or resumed.
+
+1. Make sure you are in cockroachdb/cockroach
+1. Run `git fetch`, if you haven't recently.
+1. Once the provisional SHA is selected, create a name for the git tag: `$ export TAG=provisional_$(date -u +%Y%m%d%H%M)_v<version string>`, where `<version string>` is the version string from the title of the issue.
+1. Add the git tag: `$ git tag ${TAG} ${SHA}`
+1. Push the git tag: `$ git push origin ${TAG}`
+1. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
+1. Click on the tag and make sure the most recent commit has the SHA slated for release.
+
+If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
+
+   ```bash
+   $ git remote set-url origin git@github.com:cockroachdb/cockroach.git
+   ```
+
+Otherwise, make sure you're pushing to upstream.
+
+
+# <a name="publish-binaries"></a>Publish the provisional binaries
+
+Pushing a tag matching does **not** automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
+
+1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_PublishProvisionalArtifacts) in teamcity.
+2. In the **Active branches** drop-down, select the branch that matches the tag.
+3. Click **Run** in the upper right.
+
+**Wait for the TC build to complete successfully before the next step.**
+
+
+# <a name="check-binaries"></a>Check binaries
+
+Follow the instructions at [cockroachdb/bincheck](https://github.com/cockroachdb/bincheck#testing-a-new-release). Tests are only run once a PR is made! If the tests are green, merge and continue below. If you run into trouble, carry out the steps in `bincheck` manually.
+
+
+# Run the Suite of Nightly Roachtests
 
 - Trigger a [`Nightly Suite`](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_Nightlies_NightlySuite&branch_Cockroach_Nightlies=%3Cdefault%3E&tab=buildTypeStatusDiv) build for the chosen SHA.
 
 Note, you might need permissions within teamcity to use the run button necessary to trigger a nightly test. Once you have permissions, click the run options, then the changes tab, then select the appropriate release. For example, select release 2.0. Then in the include changes tab pick the same sha you identified previously. 
-
-- For testing we use "portable" binaries. Portable binaries are built against a more compatible (read: older) libc that is expected to be available across more linux distributions. These binaries are built automatically from merges to the `master/release` branch. Check that a binary for your sha exists:
-```
-https://edge-binaries.cockroachdb.com/cockroach/cockroach.linux-gnu-amd64.<candidate SHA for release>
-```
 
 As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if all goes well. See the [production wiki](https://github.com/cockroachlabs/production/wiki) for the definitive list of clusters to use. 
 
@@ -120,26 +152,29 @@ As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if al
     ```
 1. Perform a rolling upgrade on `adriatic`:
     ```
-    COCKROACH_SHA=<candidate SHA for release> continuous_deployment/rolling_restart_cluster.sh adriatic
+    RELEASE_VERSION=v<version string> continuous_deployment/rolling_restart_cluster.sh adriatic
     ```
 
 You'll need to be in the production folder when you run that command. Also, you should delete <> as well.
 
 You may also need to run this with a wipe of the cluster if it doesn't work such as
 ```
-COCKROACH_SHA=<candidate SHA for release> continuous_deployment/wipe_cluster.sh adriatic
+continuous_deployment/wipe_cluster.sh adriatic
 ````
-    If that doesn't work, manually stage the binaries:
-    ```
-    COCKROACH_SHA=<candidate SHA for release> crl-stage-binaries adriatic all cockroach
-    ```
+
+If that doesn't work, manually stage the binaries:
+```
+RELEASE_VERSION=v<version string> crl-stage-binaries adriatic all release
+```
+
+Note that however the cluster is wiped, you'll need to reset the various `workload` fixtures.  See instructions in the various [supervisor configs](https://github.com/cockroachlabs/production/tree/master/configs) for running `workload init`.
     
-    Then do the rolling restart by hand.
+Then do the rolling restart by hand.
 1. Wait for 24 hours. If all looks good, tell everyone on #release and #production that you are pushing the binary to `omega`.
 1. Repeat the rolling upgrade process on `omega`:
 
     ```
-    COCKROACH_SHA=<candidate SHA for release> continuous_deployment/rolling_restart_cluster.sh omega
+    RELEASE_VERSION=v<version string> continuous_deployment/rolling_restart_cluster.sh omega
     ```
 
 Note that we tend to use clusters for alpha and the patch releases, which means that you
@@ -164,42 +199,30 @@ latest alpha and you deploy a patch release, you may see nodes crash at startup 
 * Document any known problems in the issue. 
 * Go/nogo decision: this is very subjective. Discuss whether to proceed or not.
 
-
 # <a name="tag-release"></a>Tag the release
 
-1. Wait until the release date before proceeding.
+_**Wait until the release date before proceeding.**_
+
 1. Make sure you are in cockroachdb/cockroach
 1. Run `git fetch`, if you haven't recently.
 1. Create a name for the tag: `$ export TAG=v<version string>`, where `<version string>` is the version string from the title of the issue.
-1. Add the git tag: `$ git tag ${TAG} ${SHA}`
+1. Add the git tag: `$ git tag ${TAG} <provisional tag>`
 1. Push the git tag: `$ git push origin ${TAG}`
 1. Verify that the tag was pushed successfully. It should be at the top of [this list](https://github.com/cockroachdb/cockroach/tags).
 1. Click on the tag and make sure the most recent commit has the SHA slated for release.
 
-If you get an unexpected prompt for your GitHub credentials when pushing the tag to `origin`, try this command to switch your git remote from `https` to `ssh`:
 
-   ```bash
-   $ git remote set-url origin git@github.com:cockroachdb/cockroach.git
-   ```
+# <a name="bless-binaries"></a>Bless the provisional binaries
 
-Otherwise, make sure you're pushing to upstream.
+The provisional binaries are at the expected place for this release, but we need to publish the source archive artifact and (for a stable release) update the latest links.
 
-
-# <a name="trigger-build"></a>Trigger the release build
-
-Pushing a tag matching does **not** automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
-
-**NB**: it has happened that the first time the release binaries were built, teamcity hadn't picked up the tag yet. When this happens (you'll find out during verification), try to rebuild but be aware that the S3 bucket serving the binaries may cache the old binary. You'll need to find someone with cloud**front** (*not* cloudflare) access to clear the cache.
-
-1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_ReleaseBuild) in teamcity.
+1. Go [here](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_BlessProvisionalArtifacts) in teamcity.
 2. In the **Active branches** drop-down, select the branch that matches the tag.
 3. Click **Run** in the upper right.
 
 **Wait for the TC build to complete successfully before the next step.**
 
-# <a name="check-binaries"></a>Check binaries
-
-Follow the instructions at [cockroachdb/bincheck](https://github.com/cockroachdb/bincheck#testing-a-new-release). Tests are only run once a PR is made! If the tests are green, merge and continue below. If you run into trouble, carry out the steps in `bincheck` manually.
+TODO(dan): Should we clean up the provisional tags?
 
 Next only for production or stable release,
 
