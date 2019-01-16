@@ -45,33 +45,27 @@ Title: `release: <release string>`. eg: `release: v1.1.2`
 Copy the following todo list into the issue, filling in the prep and release dates:
 
 ```
-Candidate SHA: XXX EDIT ME XXX.
-Deployment status: XXX EDIT ME XXX.
-Nightly Suite: XXX EDIT ME XXX.
+Candidate SHA: WIP EDIT ME WIP.
+Deployment status: WIP EDIT ME WIP.
+Nightly Suite: WIP EDIT ME WIP.
 
 [Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
 
-Prep date: `XXX fill in date to roll out: usually Monday, a week before the release XXX`
-- [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
-- [ ] [Deploy to test clusters and start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
-- [ ] fill in `Deployment status` above with clusters and `Nightly Suite` with the link to Nightly TeamCity Job
-- [ ] [Verify node crash reports](https://github.com/cockroachdb/cockroach/wiki/Release-Process#verify-crash-reports)
+Prep date: `WIP fill in date to roll out: usually Monday, a week before the release WIP`
+- [x] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
+- [X] [Push provisional tag](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-provisional-sha)
+- [X] [Publish provisional binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#publish-provisional-binaries)
+- [X] [Check binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-binaries)
+- [x] [Deploy to test clusters and start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
+- [x] [Start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#start-nightly-suite)
+- [x] [Verify node crash reports](https://github.com/cockroachdb/cockroach/wiki/Release-Process#verify-crash-reports)
+- [x] fill in `Deployment status` above with clusters and `Nightly Suite` with the link to Nightly TeamCity Job
 - Keep an eye on clusters until release date. Do not proceed below until the release date.
 
-Release date: `XXX fill in date: usually Monday XXX`
-- [ ] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
-- [ ] [Tag release](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-release)
-- [ ] [Trigger release build](https://github.com/cockroachdb/cockroach/wiki/Release-Process#trigger-build)
-- [ ] [Check binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-binaries)
-
-- For production or stable releases in the latest major release series
-  - [ ] Update the [Homebrew Formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb)
-  - [ ] Update the image tag in our [Orchestrator configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#orchestrator-configurations)
-  - [ ] Announce version to the [registration cluster](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
-  - [ ] Upgrade the registration cluster (reg runs latest stable version)
-
-- [ ] Update docs
-- [ ] External communications for release
+Release date: `WIP fill in date: usually Monday WIP`
+- [x] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
+- [x] [Tag release](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-release)
+- [x] [Bless provisional binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#bless-binaries)
 ```
 
 # <a name="pick-sha"></a>Picking a sha
@@ -84,22 +78,8 @@ On the teamcity bleeding edge page look for the latest green build on the approp
 
 You can also doublecheck this by looking on https://github.com/cockroachdb/cockroach/, select the appropriate branch (e.g., release-2.0) and then looking at the latest commit.
 
-# Backport procedure
 
-All development starts on the `master` branch. In most cases, to add a commit to a patch release (or a beta/rc after a release branch has been created), you should submit a PR to `master` first and get it reviewed and merged there. After the PR is merged to master, follow these steps to cherry-pick it into the release branch.
-
-(These steps are automated by https://github.com/benesch/backport)
-
-1. checkout the release branch: `git checkout origin/release-2.0`
-1. create a branch for your backport: `git checkout -b <username>/backport_<pr number>` (the branch name doesn't matter)
-1. cherry-pick the commits from the PR: `git cherry-pick <commit sha>` (if the PR contained multiple commits, do this for each one in order)
-1. send a pull-request for your backported changes
-    1. prepend `release-2.x:` to the title
-    1. choose the appropriate `release-2.0` branch as the target for the PR
-    1. assign `@cockroachdb/release` and the author or reviewer of the original `master` PR as reviewers
-    1. If there were any non-trivial merge conflicts, be sure to call those out in the PR message so reviewers can pay closer attention to the diff
-
-# Tag the provisional SHA
+# <a name="tag-provisional-sha"></a>Tag the provisional SHA
 
 The release process is split into two phases. The first is to provisionally publish the exact binaries we're planning to release. Then a number of long running tests are run. If everything is okay, we "bless" the binaries, finishing the release process. Otherwise, if some problem is found, a new SHA will be picked, new provisional binaries will be pushed, and the long running tests restarted or resumed.
 
@@ -120,7 +100,7 @@ If you get an unexpected prompt for your GitHub credentials when pushing the tag
 Otherwise, make sure you're pushing to upstream.
 
 
-# <a name="publish-binaries"></a>Publish the provisional binaries
+# <a name="publish-provisional-binaries"></a>Publish the provisional binaries
 
 Pushing a tag matching does **not** automatically trigger a build. We'll trigger a build that will publish the new binaries to the well-known locations that our Download links point to.
 
@@ -136,11 +116,7 @@ Pushing a tag matching does **not** automatically trigger a build. We'll trigger
 Follow the instructions at [cockroachdb/bincheck](https://github.com/cockroachdb/bincheck#testing-a-new-release). Tests are only run once a PR is made! If the tests are green, merge and continue below. If you run into trouble, carry out the steps in `bincheck` manually.
 
 
-# Run the Suite of Nightly Roachtests
-
-- Trigger a [`Nightly Suite`](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_Nightlies_NightlySuite&branch_Cockroach_Nightlies=%3Cdefault%3E&tab=buildTypeStatusDiv) build for the chosen SHA.
-
-Note, you might need permissions within teamcity to use the run button necessary to trigger a nightly test. Once you have permissions, click the run options, then the changes tab, then select the appropriate release. For example, select release 2.0. Then in the include changes tab pick the same sha you identified previously. 
+# <a name="deploy-to-test-clusters"></a> Deploy to Test Clusters
 
 As of 2017-11-06, you deploy to `adriatic` and then `omega` 24 hours later if all goes well. See the [production wiki](https://github.com/cockroachlabs/production/wiki) for the definitive list of clusters to use. 
 
@@ -192,6 +168,12 @@ latest alpha and you deploy a patch release, you may see nodes crash at startup 
 4. Verify that the crash report appears in sentry.io. You may have to dig on [sentry.io](https://sentry.io/cockroach-labs/cockroachdb/?query=+force_panic), intentional panics get suppressed and don't make it to the slack channel.
 5. Resolve the crash report in sentry.io.
 6. Restart the node (e.g., `crl-prod/crl-supervisor adriatic 1 start cockroach`).
+
+# <a name="start-nightly-suite"></a>Run the Suite of Nightly Roachtests
+
+- Trigger a [`Nightly Suite`](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_Nightlies_NightlySuite&branch_Cockroach_Nightlies=%3Cdefault%3E&tab=buildTypeStatusDiv) build for the chosen SHA.
+
+Note, you might need permissions within teamcity to use the run button necessary to trigger a nightly test. Once you have permissions, click the run options, then the changes tab, then select the appropriate release. For example, select release 2.0. Then in the include changes tab pick the same sha you identified previously. 
 
 # <a name="check-cluster"></a>Check cluster status
 
@@ -364,3 +346,18 @@ For now, this is handled by the Docs team.
    * Send styled email to "release notes" list. 
    * Send copy of styled email [less the "unsubscribe" options] to the User Group and Developers Group. 
 
+
+# Backport procedure
+
+All development starts on the `master` branch. In most cases, to add a commit to a patch release (or a beta/rc after a release branch has been created), you should submit a PR to `master` first and get it reviewed and merged there. After the PR is merged to master, follow these steps to cherry-pick it into the release branch.
+
+(These steps are automated by https://github.com/benesch/backport)
+
+1. checkout the release branch: `git checkout origin/release-2.0`
+1. create a branch for your backport: `git checkout -b <username>/backport_<pr number>` (the branch name doesn't matter)
+1. cherry-pick the commits from the PR: `git cherry-pick <commit sha>` (if the PR contained multiple commits, do this for each one in order)
+1. send a pull-request for your backported changes
+    1. prepend `release-2.x:` to the title
+    1. choose the appropriate `release-2.0` branch as the target for the PR
+    1. assign `@cockroachdb/release` and the author or reviewer of the original `master` PR as reviewers
+    1. If there were any non-trivial merge conflicts, be sure to call those out in the PR message so reviewers can pay closer attention to the diff
