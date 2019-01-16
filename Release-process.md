@@ -52,11 +52,11 @@ Nightly Suite: WIP EDIT ME WIP.
 [Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
 
 Prep date: `WIP fill in date to roll out: usually Monday, a week before the release WIP`
-- [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
-- [ ] [Push provisional tag](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-provisional-sha)
+- [ ] [Pick a SHA](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
+- [ ] [Tag the provisional SHA](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-provisional-sha)
 - [ ] [Publish provisional binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#publish-provisional-binaries)
 - [ ] [Check binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-binaries)
-- [ ] [Deploy to test clusters and start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
+- [ ] [Deploy to test clusters](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
 - [ ] [Start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#start-nightly-suite)
 - [ ] [Verify node crash reports](https://github.com/cockroachdb/cockroach/wiki/Release-Process#verify-crash-reports)
 - [ ] fill in `Deployment status` above with clusters and `Nightly Suite` with the link to Nightly TeamCity Job
@@ -78,7 +78,7 @@ Release date: `WIP fill in date: usually Monday WIP`
 - [ ] External communications for release
 ```
 
-# <a name="pick-sha"></a>Picking a sha
+# <a name="pick-sha"></a>Picking a SHA
 
 Alpha releases use commits from the `master` branch; all other releases use a branch named `release-<major>.<minor>.<patch>`. eg: `release-1.1.0`. In general, the release should use the last commit before noon (NYC time) on the appropriate branch. 
 
