@@ -52,20 +52,30 @@ Nightly Suite: WIP EDIT ME WIP.
 [Release process checklist](https://github.com/cockroachdb/cockroach/wiki/Release-Process)
 
 Prep date: `WIP fill in date to roll out: usually Monday, a week before the release WIP`
-- [x] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
-- [X] [Push provisional tag](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-provisional-sha)
-- [X] [Publish provisional binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#publish-provisional-binaries)
-- [X] [Check binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-binaries)
-- [x] [Deploy to test clusters and start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
-- [x] [Start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#start-nightly-suite)
-- [x] [Verify node crash reports](https://github.com/cockroachdb/cockroach/wiki/Release-Process#verify-crash-reports)
-- [x] fill in `Deployment status` above with clusters and `Nightly Suite` with the link to Nightly TeamCity Job
+- [ ] [Pick a sha](https://github.com/cockroachdb/cockroach/wiki/Release-Process#pick-sha), fill in `Candidate SHA` above.
+- [ ] [Push provisional tag](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-provisional-sha)
+- [ ] [Publish provisional binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#publish-provisional-binaries)
+- [ ] [Check binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-binaries)
+- [ ] [Deploy to test clusters and start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#deploy-to-test-clusters)
+- [ ] [Start nightly suite](https://github.com/cockroachdb/cockroach/wiki/Release-Process#start-nightly-suite)
+- [ ] [Verify node crash reports](https://github.com/cockroachdb/cockroach/wiki/Release-Process#verify-crash-reports)
+- [ ] fill in `Deployment status` above with clusters and `Nightly Suite` with the link to Nightly TeamCity Job
+
 - Keep an eye on clusters until release date. Do not proceed below until the release date.
 
 Release date: `WIP fill in date: usually Monday WIP`
-- [x] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
-- [x] [Tag release](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-release)
-- [x] [Bless provisional binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#bless-binaries)
+- [ ] [Check cluster status](https://github.com/cockroachdb/cockroach/wiki/Release-Process#check-cluster)
+- [ ] [Tag release](https://github.com/cockroachdb/cockroach/wiki/Release-Process#tag-release)
+- [ ] [Bless provisional binaries](https://github.com/cockroachdb/cockroach/wiki/Release-Process#bless-binaries)
+
+- For production or stable releases in the latest major release series
+  - [ ] Update the [Homebrew Formula](https://github.com/Homebrew/homebrew-core/blob/master/Formula/cockroach.rb)
+  - [ ] Update the image tag in our [Orchestrator configurations](https://github.com/cockroachdb/cockroach/wiki/Release-Process#orchestrator-configurations)
+  - [ ] Announce version to the [registration cluster](https://github.com/cockroachlabs/production#publishing-a-new-release-version)
+  - [ ] Upgrade the registration cluster (reg runs latest stable version)
+
+- [ ] Update docs
+- [ ] External communications for release
 ```
 
 # <a name="pick-sha"></a>Picking a sha
