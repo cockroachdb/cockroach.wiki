@@ -283,10 +283,6 @@ Update the default version in our Kubernetes Helm (package manager) Chart. See t
 
 * https://github.com/helm/charts/pull/8081
 
-Update the version numbers in our Mesosphere DC/OS configuration files to the new version number. See the below PR for an example:
-
-* https://github.com/cockroachdb/dcos-cockroachdb-service/pull/39
-
 ## Update the registration cluster
 
 * Once Docs has merged their PR and the URL for the version docs is visible, add the version to the [registration server](https://github.com/cockroachlabs/production#publishing-a-new-release-version).
