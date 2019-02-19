@@ -25,7 +25,7 @@ Version naming and relation to branches is as follows: example for a 1.1 release
   * the `YYYYMMDD` string is the release date
 * `1.1.0-beta.20170901`:
   * type: **testing**
-  * branch: `release-1.1.0`. Branch is cut for the first `beta` release
+  * branch: `v19.1.0-beta-20190225` through `v19.1.0-beta-20190311` are cut from `master`. Branch is cut for the `v19.1.0-beta-20190318` release
   * the `YYYYMMDD` string is the release date
 * `1.1.0-rc.1`:
   * type: **testing**
@@ -80,7 +80,7 @@ Release date: `WIP fill in date: usually Monday WIP`
 
 # <a name="pick-sha"></a>Picking a SHA
 
-Alpha releases use commits from the `master` branch; all other releases use a branch named `release-<major>.<minor>.<patch>`. eg: `release-1.1.0`. In general, the release should use the last commit before noon (NYC time) on the appropriate branch. 
+Alpha releases and betas `v19.1.0-beta-20190225` through `v19.1.0-beta-20190311` use commits from the `master` branch; all other releases use a branch named `release-<major>.<minor>.<patch>`. eg: `release-1.1.0`. In general, the release should use the last commit before noon (NYC time) on the appropriate branch. 
 
 **IMPORTANT:** Be sure to pick a SHA that has a green ["Publish Bleeding Edge"](https://teamcity.cockroachdb.com/viewType.html?buildTypeId=Cockroach_MergeToMaster&tab=buildTypeHistoryList&branch_Cockroach=__all_branches__) build in TeamCity. Sometimes broken commits can end up on master or a release branch due to merge skew. It's also possible for a commit to pass the PR build, but not the release build--this happens whenever a commit breaks only the Windows build, for example.
 
