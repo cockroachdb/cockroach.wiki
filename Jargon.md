@@ -1,1 +1,1 @@
-Content moved here: https://cockroachlabs.atlassian.net/wiki/spaces/CRDB/pages/73072850/Jargon%3A+CockroachDB+words+for+non-tech+people
+Content moved here: https://wiki.crdb.io/wiki/spaces/CRDB/pages/73072850/Jargon+CockroachDB+words+for+non-tech+people
