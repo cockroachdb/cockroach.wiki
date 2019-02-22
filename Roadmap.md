@@ -27,6 +27,7 @@ Below you'll find a selection of features we plan to deliver in the next release
 * UI Alerting - Guide users' attention to problems and actionable solutions in the UI
 
 ## CockroachDB Enterprise Roadmap
+* **[Read-from-follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
 * **[Change Data Capture (CDC)](https://github.com/cockroachdb/cockroach/issues/33279)** - Consistent, low-latency streaming delivery of database changes to downstream systems.
 
 **Web UI**
