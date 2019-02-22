@@ -14,7 +14,6 @@ Below you'll find a selection of features we plan to deliver in the next release
 * **[Support the creation of a Query Plan Cache](https://github.com/cockroachdb/cockroach/issues/32886)**
 
 **Core**
-* **[Read-from-follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
 * **[Load-based splitting](https://github.com/cockroachdb/cockroach/issues/19154)** - Automatically split new tables to reduce contention and improve performance 
 
 **Operational Usability**
