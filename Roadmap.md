@@ -1,6 +1,6 @@
 _Please note that the roadmap is intended to provide high-level visibility into the short-term direction of the product. This can change at any time._
 
-# 2.2 Product Roadmap Highlights
+# 19.1 Product Roadmap Highlights
 Below you'll find a selection of features we plan to deliver in the next release of CockroachDB. Those efforts can be found in our GitHub. 
 
 ## CockroachDB Core Roadmap
