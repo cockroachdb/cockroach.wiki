@@ -16,7 +16,6 @@ Below you'll find a selection of features we plan to deliver in the next release
 **Core**
 * **[Read-from-follower with Timestamp Bound](https://github.com/cockroachdb/cockroach/issues/16593)** - Support consistent reads from a historical snapshot.
 * **[Load-based splitting](https://github.com/cockroachdb/cockroach/issues/19154)** - Automatically split new tables to reduce contention and improve performance 
-* **[Parallel Commits](https://github.com/cockroachdb/cockroach/issues/30999)** - Improve secondary index performance by cutting the commit latency for the final batch of a transaction in half, from two rounds of consensus down to one through the introduction of a new transaction status STAGED which can be written in parallel with the final batch.
 
 **Operational Usability**
 * **[Cancel schema changes via SQL](https://github.com/cockroachdb/cockroach/issues/16018#issuecomment-322948046)** - Manage schema change job lifecycle
