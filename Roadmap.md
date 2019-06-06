@@ -16,15 +16,14 @@ Below you'll find a selection of features we plan to deliver in the next release
 * **Atomic Rebalancing** - Atomic rebalancing increases CockroachDBs ability to be highly available and fault tolerant in the event of node failure. It does this by ensuring that the cluster is not vulnerable to unavailable data in the event of a node failure during rebalancing. This is particularly relevant when protecting against outage of an availability zone or region.
 * **Better insight into constraint conformance** - Users can tell if their cluster is in a healthy state based on the status of conformance to constraints like zone configurations, lease preferences, and replica diversification so that they can gain confidence in CRDB and take action should the exposed status warrant changes to return to a healthy state. As a result of this work, users will be able to know if geo-partitioning + zone configuration changes have taken effect so that they can create automated test scripts to verify and confirm that CRDB is highly available. 
 ### **Web UI**
-* **Logical Query Plans in the Web UI**- users can now view the execution plan for their query in the UI, giving them greater control over how it will be executed and helping to identify bottlenecks.
+* **TBD** - TBD 
 
 ## CockroachDB Enterprise Roadmap
-* **Change Data Capture (CDC)** - In 
+* **TBD** - TBD 
 
 
 ### **Security**
-* **GSSAPI (Kerberos) Authentication for LDAP/Active Directory**- CockroachDB now supports integration with Kerberos, a common enterprise-level authentication protocol. Users can use their corporate credentials to access CockroachDB according to their pre-configured access level.
-* **Encryption at Rest**- CockroachDB now fully supports the ability to encrypt data while it is stored on disk without requiring changes to client applications for enterprise users.
+* **TBD** - TBD 
 
 ## Managed CockroachDB Roadmap
 * **Self-service UI for managed CockroachDB** - For new and existing managed customers, request a single tenant, managed CockroachDB cluster that runs Enterprise CockroachDB, with automatic machine provisioning, software upgrades, and automatic backups
