@@ -19,9 +19,7 @@ Below you'll find a selection of features we plan to deliver in the next release
 * **Logical Query Plans in the Web UI**- users can now view the execution plan for their query in the UI, giving them greater control over how it will be executed and helping to identify bottlenecks.
 
 ## CockroachDB Enterprise Roadmap
-* **Read from Follower with Timestamp Bound** - We've added functionality for running historical queries against nearby replicas rather than leaseholders to dramatically reduce latency in some geo-distributed clusters. Queries using AS OF SYSTEM TIME with a sufficiently old timestamp will be automatically directed to the closest replicas rather than the leaseholders. For users who want to use the most recent timestamp that qualifies a query to be read by a replica, we’ve added a new built-in function to automatically generate an acceptable timestamp.
-* **Change Data Capture (CDC)** - In this release, we’ve expanded CDC to be production-ready for enterprise customers. This included adding support for new output formats and improving push latencies.
-* **Cloud Storage Sink** - CockroachDB now has built-in CDC functionality to deliver changefeed data to a cloud storage sink for ingest into OLAP or big data systems, without requiring transport via Kafka.
+* **Change Data Capture (CDC)** - In 
 
 
 ### **Security**
