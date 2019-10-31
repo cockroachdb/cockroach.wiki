@@ -1,1 +1,0 @@
-Content moved here: https://wiki.crdb.io/wiki/spaces/CRDB/pages/73105625/Release+process
